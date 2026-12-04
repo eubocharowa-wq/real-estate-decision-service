@@ -4,6 +4,23 @@
 **Updated:** 2026-10-03
 **Baseline HEAD:** `51a33b7071a3773897401777b6572bfb9f40b585`
 
+
+> **Сверка статуса 04.12.2026 (документационная пометка; не переписывает исторический baseline).** Коммерческие цели и уточнённый операционный запуск находятся в [едином плане v4.5](osnovanie-unified-business-marketing-delivery-v4-2026-11-12.md), особенно 0.5–0.6 и 14.7–14.9. Разделы 19–23 сохраняют аудит страниц, сверку приложений и материалов курса. Это спецификация следующих ограниченных TASK, а не готовые интеграции и не изменение технической очереди. Проверенный main — `7ad194528b26e5d7b620b3bf3e8b7db6f2c10c04`. Исходные Baseline/NEXT ниже сохраняют историю 03.10.2026.
+
+### Execution reconciliation 2026-11-12
+
+- PR #32 / Issue #29: merged to main as `67af9d6d1d273fdf14803f49cd619269311de408`. Production at `https://real-estate-decision-service.vercel.app` fails closed: intake pages have no form, and synthetic write requests return `503 PUBLIC_DATA_WRITE_DISABLED` without echoing the submitted text. This is not a privacy or residency approval. The source branch remains until dependent PRs no longer need it.
+- PR #35: merged to main as `7ad194528b26e5d7b620b3bf3e8b7db6f2c10c04`. Next.js 16.5.0 and the audited transitive patches are on main; `npm audit` and `npm audit --omit=dev` reported 0 vulnerabilities on that lockfile. The public write guard was not relaxed.
+- TASK-028 remains **ACTIVE / NOT COMPLETED**. Draft PR #33 is retargeted to current main and adds `evidence:storage-smoke` only. It does not create a bucket, configure real credentials or prove deployed RU storage. Do not implement the same smoke command again.
+- PR #28 / Issue #27: data-flow/residency documentation and unresolved operator evidence; not a processing approval. The actual Production DB provider/region remains unverified. Known Neon staging metadata reports PostgreSQL 18 in `aws-eu-west-2`; CI's PostgreSQL 16 job is not target-provider proof.
+- Yandex Cloud Managed PostgreSQL and Object Storage are the owner's accepted **target direction** from 2026-11-11. A paid resource, final application server, domain, budget, cutover and migration are not thereby approved or completed. The infrastructure packages INF-01–INF-08 in the unified plan supply the missing operational dependencies for TASK-028 and OPS.
+- The owner explicitly requested **live collection enabled** on 2026-11-11. Cian/Avito conditional adapters already exist in main. This is an uncompleted operational objective, not a removed product source or a completed live test. Existing policy, actual source access, runtime configuration, permanent request-state storage and real-card evidence must be resolved per source; do not fabricate either approvals or a blanket cancellation from an older document.
+- Marketplace facts and client-submitted data are separate flows. PR #32 changes the latter; it does not delete source adapters. Persistent catalogue and semantic identity still follow TASK-029/029B; do not bypass them by writing raw collection output directly into canonical data.
+- Before moving runtime away from Vercel, explicitly resolve two code dependencies: `trusted_pilot` currently relies on Vercel Preview/SSO, and `scripts/vercel-prebuild.ts` applies migrations only in its Vercel production context. A new server needs verified access protection and a controlled migration job; do not fake Vercel environment variables.
+- Preserve expert practice plus the independent digital product. Main VK/TG branding is completed according to the owner; continue the existing community connection and content execution rather than restarting channel packaging. Static commercial work remains a bounded parallel track without new input/indexing permissions.
+
+This reconciliation adds no migration, provider configuration, data write, source collection, production deployment or release-gate waiver. Issue #29 is a previously documented narrow priority exception. Any new coding-order conflict still requires an explicit TASK/curator resolution under AGENTS.md; operational preparation for the active TASK-028 is not permission to skip later catalogue/dedup tasks.
+
 This document does not replace `PROJECT.md`, `AGENTS.md`, domain contracts,
 source policies, or historical task specifications. It defines the current
 implementation sequence from the repository baseline above to a controlled
