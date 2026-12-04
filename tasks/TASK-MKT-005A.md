@@ -2,12 +2,16 @@
 
 ## Scope and authorization
 
-Bounded static slice of MKT-05 in the [unified plan v4.3](https://github.com/eubocharowa-wq/real-estate-decision-service/blob/ac01a668e375d9f28fdfe3d4cadf578809cdee72/docs/08-roadmap/osnovanie-unified-business-marketing-delivery-v4-2026-11-12.md), sections 5.4, 19–21.
+Bounded static slice of MKT-05 in the approved unified plan v4.5,
+`docs/08-roadmap/osnovanie-unified-business-marketing-delivery-v4-2026-11-12.md`,
+sections 5.4 and 19. The plan itself stays unchanged: this slice does not
+start autopublishing, MKT-01 or the technical sequence.
 Owner instruction on 2026-11-13: recheck the plan and return to implementation
-of the website and social promotion. This slice is the static parallel track
-described in that plan; it does not advance the technical TASK sequence.
+of the website and social promotion.
 
-Base: PR #32, `3eddfd3c79b66350ba5b40e798d1d381dd3661a2`.
+Current base: main after PR #31, `b30810ed1ccddbdec71a7b6b17abcc2f834cb83c`.
+The original implementation was prepared on PR #32,
+`3eddfd3c79b66350ba5b40e798d1d381dd3661a2`.
 TASK-028 stays ACTIVE / NOT COMPLETED; TASK-029 has not started.
 
 ## Acceptance criteria
