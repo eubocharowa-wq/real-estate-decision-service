@@ -5,7 +5,7 @@
 **Baseline HEAD:** `51a33b7071a3773897401777b6572bfb9f40b585`
 
 
-> **Сверка статуса 04.12.2026 (документационная пометка; не переписывает исторический baseline).** Коммерческие цели и уточнённый операционный запуск находятся в [едином плане v4.5](osnovanie-unified-business-marketing-delivery-v4-2026-11-12.md), особенно 0.5–0.6 и 14.7–14.9. Разделы 19–23 сохраняют аудит страниц, сверку приложений и материалов курса. Это спецификация следующих ограниченных TASK, а не готовые интеграции и не изменение технической очереди. Проверенный main — `7ad194528b26e5d7b620b3bf3e8b7db6f2c10c04`. Исходные Baseline/NEXT ниже сохраняют историю 03.10.2026.
+> **Сверка статуса 04.12.2026 (документационная пометка; не переписывает исторический baseline).** Коммерческие цели и уточнённый операционный запуск находятся в [едином плане v4.5](osnovanie-unified-business-marketing-delivery-v4-2026-11-12.md), особенно 0.5–0.7 и 14.7–14.9. Разделы 19–23 сохраняют аудит страниц, сверку приложений и материалов курса. Это спецификация следующих ограниченных TASK, а не готовые интеграции и не изменение технической очереди. Проверенный main после объединения PR #31 — `b30810ed1ccddbdec71a7b6b17abcc2f834cb83c`. План v4.5 сохранён. Исходные Baseline/NEXT ниже сохраняют историю 03.10.2026.
 
 ### Execution reconciliation 2026-11-12
 
@@ -847,3 +847,17 @@ Before starting the next implementation task:
 At this baseline the next coding task is **TASK-028 — Production Evidence
 Artifact lifecycle**. `SYNC-ROADMAP-v4` changes documentation only and does not
 start that task.
+
+## Static parallel slice — 2026-11-13
+
+[TASK-MKT-005A](../../tasks/TASK-MKT-005A.md) implements only the expert profile
+and direct public contacts from the approved
+[unified plan v4.5](osnovanie-unified-business-marketing-delivery-v4-2026-11-12.md).
+It does not replace that plan or its order: MKT-05A, then autopublishing, then
+MKT-01. [PR #34](https://github.com/eubocharowa-wq/real-estate-decision-service/pull/34)
+now contains main `b30810ed1ccddbdec71a7b6b17abcc2f834cb83c`. The earlier review
+was made on the PR #32 base. Two social posts remain unsent drafts.
+It does not change intake, indexing, production or the technical sequence:
+TASK-028 remains ACTIVE / NOT COMPLETED; TASK-029 has not started.
+This records the bounded parallel work, not a release waiver or completion
+of the full expert, legal, infrastructure or social-publishing packages.
