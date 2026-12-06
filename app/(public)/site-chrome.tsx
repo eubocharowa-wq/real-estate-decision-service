@@ -27,6 +27,7 @@ const PAGES_PREVIEW_EXCLUDED_HREFS: ReadonlySet<string> = new Set([
 ]);
 
 const navigation: readonly NavigationItem[] = [
+  { href: "/new-buildings", label: "Новостройки" },
   { href: "/selection", label: "Подбор" },
   { href: "/how-it-works", label: "Как это работает" },
   { href: "/comparison", label: "Сравнение" },

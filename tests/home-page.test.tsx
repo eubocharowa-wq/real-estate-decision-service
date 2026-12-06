@@ -8,19 +8,23 @@ describe("HomePage", () => {
     const html = renderToStaticMarkup(<HomePage />);
 
     expect(html).toContain(
-      "Помогаем выбрать недвижимость, а не листать объявления",
+      "Помогаем выбрать недвижимость и разобраться в условиях покупки",
     );
-    expect(html).toContain("Чем это отличается от каталога объявлений");
-    expect(html).toContain('href="/selection"');
+    expect(html).toContain("Новостройки");
+    expect(html).toContain("Вторичная недвижимость");
+    expect(html).toContain("Ипотека");
+    expect(html).toContain("Проверка недвижимости");
+    expect(html).toContain("Инвестиции");
+    expect(html).toContain('href="/new-buildings"');
+    expect(html).toContain('href="/property-check"');
     expect(html).toContain('href="/how-it-works"');
-    expect(html).toContain('href="/expert-review"');
   });
 
   it("offers a way in for buyers who already have a listing, next to the main CTA", () => {
     const html = renderToStaticMarkup(<HomePage />);
 
     expect(html).toContain('href="/property-check"');
-    expect(html).toContain("У меня уже есть вариант");
+    expect(html).toContain("Объект уже выбран");
   });
 
   it("does not duplicate the request entry that lives on /selection", () => {

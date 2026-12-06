@@ -24,6 +24,9 @@ import CaseStudyPage, {
 } from "../app/(public)/materials/[materialSlug]/page";
 import MethodologyPage from "../app/(public)/methodology/page";
 import HomePage from "../app/(public)/page";
+import NewBuildingsGuidePage, {
+  metadata as newBuildingsMetadata,
+} from "../app/(public)/new-buildings/page";
 import PropertyCheckPage, {
   metadata as propertyCheckMetadata,
 } from "../app/(public)/property-check/page";
@@ -57,6 +60,7 @@ afterEach(() => {
 });
 
 const navigationLabels = [
+  "Новостройки",
   "Подбор",
   "Как это работает",
   "Сравнение",
@@ -367,13 +371,19 @@ describe("public content pages", () => {
       expect(within(footer).getByRole("link", { name: label })).toBeDefined();
     }
 
-    const home = screen.getByRole("region", { name: "С чего начать" });
+    const home = screen.getByRole("region", { name: "Направления" });
     expect(
       within(home)
-        .getByRole("link", { name: "Ищу недвижимость" })
+        .getByRole("link", { name: "Открыть гид по новостройкам" })
         .getAttribute("href"),
-    ).toBe("/selection");
+    ).toBe("/new-buildings");
+    expect(
+      within(home)
+        .getByRole("link", { name: "Как проходит проверка" })
+        .getAttribute("href"),
+    ).toBe("/property-check");
     expect(home.querySelector("form, input, textarea")).toBeNull();
+    expect(home.innerHTML).not.toContain('href="/mortgage/complex"');
     expect(
       screen
         .getByRole("link", { name: "Обсудить задачу с Еленой" })
@@ -415,7 +425,9 @@ describe("public content pages", () => {
     );
 
     expect(
-      screen.getByText(/Цифровой подбор сейчас не принимает новые запросы/),
+      screen.getByText(
+        /Подбор вариантов через сайт сейчас не принимает новые запросы/,
+      ),
     ).toBeDefined();
     expect(
       screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
@@ -446,6 +458,22 @@ describe("public content pages", () => {
         .getAttribute("href"),
     ).toBe("/expert-review");
     expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("describes the Tula new-build guide without a catalogue", () => {
+    const { container } = render(<NewBuildingsGuidePage />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Гид по новостройкам Тулы",
+      }),
+    ).toBeDefined();
+    expect(screen.getByText(/Каталога на этой странице нет/)).toBeDefined();
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(newBuildingsMetadata.robots).toEqual({
+      index: false,
+      follow: false,
+    });
   });
 
   it("explains a chosen object without a price, a form, or a client case", () => {
