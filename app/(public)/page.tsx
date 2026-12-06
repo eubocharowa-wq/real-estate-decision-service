@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { isDigitalIntakeAvailable } from "../../src/site-content/entry-scenarios";
 import { publicProfile } from "../../src/site-content/public-profile";
 
 export const metadata: Metadata = {
@@ -15,124 +14,78 @@ const directions = [
   {
     id: "new-buildings",
     theme: "new",
+    photo: "Место для фотографии новостройки",
     kicker: "Приоритетное направление",
     title: "Новостройки",
     help: "Помогаем выбрать жилой комплекс и сравнить застройщиков, планировки и условия покупки.",
-    why: "В рекламе видна акция. До брони важно понять, что именно вы покупаете и какие условия попадут в договор.",
+    why: "До брони видно, что именно вы покупаете, что входит в цену и какие условия попадут в договор.",
     included:
-      "Разбираем бюджет, район, срок и то, какие вопросы задать застройщику. Каталог жилых комплексов на сайте пока не опубликован: мы не показываем объекты, сведения о которых ещё не проверены.",
-    result:
-      "Вы получаете понятный следующий шаг: что сравнить и что проверить до брони.",
-    links: [
-      {
-        href: "/new-buildings",
-        label: "Открыть гид по новостройкам",
-        primary: false,
-      },
-      {
-        href: publicProfile.contactsHref,
-        label: "Обсудить новостройку",
-        primary: true,
-      },
-    ],
+      "Сравниваем район, срок, планировку и обещания застройщика с тем, что уже можно подтвердить.",
+    result: "Понятно, какой вариант рассматривать и что проверить до брони.",
+    links: [{ href: "/new-buildings", label: "Гид по новостройкам" }],
   },
   {
     id: "secondary",
     theme: "secondary",
+    photo: "Место для фотографии вторичного жилья",
     kicker: "Квартиры, дома и участки",
     title: "Вторичная недвижимость",
-    help: "Разбираем квартиру, дом или земельный участок, который продаёт собственник.",
-    why: "Объявление не отвечает, что придётся проверить до задатка и из чего складывается цена.",
+    help: "Разбираем квартиру, дом или участок, который продаёт собственник.",
+    why: "До задатка понятны цена, состав покупки и то, что важно именно вам.",
     included:
-      "Смотрим вашу задачу: бюджет, состав покупки и что для вас важно в квартире, доме или участке.",
-    result:
-      "Вы понимаете, какие вопросы закрыть до того, как передавать деньги.",
-    links: [
-      {
-        href: publicProfile.contactsHref,
-        label: "Обсудить вторичное жильё",
-        primary: true,
-      },
-    ],
+      "Смотрим бюджет, дом или участок и условия, от которых зависит решение.",
+    result: "Ясно, какие вопросы закрыть до передачи денег.",
+    links: [],
   },
   {
     id: "mortgage",
     theme: "mortgage",
+    photo: "Место для фотографии по ипотеке",
     kicker: "Условия кредита",
     title: "Ипотека",
-    help: "Разбираем условия кредитования и помогаем, когда ситуация сложнее обычной заявки.",
-    why: "Ставка в рекламе не означает, что банк одобрит кредит именно вам.",
+    help: "Разбираем условия кредитования и сложную ситуацию до подачи заявки.",
+    why: "Видно, на каких условиях кредит вообще обсуждается в вашей ситуации.",
     included:
-      "Смотрим вашу ситуацию и отделяем то, что уже известно, от того, что ещё нужно уточнить. Это не одобрение банка и не обещание ставки.",
-    result:
-      "Вы видите, какие шаги реально обсуждать, а какие пока только звучат в рекламе.",
-    links: [
-      {
-        href: publicProfile.contactsHref,
-        label: "Обсудить ипотеку",
-        primary: true,
-      },
-    ],
+      "Отделяем известные условия от того, что ещё предстоит уточнить. Это не одобрение банка и не обещание ставки.",
+    result: "Понятно, какие шаги имеют смысл именно сейчас.",
+    links: [],
   },
   {
     id: "check",
     theme: "check",
+    photo: "Место для фотографии проверки объекта",
     kicker: "Объект уже выбран",
     title: "Проверка недвижимости",
     help: "Проверяем объект, доступные документы, стоимость и условия сделки.",
-    why: "Сомнение перед авансом лучше разобрать до перевода денег, а не после.",
+    why: "До аванса видно, что подтверждено, что сказано продавцом и чего не хватает.",
     included:
-      "В работу входит только согласованный объём. Стоимость называем после того, как понятны объект и вопрос. Это не полная проверка всех реестров.",
+      "В работу входит согласованный объём: документы, цена, сроки и порядок расчётов.",
     result:
-      "Письменный результат показывает, что подтверждено, что сказано продавцом и чего ещё не хватает.",
-    links: [
-      {
-        href: "/property-check",
-        label: "Как проходит проверка",
-        primary: false,
-      },
-      {
-        href: publicProfile.contactsHref,
-        label: "Обсудить проверку",
-        primary: true,
-      },
-    ],
+      "Письменный разбор, по которому можно решать, переводить ли деньги.",
+    links: [{ href: "/property-check", label: "Как проходит проверка" }],
   },
   {
     id: "investment",
     theme: "investment",
+    photo: "Место для фотографии инвестиционного объекта",
     kicker: "До вложения денег",
     title: "Инвестиции",
-    help: "Смотрим недвижимость и проекты до того, как вкладывать капитал.",
-    why: "Красивая презентация не заменяет проверку исходных цифр и условий.",
-    included:
-      "Разбираем вопрос и те сведения, которые у вас уже есть. Не обещаем доходность и не публикуем список объектов для вложения.",
-    result:
-      "Вы понимаете, что в расчёте подтверждено и что ещё нужно выяснить до решения.",
-    links: [
-      {
-        href: publicProfile.contactsHref,
-        label: "Обсудить инвестицию",
-        primary: true,
-      },
-    ],
+    help: "Разбираем объект или проект до того, как вкладывать капитал.",
+    why: "Решение опирается на исходные цифры и условия, а не на презентацию.",
+    included: "Смотрим, что в расчёте уже подтверждено. Доходность не обещаем.",
+    result: "Понятно, что ещё проверить до вложения.",
+    links: [],
   },
 ] as const;
 
 export default function HomePage() {
-  const intakeAvailable = isDigitalIntakeAvailable();
   return (
     <div className="home-concept">
       <header className="concept-hero">
         <p className="public-kicker">Центр ипотеки и недвижимости</p>
         <h1>Помогаем выбрать недвижимость и разобраться в условиях покупки</h1>
         <p className="public-lead">
-          {`${publicProfile.name}: ${publicProfile.experience}, ${publicProfile.education}. Можно обратиться с новостройкой, вторичным жильём, ипотекой, уже выбранным объектом или вопросом об инвестиции. Напишите, что хотите решить: подскажем, какая помощь нужна и что вы получите.`}
-        </p>
-        <p>
-          {intakeAvailable
-            ? "Если нужно подобрать варианты на сайте, это отдельный шаг. Он не заменяет разговор о конкретной сделке."
-            : "Подбор вариантов через сайт сейчас не принимает новые запросы. Напишите Елене или позвоните."}
+          {`${publicProfile.name}: ${publicProfile.experience}, ${publicProfile.education}. Новостройка, квартира или дом, ипотека, уже выбранный объект или вложение: разбираем вашу задачу и показываем, на что опираться до решения.`}
         </p>
         <div className="public-hero-actions">
           <Link
@@ -147,18 +100,6 @@ export default function HomePage() {
           >
             {publicProfile.phone.label}
           </a>
-          {intakeAvailable ? (
-            <Link className="button button-secondary" href="/selection">
-              Начать бесплатный подбор
-            </Link>
-          ) : (
-            <Link
-              className="button button-secondary"
-              href={publicProfile.contactsHref}
-            >
-              Перейти к контактам
-            </Link>
-          )}
         </div>
       </header>
 
@@ -173,7 +114,8 @@ export default function HomePage() {
               <div
                 className="direction-visual"
                 data-theme={direction.theme}
-                aria-hidden="true"
+                role="img"
+                aria-label={direction.photo}
               />
               <div className="direction-copy">
                 <p className="public-kicker">{direction.kicker}</p>
@@ -188,48 +130,44 @@ export default function HomePage() {
                   <strong>Результат. </strong>
                   {direction.result}
                 </p>
-                <div className="public-hero-actions">
-                  {direction.links.map((link) => (
-                    <Link
-                      key={link.label}
-                      className={
-                        link.primary
-                          ? "button button-primary"
-                          : "button button-secondary"
-                      }
-                      href={link.href}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
+                {direction.links.map((link) => (
+                  <p key={link.href}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </p>
+                ))}
               </div>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="concept-plain" aria-label="Как проходит обращение">
-        <h2>Как проходит обращение</h2>
+      <section className="concept-plain" aria-label="Как проходит работа">
+        <h2>Как проходит работа</h2>
         <ol className="public-list">
+          <li>Сначала понятна задача и то, какой результат вам нужен.</li>
           <li>
-            Вы коротко пишете, что хотите купить или какой вопрос остался.
-          </li>
-          <li>Согласуем, какая помощь нужна и что войдёт в работу.</li>
-          <li>
-            Вы получаете результат: сравнение, список вопросов или письменный
-            разбор.
+            До начала согласуем объём, срок и стоимость. После этого приступаем
+            к работе.
           </li>
           <li>
-            Стоимость называем после того, как ясен объём. На сайте нет прайса.
+            Сравниваем условия и отделяем подтверждённое от того, что пока
+            только обещано.
+          </li>
+          <li>
+            Вы получаете результат: что подходит, что проверить и какой
+            следующий шаг.
           </li>
         </ol>
         <p>
-          <Link href="/how-it-works">Как устроен подбор, когда он открыт</Link>
+          <Link href="/how-it-works">Как проходит подбор</Link>
         </p>
       </section>
 
       <section className="expert-summary" aria-labelledby="home-expert-title">
+        <figure className="expert-portrait">
+          <div className="expert-portrait-frame" aria-hidden="true" />
+          <figcaption>Место для портрета Елены Бочаровой</figcaption>
+        </figure>
         <div>
           <p className="public-kicker">Эксперт</p>
           <h2 id="home-expert-title">{publicProfile.name}</h2>
@@ -238,18 +176,15 @@ export default function HomePage() {
             <li>{publicProfile.education}</li>
           </ul>
           <p>
-            {publicProfile.brand}. Можно написать напрямую: коротко опишите
-            объект или вопрос. Документы в первое сообщение не нужны.
+            {publicProfile.brand}. Разбирает объект, документы и условия покупки
+            до решения.
           </p>
-        </div>
-        <div className="expert-summary-actions">
           <a
             className="button button-primary"
             href={publicProfile.telegram.href}
           >
             {publicProfile.telegram.label}
           </a>
-          <Link href="/about">Об эксперте</Link>
         </div>
       </section>
     </div>

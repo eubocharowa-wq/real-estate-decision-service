@@ -374,7 +374,7 @@ describe("public content pages", () => {
     const home = screen.getByRole("region", { name: "Направления" });
     expect(
       within(home)
-        .getByRole("link", { name: "Открыть гид по новостройкам" })
+        .getByRole("link", { name: "Гид по новостройкам" })
         .getAttribute("href"),
     ).toBe("/new-buildings");
     expect(
@@ -424,22 +424,16 @@ describe("public content pages", () => {
       </>,
     );
 
-    expect(
-      screen.getByText(
-        /Подбор вариантов через сайт сейчас не принимает новые запросы/,
-      ),
-    ).toBeDefined();
+    expect(screen.queryByText(/не принимает новые запросы/)).toBeNull();
     expect(
       screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
     ).toBeNull();
     expect(
-      screen
-        .getByRole("link", { name: "Обсудить с Еленой" })
-        .getAttribute("href"),
-    ).toBe("/about#contacts");
+      screen.getByText(/До начала согласуем объём, срок и стоимость/),
+    ).toBeDefined();
     expect(
       screen
-        .getByRole("link", { name: "Перейти к контактам" })
+        .getByRole("link", { name: "Обсудить с Еленой" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
     expect(
@@ -468,7 +462,10 @@ describe("public content pages", () => {
         name: "Гид по новостройкам Тулы",
       }),
     ).toBeDefined();
-    expect(screen.getByText(/Каталога на этой странице нет/)).toBeDefined();
+    expect(screen.getByText(/а не каталог объявлений/)).toBeDefined();
+    expect(
+      screen.getByText(/Объём, срок и стоимость согласуем до начала/),
+    ).toBeDefined();
     expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(newBuildingsMetadata.robots).toEqual({
       index: false,
@@ -536,11 +533,12 @@ describe("public content pages", () => {
         .getByRole("link", { name: "Обсудить задачу с Еленой" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
-    for (const link of screen.getAllByRole("link", {
-      name: "Начать бесплатный подбор",
-    })) {
-      expect(link.getAttribute("href")).toBe("/selection");
-    }
+    expect(
+      screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
+    ).toBeNull();
+    expect(
+      screen.getByText("Место для портрета Елены Бочаровой"),
+    ).toBeDefined();
   });
 
   it("renders materials with case-study cards linking to their own pages", () => {

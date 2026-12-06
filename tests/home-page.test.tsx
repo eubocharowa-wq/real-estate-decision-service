@@ -18,6 +18,7 @@ describe("HomePage", () => {
     expect(html).toContain('href="/new-buildings"');
     expect(html).toContain('href="/property-check"');
     expect(html).toContain('href="/how-it-works"');
+    expect(html).not.toContain("не принимает новые запросы");
   });
 
   it("offers a way in for buyers who already have a listing, next to the main CTA", () => {
