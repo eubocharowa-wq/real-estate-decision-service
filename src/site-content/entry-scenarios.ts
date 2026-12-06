@@ -1,8 +1,9 @@
 /**
  * MKT-01 entry choices. Destinations are existing pages only.
  * Digital intake follows the server write policy. While it is closed, or
- * when GitHub Pages has removed `/add-url`, the next action is Elena's
- * contact. `/mortgage/complex` and `/property-check` are not linked.
+ * when GitHub Pages has removed `/add-url`, a search goes to Elena's
+ * contact. A buyer who already has an object goes to the static
+ * `/property-check` page. `/mortgage/complex` is not linked.
  */
 
 import { evaluatePublicDataWriteAccess } from "../privacy/public-data-write-guard";
@@ -35,11 +36,10 @@ export const entryScenarios: readonly EntryScenario[] = [
     id: "chosen",
     title: "Объект уже выбран",
     openText:
-      "У меня уже есть вариант. Его можно разобрать отдельно: что совпадает с вашей задачей и что стоит проверить до решения.",
+      "У меня уже есть вариант. Разберём объект, доступные документы, стоимость и условия сделки в согласованном объёме.",
     closedText:
-      "У меня уже есть вариант. Ссылку через сайт сейчас отправить нельзя. Напишите Елене, где находится объект и что нужно проверить.",
-    href: "/add-url",
-    closedHref: expertContactHref,
+      "У меня уже есть вариант. Разберём объект, доступные документы, стоимость и условия сделки в согласованном объёме.",
+    href: "/property-check",
   },
   {
     id: "complex",

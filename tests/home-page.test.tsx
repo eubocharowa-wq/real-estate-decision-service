@@ -19,7 +19,7 @@ describe("HomePage", () => {
   it("offers a way in for buyers who already have a listing, next to the main CTA", () => {
     const html = renderToStaticMarkup(<HomePage />);
 
-    expect(html).toContain('href="/add-url"');
+    expect(html).toContain('href="/property-check"');
     expect(html).toContain("У меня уже есть вариант");
   });
 
