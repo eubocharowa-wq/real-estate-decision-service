@@ -24,6 +24,9 @@ import CaseStudyPage, {
 } from "../app/(public)/materials/[materialSlug]/page";
 import MethodologyPage from "../app/(public)/methodology/page";
 import HomePage from "../app/(public)/page";
+import PropertyCheckPage, {
+  metadata as propertyCheckMetadata,
+} from "../app/(public)/property-check/page";
 import PrivacyPage, {
   metadata as privacyMetadata,
 } from "../app/(public)/privacy/page";
@@ -346,7 +349,7 @@ describe("public content pages", () => {
       within(headerScenarios)
         .getByRole("link", { name: "Объект уже выбран" })
         .getAttribute("href"),
-    ).toBe("/add-url");
+    ).toBe("/property-check");
     expect(
       within(headerScenarios)
         .getByRole("link", { name: "Сложная ипотека или сделка" })
@@ -390,12 +393,11 @@ describe("public content pages", () => {
 
     expect(container.innerHTML).not.toContain('href="/add-url"');
     expect(container.innerHTML).not.toContain('href="/mortgage/complex"');
-    expect(container.innerHTML).not.toContain('href="/property-check"');
     expect(
       screen
         .getAllByRole("link", { name: "Объект уже выбран" })[0]
         .getAttribute("href"),
-    ).toBe("/about#contacts");
+    ).toBe("/property-check");
     expect(
       screen
         .getAllByRole("link", { name: "Сложная ипотека или сделка" })[0]
@@ -428,17 +430,64 @@ describe("public content pages", () => {
         .getByRole("link", { name: "Перейти к контактам" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
-    for (const name of ["Ищу недвижимость", "Объект уже выбран"]) {
-      expect(
-        screen.getAllByRole("link", { name })[0].getAttribute("href"),
-      ).toBe("/about#contacts");
-    }
+    expect(
+      screen
+        .getAllByRole("link", { name: "Ищу недвижимость" })[0]
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen
+        .getAllByRole("link", { name: "Объект уже выбран" })[0]
+        .getAttribute("href"),
+    ).toBe("/property-check");
     expect(
       screen
         .getAllByRole("link", { name: "Сложная ипотека или сделка" })[0]
         .getAttribute("href"),
     ).toBe("/expert-review");
     expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("explains a chosen object without a price, a form, or a client case", () => {
+    const { container } = render(<PropertyCheckPage />);
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Проверьте объект до аванса и сделки",
+      }),
+    ).toBeDefined();
+    expect(screen.getByText("Дистанционная проверка")).toBeDefined();
+    expect(screen.getByText("Выездная проверка")).toBeDefined();
+    expect(screen.getByText(/не полная проверка/)).toBeDefined();
+    expect(screen.getByText(/не разбор чьей-то квартиры/)).toBeDefined();
+    expect(
+      screen.getByText(/Стоимость на этой странице не указана/),
+    ).toBeDefined();
+    expect(screen.getByText("Елена Бочарова")).toBeDefined();
+    expect(screen.getByText("15 лет в недвижимости")).toBeDefined();
+    expect(screen.getByText("Высшее юридическое образование")).toBeDefined();
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+    expect(
+      screen
+        .getByRole("link", { name: "Написать Елене в Telegram" })
+        .getAttribute("href"),
+    ).toBe("https://t.me/ELENA_BOCHAROWA");
+    expect(
+      screen
+        .getByRole("link", { name: "+7 (910) 943-44-22" })
+        .getAttribute("href"),
+    ).toBe("tel:+79109434422");
+    expect(
+      screen
+        .getByRole("link", { name: "Контакты на сайте" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(propertyCheckMetadata.robots).toEqual({
+      index: false,
+      follow: false,
+    });
   });
 
   it("ends a complex case at Elena when digital intake is closed", () => {
