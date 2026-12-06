@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { isDigitalIntakeAvailable } from "../../../src/site-content/entry-scenarios";
+import { publicProfile } from "../../../src/site-content/public-profile";
 import { PublicCta, PublicPageHero } from "../public-page-components";
 
 export const metadata: Metadata = {
@@ -26,6 +28,7 @@ const triggers = [
 // selection product stays light — one design system, two densities, see
 // app/design-system.css.
 export default function ExpertReviewPage() {
+  const intakeAvailable = isDigitalIntakeAvailable();
   return (
     <div data-contour="invest">
       <PublicPageHero
@@ -85,8 +88,18 @@ export default function ExpertReviewPage() {
       </section>
 
       <PublicCta
-        title="Сначала бесплатный подбор"
-        text="Проверку удобнее заказывать, когда уже понятно, какое именно условие вызывает сомнение. Начните с подбора — он покажет, что осталось неподтверждённым."
+        title={
+          intakeAvailable
+            ? "Сначала бесплатный подбор"
+            : "Обсудить эту ситуацию с Еленой"
+        }
+        text={
+          intakeAvailable
+            ? "Проверку удобнее заказывать, когда уже понятно, какое именно условие вызывает сомнение. Начните с подбора — он покажет, что осталось неподтверждённым."
+            : "Цифровой подбор сейчас не принимает новые запросы. Для сложной ипотеки или сделки следующий шаг — прямой разговор: что уже известно и какой вопрос нужно разобрать."
+        }
+        href={intakeAvailable ? "/selection" : publicProfile.contactsHref}
+        action={intakeAvailable ? "Начать бесплатный подбор" : "Написать Елене"}
       />
     </div>
   );

@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import {
+  entryScenarioHref,
+  entryScenarioText,
+  entryScenarios,
+  isDigitalIntakeAvailable,
+} from "../../src/site-content/entry-scenarios";
 import { publicProfile } from "../../src/site-content/public-profile";
 import { PublicCta, PublicPageHero } from "./public-page-components";
 
@@ -33,29 +39,42 @@ const steps = [
 ];
 
 export default function HomePage() {
-  // app/add-url is one of the server-only routes scripts/prepare-github-pages-preview.mjs
-  // deletes before the static export builds; linking to it there would be a
-  // dead link (see scripts/check-pages-preview-links.mjs).
-  const isPagesPreview = process.env.GITHUB_PAGES_STATIC_PREVIEW === "1";
+  const intakeAvailable = isDigitalIntakeAvailable();
   return (
     <>
-      <PublicPageHero
-        eyebrow="Выбор недвижимости"
-        title="Помогаем выбрать недвижимость, а не листать объявления"
-        lead="Расскажите, какую задачу вы решаете покупкой. Сервис подберёт подходящие варианты, объяснит, почему каждый из них вам подходит, где придётся пойти на компромисс и что ещё стоит проверить перед решением."
-      >
-        <Link className="button button-primary" href="/selection">
-          Начать бесплатный подбор
-        </Link>
-        {isPagesPreview ? null : (
-          <Link className="button button-ghost" href="/add-url">
-            У меня уже есть вариант
-          </Link>
-        )}
-        <Link className="button button-secondary" href="/how-it-works">
-          Как это работает
-        </Link>
-      </PublicPageHero>
+      <div className="home-intro">
+        <PublicPageHero
+          eyebrow="Выбор недвижимости"
+          title="Помогаем выбрать недвижимость, а не листать объявления"
+          lead={
+            intakeAvailable
+              ? "Расскажите, какую задачу вы решаете покупкой. Сервис подберёт подходящие варианты, объяснит, почему каждый из них вам подходит, где придётся пойти на компромисс и что ещё стоит проверить перед решением."
+              : "Цифровой подбор сейчас не принимает новые запросы. Задачу можно обсудить с Еленой: что вы ищете, какой объект уже выбран или что в сделке осталось неясным."
+          }
+        />
+        <section
+          className="entry-scenarios"
+          aria-labelledby="entry-scenarios-title"
+        >
+          <h2 id="entry-scenarios-title">С чего начать</h2>
+          <ul className="entry-scenario-list">
+            {entryScenarios.map((scenario) => (
+              <li key={scenario.id}>
+                <Link
+                  href={entryScenarioHref(scenario)}
+                  aria-describedby={`scenario-${scenario.id}-text`}
+                  aria-labelledby={`scenario-${scenario.id}-title`}
+                >
+                  <h3 id={`scenario-${scenario.id}-title`}>{scenario.title}</h3>
+                  <p id={`scenario-${scenario.id}-text`}>
+                    {entryScenarioText(scenario)}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <section
         className="public-section"
@@ -79,6 +98,12 @@ export default function HomePage() {
 
       <section className="public-section" aria-label="Как проходит подбор">
         <h2>Как проходит подбор</h2>
+        {intakeAvailable ? null : (
+          <p>
+            Так подбор устроен, когда приём запросов на сайте открыт. Сейчас
+            новый запрос через сайт не отправить.
+          </p>
+        )}
         <ol className="public-list">
           {steps.map((step) => (
             <li key={step}>{step}</li>
@@ -128,8 +153,20 @@ export default function HomePage() {
       </section>
 
       <PublicCta
-        title="Начните с описания задачи"
-        text="Подбор бесплатный. Достаточно нескольких предложений о том, что для вас важно."
+        title={
+          intakeAvailable
+            ? "Начните с описания задачи"
+            : "Обсудите задачу с Еленой"
+        }
+        text={
+          intakeAvailable
+            ? "Подбор бесплатный. Достаточно нескольких предложений о том, что для вас важно."
+            : "Подбор на сайте сейчас не принимает новые запросы. Достаточно коротко описать ситуацию в сообщении или по телефону."
+        }
+        href={intakeAvailable ? "/selection" : publicProfile.contactsHref}
+        action={
+          intakeAvailable ? "Начать бесплатный подбор" : "Перейти к контактам"
+        }
       />
     </>
   );

@@ -325,6 +325,133 @@ describe("public content pages", () => {
     expect(aboutMetadata.robots).toEqual({ index: false, follow: false });
   });
 
+  it("offers three entry scenarios with live destinations", () => {
+    render(
+      <>
+        <SiteHeader />
+        <HomePage />
+        <SiteFooter />
+      </>,
+    );
+
+    const scenarios = screen.getAllByRole("navigation", { name: "Сценарии" });
+    expect(scenarios.length).toBeGreaterThan(0);
+    const headerScenarios = scenarios[0];
+    expect(
+      within(headerScenarios)
+        .getByRole("link", { name: "Ищу недвижимость" })
+        .getAttribute("href"),
+    ).toBe("/selection");
+    expect(
+      within(headerScenarios)
+        .getByRole("link", { name: "Объект уже выбран" })
+        .getAttribute("href"),
+    ).toBe("/add-url");
+    expect(
+      within(headerScenarios)
+        .getByRole("link", { name: "Сложная ипотека или сделка" })
+        .getAttribute("href"),
+    ).toBe("/expert-review");
+
+    const menu = screen.getByRole("navigation", { name: "Меню разделов" });
+    const footer = screen.getByRole("region", { name: "Сценарии" });
+    for (const label of [
+      "Ищу недвижимость",
+      "Объект уже выбран",
+      "Сложная ипотека или сделка",
+    ]) {
+      expect(within(menu).getByRole("link", { name: label })).toBeDefined();
+      expect(within(footer).getByRole("link", { name: label })).toBeDefined();
+    }
+
+    const home = screen.getByRole("region", { name: "С чего начать" });
+    expect(
+      within(home)
+        .getByRole("link", { name: "Ищу недвижимость" })
+        .getAttribute("href"),
+    ).toBe("/selection");
+    expect(home.querySelector("form, input, textarea")).toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "Обсудить задачу с Еленой" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+  });
+
+  it("does not link the static preview at the removed add-url route", () => {
+    vi.stubEnv("GITHUB_PAGES_STATIC_PREVIEW", "1");
+    const { container } = render(
+      <>
+        <SiteHeader />
+        <HomePage />
+        <SiteFooter />
+      </>,
+    );
+
+    expect(container.innerHTML).not.toContain('href="/add-url"');
+    expect(container.innerHTML).not.toContain('href="/mortgage/complex"');
+    expect(container.innerHTML).not.toContain('href="/property-check"');
+    expect(
+      screen
+        .getAllByRole("link", { name: "Объект уже выбран" })[0]
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen
+        .getAllByRole("link", { name: "Сложная ипотека или сделка" })[0]
+        .getAttribute("href"),
+    ).toBe("/expert-review");
+  });
+
+  it("sends closed digital intake to Elena instead of promising a new request", () => {
+    vi.stubEnv("REDS_PUBLIC_DATA_WRITE_MODE", "disabled");
+    render(
+      <>
+        <SiteHeader />
+        <HomePage />
+      </>,
+    );
+
+    expect(
+      screen.getByText(/Цифровой подбор сейчас не принимает новые запросы/),
+    ).toBeDefined();
+    expect(
+      screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
+    ).toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "Обсудить с Еленой" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen
+        .getByRole("link", { name: "Перейти к контактам" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    for (const name of ["Ищу недвижимость", "Объект уже выбран"]) {
+      expect(
+        screen.getAllByRole("link", { name })[0].getAttribute("href"),
+      ).toBe("/about#contacts");
+    }
+    expect(
+      screen
+        .getAllByRole("link", { name: "Сложная ипотека или сделка" })[0]
+        .getAttribute("href"),
+    ).toBe("/expert-review");
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("ends a complex case at Elena when digital intake is closed", () => {
+    vi.stubEnv("REDS_PUBLIC_DATA_WRITE_MODE", "disabled");
+    render(<ExpertReviewPage />);
+    expect(
+      screen.getByRole("link", { name: "Написать Елене" }).getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
+    ).toBeNull();
+  });
+
   it("lets a home-page visitor reach the expert without entering a selection journey", () => {
     render(<HomePage />);
     expect(
