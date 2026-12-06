@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import {
+  entryScenarioHref,
+  entryScenarios,
+} from "../../src/site-content/entry-scenarios";
 import { publicProfile } from "../../src/site-content/public-profile";
 import { PublicCta, PublicPageHero } from "./public-page-components";
 
@@ -33,29 +37,35 @@ const steps = [
 ];
 
 export default function HomePage() {
-  // app/add-url is one of the server-only routes scripts/prepare-github-pages-preview.mjs
-  // deletes before the static export builds; linking to it there would be a
-  // dead link (see scripts/check-pages-preview-links.mjs).
-  const isPagesPreview = process.env.GITHUB_PAGES_STATIC_PREVIEW === "1";
   return (
     <>
-      <PublicPageHero
-        eyebrow="Выбор недвижимости"
-        title="Помогаем выбрать недвижимость, а не листать объявления"
-        lead="Расскажите, какую задачу вы решаете покупкой. Сервис подберёт подходящие варианты, объяснит, почему каждый из них вам подходит, где придётся пойти на компромисс и что ещё стоит проверить перед решением."
-      >
-        <Link className="button button-primary" href="/selection">
-          Начать бесплатный подбор
-        </Link>
-        {isPagesPreview ? null : (
-          <Link className="button button-ghost" href="/add-url">
-            У меня уже есть вариант
-          </Link>
-        )}
-        <Link className="button button-secondary" href="/how-it-works">
-          Как это работает
-        </Link>
-      </PublicPageHero>
+      <div className="home-intro">
+        <PublicPageHero
+          eyebrow="Выбор недвижимости"
+          title="Помогаем выбрать недвижимость, а не листать объявления"
+          lead="Расскажите, какую задачу вы решаете покупкой. Сервис подберёт подходящие варианты, объяснит, почему каждый из них вам подходит, где придётся пойти на компромисс и что ещё стоит проверить перед решением."
+        />
+        <section
+          className="entry-scenarios"
+          aria-labelledby="entry-scenarios-title"
+        >
+          <h2 id="entry-scenarios-title">С чего начать</h2>
+          <ul className="entry-scenario-list">
+            {entryScenarios.map((scenario) => (
+              <li key={scenario.id}>
+                <Link
+                  href={entryScenarioHref(scenario)}
+                  aria-describedby={`scenario-${scenario.id}-text`}
+                  aria-labelledby={`scenario-${scenario.id}-title`}
+                >
+                  <h3 id={`scenario-${scenario.id}-title`}>{scenario.title}</h3>
+                  <p id={`scenario-${scenario.id}-text`}>{scenario.text}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <section
         className="public-section"

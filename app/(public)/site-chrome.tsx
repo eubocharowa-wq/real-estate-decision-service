@@ -1,6 +1,10 @@
 import Link from "next/link";
 
 import { resolvePilotRuntimeConfig } from "../../src/pilot-hardening/config";
+import {
+  entryScenarioHref,
+  entryScenarios,
+} from "../../src/site-content/entry-scenarios";
 import { publicProfile } from "../../src/site-content/public-profile";
 
 type NavigationItem = Readonly<{
@@ -31,6 +35,14 @@ const navigation: readonly NavigationItem[] = [
 ].filter(
   (item) => !isPagesPreview || !PAGES_PREVIEW_EXCLUDED_HREFS.has(item.href),
 );
+
+function ScenarioLinks() {
+  return entryScenarios.map((scenario) => (
+    <Link key={scenario.id} href={entryScenarioHref(scenario)}>
+      {scenario.title}
+    </Link>
+  ));
+}
 
 const aboutLink: NavigationItem = { href: "/about", label: "Об эксперте" };
 const contactsLink: NavigationItem = {
@@ -71,6 +83,10 @@ export function SiteHeader() {
           ))}
         </nav>
 
+        <nav className="site-scenarios" aria-label="Сценарии">
+          <ScenarioLinks />
+        </nav>
+
         <Link className="site-header-contact" href={contactsLink.href}>
           {contactsLink.label}
         </Link>
@@ -85,6 +101,7 @@ export function SiteHeader() {
         <details className="site-menu">
           <summary>Меню</summary>
           <nav aria-label="Меню разделов">
+            <ScenarioLinks />
             {[...navigation, aboutLink, contactsLink].map((item) => (
               <Link key={item.href} href={item.href}>
                 {item.label}
@@ -101,6 +118,20 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
+        <section
+          className="site-footer-column site-footer-scenarios"
+          aria-label="Сценарии"
+        >
+          <h2>Сценарии</h2>
+          <ul>
+            {entryScenarios.map((scenario) => (
+              <li key={scenario.id}>
+                <Link href={entryScenarioHref(scenario)}>{scenario.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="site-footer-column" aria-label="Продукт">
           <h2>Продукт</h2>
           <ul>

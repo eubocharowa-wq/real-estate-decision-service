@@ -325,6 +325,84 @@ describe("public content pages", () => {
     expect(aboutMetadata.robots).toEqual({ index: false, follow: false });
   });
 
+  it("offers three entry scenarios with live destinations", () => {
+    render(
+      <>
+        <SiteHeader />
+        <HomePage />
+        <SiteFooter />
+      </>,
+    );
+
+    const scenarios = screen.getAllByRole("navigation", { name: "Сценарии" });
+    expect(scenarios.length).toBeGreaterThan(0);
+    const headerScenarios = scenarios[0];
+    expect(
+      within(headerScenarios)
+        .getByRole("link", { name: "Ищу недвижимость" })
+        .getAttribute("href"),
+    ).toBe("/selection");
+    expect(
+      within(headerScenarios)
+        .getByRole("link", { name: "Объект уже выбран" })
+        .getAttribute("href"),
+    ).toBe("/add-url");
+    expect(
+      within(headerScenarios)
+        .getByRole("link", { name: "Сложная ипотека или сделка" })
+        .getAttribute("href"),
+    ).toBe("/expert-review");
+
+    const menu = screen.getByRole("navigation", { name: "Меню разделов" });
+    const footer = screen.getByRole("region", { name: "Сценарии" });
+    for (const label of [
+      "Ищу недвижимость",
+      "Объект уже выбран",
+      "Сложная ипотека или сделка",
+    ]) {
+      expect(within(menu).getByRole("link", { name: label })).toBeDefined();
+      expect(within(footer).getByRole("link", { name: label })).toBeDefined();
+    }
+
+    const home = screen.getByRole("region", { name: "С чего начать" });
+    expect(
+      within(home)
+        .getByRole("link", { name: "Ищу недвижимость" })
+        .getAttribute("href"),
+    ).toBe("/selection");
+    expect(home.querySelector("form, input, textarea")).toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "Обсудить задачу с Еленой" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+  });
+
+  it("does not link the static preview at the removed add-url route", () => {
+    vi.stubEnv("GITHUB_PAGES_STATIC_PREVIEW", "1");
+    const { container } = render(
+      <>
+        <SiteHeader />
+        <HomePage />
+        <SiteFooter />
+      </>,
+    );
+
+    expect(container.innerHTML).not.toContain('href="/add-url"');
+    expect(container.innerHTML).not.toContain('href="/mortgage/complex"');
+    expect(container.innerHTML).not.toContain('href="/property-check"');
+    expect(
+      screen
+        .getAllByRole("link", { name: "Объект уже выбран" })[0]
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen
+        .getAllByRole("link", { name: "Сложная ипотека или сделка" })[0]
+        .getAttribute("href"),
+    ).toBe("/expert-review");
+  });
+
   it("lets a home-page visitor reach the expert without entering a selection journey", () => {
     render(<HomePage />);
     expect(
