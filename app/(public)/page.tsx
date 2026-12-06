@@ -3,7 +3,9 @@ import Link from "next/link";
 
 import {
   entryScenarioHref,
+  entryScenarioText,
   entryScenarios,
+  isDigitalIntakeAvailable,
 } from "../../src/site-content/entry-scenarios";
 import { publicProfile } from "../../src/site-content/public-profile";
 import { PublicCta, PublicPageHero } from "./public-page-components";
@@ -37,13 +39,18 @@ const steps = [
 ];
 
 export default function HomePage() {
+  const intakeAvailable = isDigitalIntakeAvailable();
   return (
     <>
       <div className="home-intro">
         <PublicPageHero
           eyebrow="Выбор недвижимости"
           title="Помогаем выбрать недвижимость, а не листать объявления"
-          lead="Расскажите, какую задачу вы решаете покупкой. Сервис подберёт подходящие варианты, объяснит, почему каждый из них вам подходит, где придётся пойти на компромисс и что ещё стоит проверить перед решением."
+          lead={
+            intakeAvailable
+              ? "Расскажите, какую задачу вы решаете покупкой. Сервис подберёт подходящие варианты, объяснит, почему каждый из них вам подходит, где придётся пойти на компромисс и что ещё стоит проверить перед решением."
+              : "Цифровой подбор сейчас не принимает новые запросы. Задачу можно обсудить с Еленой: что вы ищете, какой объект уже выбран или что в сделке осталось неясным."
+          }
         />
         <section
           className="entry-scenarios"
@@ -59,7 +66,9 @@ export default function HomePage() {
                   aria-labelledby={`scenario-${scenario.id}-title`}
                 >
                   <h3 id={`scenario-${scenario.id}-title`}>{scenario.title}</h3>
-                  <p id={`scenario-${scenario.id}-text`}>{scenario.text}</p>
+                  <p id={`scenario-${scenario.id}-text`}>
+                    {entryScenarioText(scenario)}
+                  </p>
                 </Link>
               </li>
             ))}
@@ -89,6 +98,12 @@ export default function HomePage() {
 
       <section className="public-section" aria-label="Как проходит подбор">
         <h2>Как проходит подбор</h2>
+        {intakeAvailable ? null : (
+          <p>
+            Так подбор устроен, когда приём запросов на сайте открыт. Сейчас
+            новый запрос через сайт не отправить.
+          </p>
+        )}
         <ol className="public-list">
           {steps.map((step) => (
             <li key={step}>{step}</li>
@@ -138,8 +153,20 @@ export default function HomePage() {
       </section>
 
       <PublicCta
-        title="Начните с описания задачи"
-        text="Подбор бесплатный. Достаточно нескольких предложений о том, что для вас важно."
+        title={
+          intakeAvailable
+            ? "Начните с описания задачи"
+            : "Обсудите задачу с Еленой"
+        }
+        text={
+          intakeAvailable
+            ? "Подбор бесплатный. Достаточно нескольких предложений о том, что для вас важно."
+            : "Подбор на сайте сейчас не принимает новые запросы. Достаточно коротко описать ситуацию в сообщении или по телефону."
+        }
+        href={intakeAvailable ? "/selection" : publicProfile.contactsHref}
+        action={
+          intakeAvailable ? "Начать бесплатный подбор" : "Перейти к контактам"
+        }
       />
     </>
   );

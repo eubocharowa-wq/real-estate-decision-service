@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { publicProfile } from "../src/site-content/public-profile";
+
 /** Informational fallback only; the API policy remains the write boundary. */
 export function PublicDataWriteNotice({
   headingLevel = 2,
@@ -13,12 +15,30 @@ export function PublicDataWriteNotice({
         Приём новых запросов временно закрыт
       </Heading>
       <p>
-        Сейчас отправить новую задачу через сайт нельзя. Пожалуйста, вернитесь
-        позже.
+        Сейчас отправить новую задачу через сайт нельзя. Её можно обсудить с
+        Еленой напрямую: что вы ищете, какой объект уже выбран или что в сделке
+        осталось неясным.
       </p>
-      <Link className="button button-secondary" href="/methodology">
-        Как проверяем информацию
-      </Link>
+      <div className="public-hero-actions">
+        <Link
+          className="button button-primary"
+          href={publicProfile.contactsHref}
+        >
+          Обсудить задачу с Еленой
+        </Link>
+        <a
+          className="button button-secondary"
+          href={publicProfile.telegram.href}
+        >
+          {publicProfile.telegram.label}
+        </a>
+        <a className="button button-secondary" href={publicProfile.phone.href}>
+          {publicProfile.phone.label}
+        </a>
+      </div>
+      <p>
+        <Link href="/methodology">Как проверяем информацию</Link>
+      </p>
     </section>
   );
 }

@@ -4,6 +4,7 @@ import { resolvePilotRuntimeConfig } from "../../src/pilot-hardening/config";
 import {
   entryScenarioHref,
   entryScenarios,
+  isDigitalIntakeAvailable,
 } from "../../src/site-content/entry-scenarios";
 import { publicProfile } from "../../src/site-content/public-profile";
 
@@ -65,6 +66,7 @@ export function PilotModeBanner() {
 }
 
 export function SiteHeader() {
+  const intakeAvailable = isDigitalIntakeAvailable();
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -93,9 +95,9 @@ export function SiteHeader() {
 
         <Link
           className="button button-primary button-small site-header-cta"
-          href="/selection"
+          href={intakeAvailable ? "/selection" : publicProfile.contactsHref}
         >
-          Начать подбор
+          {intakeAvailable ? "Начать подбор" : "Обсудить с Еленой"}
         </Link>
 
         <details className="site-menu">

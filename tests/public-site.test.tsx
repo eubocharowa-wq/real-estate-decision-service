@@ -403,6 +403,55 @@ describe("public content pages", () => {
     ).toBe("/expert-review");
   });
 
+  it("sends closed digital intake to Elena instead of promising a new request", () => {
+    vi.stubEnv("REDS_PUBLIC_DATA_WRITE_MODE", "disabled");
+    render(
+      <>
+        <SiteHeader />
+        <HomePage />
+      </>,
+    );
+
+    expect(
+      screen.getByText(/Цифровой подбор сейчас не принимает новые запросы/),
+    ).toBeDefined();
+    expect(
+      screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
+    ).toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "Обсудить с Еленой" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen
+        .getByRole("link", { name: "Перейти к контактам" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    for (const name of ["Ищу недвижимость", "Объект уже выбран"]) {
+      expect(
+        screen.getAllByRole("link", { name })[0].getAttribute("href"),
+      ).toBe("/about#contacts");
+    }
+    expect(
+      screen
+        .getAllByRole("link", { name: "Сложная ипотека или сделка" })[0]
+        .getAttribute("href"),
+    ).toBe("/expert-review");
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("ends a complex case at Elena when digital intake is closed", () => {
+    vi.stubEnv("REDS_PUBLIC_DATA_WRITE_MODE", "disabled");
+    render(<ExpertReviewPage />);
+    expect(
+      screen.getByRole("link", { name: "Написать Елене" }).getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
+    ).toBeNull();
+  });
+
   it("lets a home-page visitor reach the expert without entering a selection journey", () => {
     render(<HomePage />);
     expect(
