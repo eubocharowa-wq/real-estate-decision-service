@@ -303,6 +303,9 @@ describe("public content pages", () => {
       screen.getByText(/Центр ипотеки и недвижимости «Основание»/),
     ).toBeDefined();
     expect(
+      container.querySelector('img[src="/brand/about-cover.webp"]'),
+    ).not.toBeNull();
+    expect(
       screen.queryByText(/Центр Бизнес|скрининг|брокерскими по смыслу/),
     ).toBeNull();
     const contacts = screen.getByRole("region", {
@@ -374,7 +377,7 @@ describe("public content pages", () => {
     const home = screen.getByRole("region", { name: "Направления" });
     expect(
       within(home)
-        .getByRole("link", { name: "Гид по новостройкам" })
+        .getByRole("link", { name: "Раздел «Новостройки»" })
         .getAttribute("href"),
     ).toBe("/new-buildings");
     expect(
@@ -413,6 +416,12 @@ describe("public content pages", () => {
         .getAllByRole("link", { name: "Сложная ипотека или сделка" })[0]
         .getAttribute("href"),
     ).toBe("/expert-review");
+    expect(container.innerHTML).toContain(
+      'src="/real-estate-decision-service/brand/brand-logo.webp"',
+    );
+    expect(container.innerHTML).toContain(
+      'src="/real-estate-decision-service/brand/home-cover.webp"',
+    );
   });
 
   it("sends closed digital intake to Elena instead of promising a new request", () => {
@@ -454,23 +463,30 @@ describe("public content pages", () => {
     expect(screen.queryByRole("textbox")).toBeNull();
   });
 
-  it("describes the Tula new-build guide without a catalogue", () => {
+  it("describes new buildings without a catalogue or a geographic limit", () => {
     const { container } = render(<NewBuildingsGuidePage />);
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Гид по новостройкам Тулы",
+        name: "Новостройки",
       }),
     ).toBeDefined();
+    expect(screen.queryByText(/Гид по новостройкам/)).toBeNull();
     expect(screen.getByText(/а не каталог объявлений/)).toBeDefined();
+    expect(screen.getByText(/первый регион наполнения каталога/)).toBeDefined();
+    expect(screen.getByText(/не ограничение географии проекта/)).toBeDefined();
     expect(
       screen.getByText(/Объём, срок и стоимость согласуем до начала/),
     ).toBeDefined();
+    expect(
+      container.querySelector('img[src="/brand/new-buildings-cover.webp"]'),
+    ).not.toBeNull();
     expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(newBuildingsMetadata.robots).toEqual({
       index: false,
       follow: false,
     });
+    expect(newBuildingsMetadata.title).toBe("Новостройки — Основание");
   });
 
   it("explains a chosen object without a price, a form, or a client case", () => {
@@ -537,8 +553,11 @@ describe("public content pages", () => {
       screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
     ).toBeNull();
     expect(
-      screen.getByText("Место для портрета Елены Бочаровой"),
-    ).toBeDefined();
+      document.querySelector('img[src="/brand/elena-portrait.webp"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('img[src="/brand/home-cover.webp"]'),
+    ).not.toBeNull();
   });
 
   it("renders materials with case-study cards linking to their own pages", () => {

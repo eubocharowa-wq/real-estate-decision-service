@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import {
+  brandAssets,
+  illustrationCaption,
+} from "../../src/site-content/brand-assets";
 import { publicProfile } from "../../src/site-content/public-profile";
+import { BrandCover, BrandImage } from "./brand-media";
 
 export const metadata: Metadata = {
   title: "Основание — выбор недвижимости и условия покупки",
@@ -14,7 +19,8 @@ const directions = [
   {
     id: "new-buildings",
     theme: "new",
-    photo: "Место для фотографии новостройки",
+    image: brandAssets.newBuildings,
+    photo: "Иллюстрация двора жилого комплекса",
     kicker: "Приоритетное направление",
     title: "Новостройки",
     help: "Помогаем выбрать жилой комплекс и сравнить застройщиков, планировки и условия покупки.",
@@ -22,12 +28,13 @@ const directions = [
     included:
       "Сравниваем район, срок, планировку и обещания застройщика с тем, что уже можно подтвердить.",
     result: "Понятно, какой вариант рассматривать и что проверить до брони.",
-    links: [{ href: "/new-buildings", label: "Гид по новостройкам" }],
+    links: [{ href: "/new-buildings", label: "Раздел «Новостройки»" }],
   },
   {
     id: "secondary",
     theme: "secondary",
-    photo: "Место для фотографии вторичного жилья",
+    image: brandAssets.secondary,
+    photo: "Иллюстрация квартиры",
     kicker: "Квартиры, дома и участки",
     title: "Вторичная недвижимость",
     help: "Разбираем квартиру, дом или участок, который продаёт собственник.",
@@ -40,7 +47,8 @@ const directions = [
   {
     id: "mortgage",
     theme: "mortgage",
-    photo: "Место для фотографии по ипотеке",
+    image: brandAssets.mortgage,
+    photo: "Иллюстрация документов по покупке жилья",
     kicker: "Условия кредита",
     title: "Ипотека",
     help: "Разбираем условия кредитования и сложную ситуацию до подачи заявки.",
@@ -53,7 +61,8 @@ const directions = [
   {
     id: "check",
     theme: "check",
-    photo: "Место для фотографии проверки объекта",
+    image: brandAssets.propertyCheck,
+    photo: "Иллюстрация проверки фасада и документов",
     kicker: "Объект уже выбран",
     title: "Проверка недвижимости",
     help: "Проверяем объект, доступные документы, стоимость и условия сделки.",
@@ -67,7 +76,8 @@ const directions = [
   {
     id: "investment",
     theme: "investment",
-    photo: "Место для фотографии инвестиционного объекта",
+    image: brandAssets.investment,
+    photo: "Иллюстрация здания и площадки проекта",
     kicker: "До вложения денег",
     title: "Инвестиции",
     help: "Разбираем объект или проект до того, как вкладывать капитал.",
@@ -82,7 +92,14 @@ export default function HomePage() {
   return (
     <div className="home-concept">
       <header className="concept-hero">
-        <p className="public-kicker">Центр ипотеки и недвижимости</p>
+        <BrandCover
+          src={brandAssets.homeCover}
+          alt="Елена Бочарова и знак центра «Основание»"
+          width={1717}
+          height={916}
+          portrait
+        />
+        <p className="public-kicker">{publicProfile.brand}</p>
         <h1>Помогаем выбрать недвижимость и разобраться в условиях покупки</h1>
         <p className="public-lead">
           {`${publicProfile.name}: ${publicProfile.experience}, ${publicProfile.education}. Новостройка, квартира или дом, ипотека, уже выбранный объект или вложение: разбираем вашу задачу и показываем, на что опираться до решения.`}
@@ -111,12 +128,18 @@ export default function HomePage() {
               key={direction.id}
               className={`direction direction-${direction.theme}`}
             >
-              <div
-                className="direction-visual"
-                data-theme={direction.theme}
-                role="img"
-                aria-label={direction.photo}
-              />
+              <figure className="direction-visual">
+                <BrandImage
+                  src={direction.image}
+                  alt={direction.photo}
+                  width={1600}
+                  height={1200}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
+                {direction.id === "investment" ? (
+                  <figcaption>{illustrationCaption}</figcaption>
+                ) : null}
+              </figure>
               <div className="direction-copy">
                 <p className="public-kicker">{direction.kicker}</p>
                 <h3>{direction.title}</h3>
@@ -165,8 +188,14 @@ export default function HomePage() {
 
       <section className="expert-summary" aria-labelledby="home-expert-title">
         <figure className="expert-portrait">
-          <div className="expert-portrait-frame" aria-hidden="true" />
-          <figcaption>Место для портрета Елены Бочаровой</figcaption>
+          <BrandImage
+            src={brandAssets.portrait}
+            alt="Елена Бочарова"
+            width={1200}
+            height={1500}
+            style={{ width: "100%", height: "auto" }}
+          />
+          <figcaption>{publicProfile.name}</figcaption>
         </figure>
         <div>
           <p className="public-kicker">Эксперт</p>

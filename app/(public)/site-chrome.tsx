@@ -1,12 +1,14 @@
 import Link from "next/link";
 
 import { resolvePilotRuntimeConfig } from "../../src/pilot-hardening/config";
+import { brandAssets } from "../../src/site-content/brand-assets";
 import {
   entryScenarioHref,
   entryScenarios,
   isDigitalIntakeAvailable,
 } from "../../src/site-content/entry-scenarios";
 import { publicProfile } from "../../src/site-content/public-profile";
+import { BrandImage } from "./brand-media";
 
 type NavigationItem = Readonly<{
   href: string;
@@ -72,10 +74,19 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header-inner">
         <Link className="site-identity" href="/" aria-label="На главную">
-          <span className="site-identity-descriptor">
-            {publicProfile.brandDescriptor}
+          <BrandImage
+            className="site-logo"
+            src={brandAssets.logo}
+            alt=""
+            width={1254}
+            height={1254}
+          />
+          <span className="site-identity-text">
+            <span className="site-identity-descriptor">
+              {publicProfile.brandDescriptor}
+            </span>
+            <span className="brand-mark">{publicProfile.shortBrand}</span>
           </span>
-          <span className="brand-mark">{publicProfile.shortBrand}</span>
         </Link>
 
         <nav className="site-nav" aria-label="Основная навигация">

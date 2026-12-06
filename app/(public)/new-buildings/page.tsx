@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 
+import { brandAssets } from "../../../src/site-content/brand-assets";
 import { publicProfile } from "../../../src/site-content/public-profile";
+import { BrandCover } from "../brand-media";
 
 export const metadata: Metadata = {
-  title: "Гид по новостройкам Тулы — Основание",
+  title: "Новостройки — Основание",
   description:
-    "Елена Бочарова помогает выбрать новостройку в Туле: сравнить застройщиков, планировки и условия покупки до брони.",
+    "Елена Бочарова помогает выбрать новостройку: сравнить застройщиков, планировки и условия покупки до брони. Тула и Тульская область — первый регион наполнения каталога.",
   robots: { index: false, follow: false },
 };
 
@@ -20,18 +22,18 @@ export default function NewBuildingsGuidePage() {
   return (
     <div className="home-concept">
       <header className="concept-hero">
-        <p className="public-kicker">Новостройки</p>
-        <h1>Гид по новостройкам Тулы</h1>
-        <div
-          className="direction-visual"
-          data-theme="new"
-          role="img"
-          aria-label="Место для фотографии новостройки Тулы"
+        <p className="public-kicker">{publicProfile.brand}</p>
+        <h1>Новостройки</h1>
+        <BrandCover
+          src={brandAssets.newBuildingsCover}
+          alt="Иллюстрация новой жилой застройки"
+          width={1920}
+          height={1080}
         />
         <p className="public-lead">
-          Помогаем покупателю выбрать новостройку в Туле: сравнить застройщиков,
-          планировки и условия покупки до брони. Это работа эксперта с вашей
-          задачей, а не каталог объявлений.
+          Помогаем выбрать жилой комплекс и сравнить застройщиков, планировки и
+          условия покупки до брони. Это работа эксперта с вашей задачей, а не
+          каталог объявлений.
         </p>
       </header>
 
@@ -43,8 +45,9 @@ export default function NewBuildingsGuidePage() {
           ))}
         </ul>
         <p>
-          Тула и Тульская область — первая территория этой работы. Объём, срок и
-          стоимость согласуем до начала.
+          Тула и Тульская область — первый регион наполнения каталога, а не
+          ограничение географии проекта. Объём, срок и стоимость согласуем до
+          начала.
         </p>
       </section>
 
