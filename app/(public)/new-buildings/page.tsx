@@ -21,15 +21,16 @@ const help = [
 export default function NewBuildingsGuidePage() {
   return (
     <div className="home-concept">
+      <BrandCover
+        src={brandAssets.newBuildingsCover}
+        alt="Иллюстрация новой жилой застройки"
+        width={1920}
+        height={1080}
+        bleed
+      />
       <header className="concept-hero">
         <p className="public-kicker">{publicProfile.brand}</p>
         <h1>Новостройки</h1>
-        <BrandCover
-          src={brandAssets.newBuildingsCover}
-          alt="Иллюстрация новой жилой застройки"
-          width={1920}
-          height={1080}
-        />
         <p className="public-lead">
           Помогаем выбрать жилой комплекс и сравнить застройщиков, планировки и
           условия покупки до брони. Это работа эксперта с вашей задачей, а не

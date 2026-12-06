@@ -5,7 +5,6 @@ import { brandAssets } from "../../src/site-content/brand-assets";
 import {
   entryScenarioHref,
   entryScenarios,
-  isDigitalIntakeAvailable,
 } from "../../src/site-content/entry-scenarios";
 import { publicProfile } from "../../src/site-content/public-profile";
 import { BrandImage } from "./brand-media";
@@ -28,7 +27,21 @@ const PAGES_PREVIEW_EXCLUDED_HREFS: ReadonlySet<string> = new Set([
   "/comparison",
 ]);
 
-const navigation: readonly NavigationItem[] = [
+const aboutLink: NavigationItem = { href: "/about", label: "Об эксперте" };
+const contactsLink: NavigationItem = {
+  href: publicProfile.contactsHref,
+  label: "Контакты",
+};
+
+/** One header row. The longer product list stays in the footer, not a second bar. */
+const headerNavigation: readonly NavigationItem[] = [
+  { href: "/new-buildings", label: "Новостройки" },
+  { href: "/#mortgage", label: "Ипотека" },
+  aboutLink,
+  contactsLink,
+];
+
+const productNavigation: readonly NavigationItem[] = [
   { href: "/new-buildings", label: "Новостройки" },
   { href: "/selection", label: "Подбор" },
   { href: "/how-it-works", label: "Как это работает" },
@@ -48,12 +61,6 @@ function ScenarioLinks() {
   ));
 }
 
-const aboutLink: NavigationItem = { href: "/about", label: "Об эксперте" };
-const contactsLink: NavigationItem = {
-  href: publicProfile.contactsHref,
-  label: "Контакты",
-};
-
 /**
  * A pilot/demo deployment must say so, visibly, on every public page — not
  * just via robots/noindex — so nobody mistakes it for the live product.
@@ -69,7 +76,6 @@ export function PilotModeBanner() {
 }
 
 export function SiteHeader() {
-  const intakeAvailable = isDigitalIntakeAvailable();
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -90,37 +96,36 @@ export function SiteHeader() {
         </Link>
 
         <nav className="site-nav" aria-label="Основная навигация">
-          {navigation.map((item) => (
+          {headerNavigation.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <nav className="site-scenarios" aria-label="Сценарии">
-          <ScenarioLinks />
-        </nav>
-
-        <Link className="site-header-contact" href={contactsLink.href}>
-          {contactsLink.label}
-        </Link>
-
         <Link
           className="button button-primary button-small site-header-cta"
-          href={intakeAvailable ? "/selection" : publicProfile.contactsHref}
+          href={publicProfile.contactsHref}
         >
-          {intakeAvailable ? "Начать подбор" : "Обсудить с Еленой"}
+          Обсудить задачу
         </Link>
 
         <details className="site-menu">
           <summary>Меню</summary>
           <nav aria-label="Меню разделов">
-            <ScenarioLinks />
-            {[...navigation, aboutLink, contactsLink].map((item) => (
+            {headerNavigation.map((item) => (
               <Link key={item.href} href={item.href}>
                 {item.label}
               </Link>
             ))}
+            <ScenarioLinks />
+            {productNavigation
+              .filter((item) => item.href !== "/new-buildings")
+              .map((item) => (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
+              ))}
           </nav>
         </details>
       </div>
@@ -137,19 +142,23 @@ export function SiteFooter() {
           aria-label="Сценарии"
         >
           <h2>Сценарии</h2>
-          <ul>
-            {entryScenarios.map((scenario) => (
-              <li key={scenario.id}>
-                <Link href={entryScenarioHref(scenario)}>{scenario.title}</Link>
-              </li>
-            ))}
-          </ul>
+          <nav aria-label="Сценарии">
+            <ul>
+              {entryScenarios.map((scenario) => (
+                <li key={scenario.id}>
+                  <Link href={entryScenarioHref(scenario)}>
+                    {scenario.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </section>
 
         <section className="site-footer-column" aria-label="Продукт">
           <h2>Продукт</h2>
           <ul>
-            {navigation.map((item) => (
+            {productNavigation.map((item) => (
               <li key={item.href}>
                 <Link href={item.href}>{item.label}</Link>
               </li>

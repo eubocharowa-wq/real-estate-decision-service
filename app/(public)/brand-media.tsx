@@ -2,7 +2,6 @@ import Image, { type ImageProps } from "next/image";
 
 import {
   brandAssetSrc,
-  brandAssets,
   illustrationCaption,
 } from "../../src/site-content/brand-assets";
 
@@ -11,8 +10,9 @@ type BrandCoverProps = Readonly<{
   alt: string;
   width: number;
   height: number;
-  /** Wide covers with Elena become a portrait on a narrow screen. */
-  portrait?: boolean;
+  /** Full-bleed cover directly under the header. The frame is not cropped. */
+  bleed?: boolean;
+  priority?: boolean;
   caption?: string;
 }>;
 
@@ -35,30 +35,20 @@ export function BrandCover({
   alt,
   width,
   height,
-  portrait = false,
+  bleed = false,
+  priority = false,
   caption = illustrationCaption,
 }: BrandCoverProps) {
   return (
-    <figure className="brand-cover">
+    <figure className={bleed ? "hero-cover" : "brand-cover"}>
       <BrandImage
-        className="brand-cover-panorama"
         src={src}
         alt={alt}
         width={width}
         height={height}
         style={fullFrame}
-        priority={portrait}
+        priority={priority || bleed}
       />
-      {portrait ? (
-        <BrandImage
-          className="brand-cover-portrait"
-          src={brandAssets.portrait}
-          alt="Елена Бочарова"
-          width={1200}
-          height={1500}
-          style={{ width: "min(100%, 18rem)", height: "auto" }}
-        />
-      ) : null}
       <figcaption>{caption}</figcaption>
     </figure>
   );

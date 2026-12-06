@@ -16,10 +16,9 @@ describe("HomePage", () => {
     expect(html).toContain("Проверка недвижимости");
     expect(html).toContain("Инвестиции");
     expect(html).toContain('href="/new-buildings"');
-    expect(html).toContain("Раздел «Новостройки»");
     expect(html).toContain("/brand/home-cover.webp");
-    expect(html).toContain("/brand/elena-portrait.webp");
     expect(html).toContain("/brand/new-buildings.webp");
+    expect(html).not.toContain("/brand/elena-portrait.webp");
     expect(html).not.toContain("Гид по новостройкам");
     expect(html).toContain('href="/property-check"');
     expect(html).toContain('href="/how-it-works"');

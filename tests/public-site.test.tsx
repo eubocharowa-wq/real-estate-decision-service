@@ -59,7 +59,14 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-const navigationLabels = [
+const headerNavigationLabels = [
+  "Новостройки",
+  "Ипотека",
+  "Об эксперте",
+  "Контакты",
+];
+
+const productNavigationLabels = [
   "Новостройки",
   "Подбор",
   "Как это работает",
@@ -76,8 +83,10 @@ describe("public site chrome", () => {
     expect(screen.getByRole("banner")).toBeDefined();
     expect(screen.getByLabelText("На главную").getAttribute("href")).toBe("/");
     expect(
-      screen.getByRole("link", { name: "Начать подбор" }).getAttribute("href"),
-    ).toBe("/selection");
+      screen
+        .getByRole("link", { name: "Обсудить задачу" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
   });
 
   it("shows the site name as «Основание», not the old working brand", () => {
@@ -95,7 +104,7 @@ describe("public site chrome", () => {
       name: "Основная навигация",
     });
 
-    for (const label of navigationLabels) {
+    for (const label of headerNavigationLabels) {
       expect(
         within(primaryNavigation).getByRole("link", { name: label }),
       ).toBeDefined();
@@ -103,9 +112,14 @@ describe("public site chrome", () => {
 
     expect(
       within(primaryNavigation)
-        .getByRole("link", { name: "Как это работает" })
+        .getByRole("link", { name: "Новостройки" })
         .getAttribute("href"),
-    ).toBe("/how-it-works");
+    ).toBe("/new-buildings");
+    expect(
+      within(primaryNavigation)
+        .getByRole("link", { name: "Ипотека" })
+        .getAttribute("href"),
+    ).toBe("/#mortgage");
   });
 
   it("repeats the navigation in the mobile menu and adds the about link", () => {
@@ -114,7 +128,12 @@ describe("public site chrome", () => {
     const menu = screen.getByRole("navigation", { name: "Меню разделов" });
 
     expect(screen.getByText("Меню")).toBeDefined();
-    for (const label of [...navigationLabels, "Об эксперте", "Контакты"]) {
+    for (const label of [
+      ...headerNavigationLabels,
+      "Ищу недвижимость",
+      "Подбор",
+      "Как это работает",
+    ]) {
       expect(within(menu).getByRole("link", { name: label })).toBeDefined();
     }
     expect(
@@ -130,7 +149,7 @@ describe("public site chrome", () => {
       within(screen.getByRole("region", { name: "Продукт" })).getAllByRole(
         "link",
       ),
-    ).toHaveLength(navigationLabels.length);
+    ).toHaveLength(productNavigationLabels.length);
 
     const about = screen.getByRole("region", { name: "О сервисе" });
     expect(
@@ -344,21 +363,19 @@ describe("public content pages", () => {
       </>,
     );
 
-    const scenarios = screen.getAllByRole("navigation", { name: "Сценарии" });
-    expect(scenarios.length).toBeGreaterThan(0);
-    const headerScenarios = scenarios[0];
+    const scenarios = screen.getByRole("navigation", { name: "Сценарии" });
     expect(
-      within(headerScenarios)
+      within(scenarios)
         .getByRole("link", { name: "Ищу недвижимость" })
         .getAttribute("href"),
     ).toBe("/selection");
     expect(
-      within(headerScenarios)
+      within(scenarios)
         .getByRole("link", { name: "Объект уже выбран" })
         .getAttribute("href"),
     ).toBe("/property-check");
     expect(
-      within(headerScenarios)
+      within(scenarios)
         .getByRole("link", { name: "Сложная ипотека или сделка" })
         .getAttribute("href"),
     ).toBe("/expert-review");
@@ -377,7 +394,7 @@ describe("public content pages", () => {
     const home = screen.getByRole("region", { name: "Направления" });
     expect(
       within(home)
-        .getByRole("link", { name: "Раздел «Новостройки»" })
+        .getByRole("link", { name: "Новостройки" })
         .getAttribute("href"),
     ).toBe("/new-buildings");
     expect(
@@ -389,7 +406,7 @@ describe("public content pages", () => {
     expect(home.innerHTML).not.toContain('href="/mortgage/complex"');
     expect(
       screen
-        .getByRole("link", { name: "Обсудить задачу с Еленой" })
+        .getByRole("link", { name: "Обсудить вашу ситуацию" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
   });
@@ -442,7 +459,7 @@ describe("public content pages", () => {
     ).toBeDefined();
     expect(
       screen
-        .getByRole("link", { name: "Обсудить с Еленой" })
+        .getByRole("link", { name: "Обсудить задачу" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
     expect(
@@ -546,15 +563,15 @@ describe("public content pages", () => {
     render(<HomePage />);
     expect(
       screen
-        .getByRole("link", { name: "Обсудить задачу с Еленой" })
+        .getByRole("link", { name: "Подробнее об эксперте" })
         .getAttribute("href"),
-    ).toBe("/about#contacts");
+    ).toBe("/about");
     expect(
       screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
     ).toBeNull();
     expect(
       document.querySelector('img[src="/brand/elena-portrait.webp"]'),
-    ).not.toBeNull();
+    ).toBeNull();
     expect(
       document.querySelector('img[src="/brand/home-cover.webp"]'),
     ).not.toBeNull();

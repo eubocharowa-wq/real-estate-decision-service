@@ -22,7 +22,7 @@ export default function AboutPage() {
         alt="Елена Бочарова и знак центра «Основание»"
         width={1754}
         height={897}
-        portrait
+        bleed
       />
       <PublicPageHero
         eyebrow="Об эксперте"
