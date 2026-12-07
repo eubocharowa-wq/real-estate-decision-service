@@ -703,6 +703,10 @@ describe("public content pages", () => {
     expect(
       screen.getByText(/Сайт не принимает новые запросы через форму/),
     ).toBeDefined();
+    expect(
+      screen.getByText(/не является согласием на обработку/),
+    ).toBeDefined();
+    expect(screen.getByText("711804138503")).toBeDefined();
     expect(privacyMetadata.robots).toEqual({ index: false, follow: false });
   });
 
@@ -731,6 +735,11 @@ describe("public content pages", () => {
       screen.queryByRole("heading", { name: /Публичная оферта/ }),
     ).toBeNull();
     expect(screen.getByText(/не согласованная оферта/)).toBeDefined();
+    expect(screen.getAllByText(/711804138503/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/324710000082672/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(/не ограничивает право потребителя выбрать суд/),
+    ).toBeDefined();
     expect(screen.getByText(cbiContacts.phone.label)).toBeDefined();
     expect(
       screen.getAllByText(cbiContacts.telegramChannels[0].label).length,
