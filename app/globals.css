@@ -3370,6 +3370,16 @@ fieldset {
   color: var(--muted);
 }
 
+.commercial-shell .contact-details dt,
+.commercial-shell .contact-details dd,
+.commercial-shell .contact-details a {
+  color: #ffffff;
+}
+
+.commercial-shell .contact-details > div {
+  border-top-color: rgb(212 181 118 / 35%);
+}
+
 .contact-details dd {
   margin: 0;
   text-align: right;

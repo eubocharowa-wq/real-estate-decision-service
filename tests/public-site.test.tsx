@@ -256,18 +256,18 @@ describe("public content pages", () => {
     ).toBeDefined();
   });
 
-  it("renders expert review with unresolved copy marked as a placeholder, in the invest contour", () => {
+  it("renders expert review without a placeholder or a digital-selection call", () => {
     const { container } = render(<ExpertReviewPage />);
 
     expect(
-      screen.getByRole("heading", {
-        name: "Проверка там, где данных недостаточно",
-      }),
+      screen.getByRole("heading", { level: 1, name: "Экспертная проверка" }),
     ).toBeDefined();
     expect(
-      screen.getByText("{{ТРЕБУЕТСЯ ТЕКСТ: состав услуги}}"),
+      screen.getByText(/Стоимость и срок зависят от вопроса/),
     ).toBeDefined();
-    expect(screen.getByText("{{ТРЕБУЕТСЯ ТЕКСТ: цена и срок}}")).toBeDefined();
+    expect(screen.queryByText(/ТРЕБУЕТСЯ ТЕКСТ/)).toBeNull();
+    expect(screen.queryByText(/Центр Бизнес|скрининг/)).toBeNull();
+    expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(container.querySelector('[data-contour="invest"]')).not.toBeNull();
     expect(expertReviewMetadata.robots).toEqual({
       index: false,
@@ -698,8 +698,10 @@ describe("public content pages", () => {
       screen.queryByText("{{ТРЕБУЕТСЯ ТЕКСТ: контакты оператора}}"),
     ).toBeNull();
     expect(screen.queryByText(/Демо-диалог/)).toBeNull();
+    expect(screen.queryByText(/ТРЕБУЕТСЯ/)).toBeNull();
+    expect(screen.queryByText(/Центр Бизнес|CENTR_BIZNES_INVEST/)).toBeNull();
     expect(
-      screen.getByText("{{ТРЕБУЕТСЯ ДОПОЛНЕНИЕ: обработка данных подбора}}"),
+      screen.getByText(/Сайт не принимает новые запросы через форму/),
     ).toBeDefined();
     expect(privacyMetadata.robots).toEqual({ index: false, follow: false });
   });
@@ -709,21 +711,26 @@ describe("public content pages", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "Публичная оферта на оказание экспертных услуг",
+        name: "Пользовательское соглашение",
       }),
     ).toBeDefined();
     for (const heading of [
-      "1. Термины",
-      "2. Акцепт оферты",
-      "3. Порядок оказания услуг",
-      "4. Результат и ответственность",
-      "5. Оплата и возврат",
-      "6. Конфиденциальность",
-      "7. Реквизиты и связь",
+      "1. Кто оказывает услуги",
+      "2. Как появляется договор",
+      "3. Как проходит работа",
+      "4. Результат",
+      "5. Оплата",
+      "6. Персональные данные",
+      "7. Контакты",
       "8. Заключительные положения",
     ]) {
       expect(screen.getByRole("heading", { name: heading })).toBeDefined();
     }
+    expect(screen.queryByText(/Центр Бизнес|скрининг/)).toBeNull();
+    expect(
+      screen.queryByRole("heading", { name: /Публичная оферта/ }),
+    ).toBeNull();
+    expect(screen.getByText(/не согласованная оферта/)).toBeDefined();
     expect(screen.getByText(cbiContacts.phone.label)).toBeDefined();
     expect(
       screen.getAllByText(cbiContacts.telegramChannels[0].label).length,

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
 /**
- * ЦБИ contacts, transferred verbatim from SAIT-CBI (src/svyaz.html and the
- * contact block of src/index.html). This is the single place the phone,
- * email and both Telegram handles are defined — /privacy and /terms both
- * read from here instead of repeating the values.
+ * Contacts printed on the draft legal pages. The phone and personal Telegram
+ * match the public profile. The email is carried forward from the earlier
+ * contact block and still needs the owner's confirmation. The retired
+ * @CENTR_BIZNES_INVEST handle is not a current public contact.
  */
 export const cbiContacts = {
   name: "Елена Бочарова",
@@ -14,8 +14,11 @@ export const cbiContacts = {
     href: "mailto:e.u.bocharowa@yandex.ru",
   },
   telegramChannels: [
-    { label: "@CENTR_BIZNES_INVEST", href: "https://t.me/CENTR_BIZNES_INVEST" },
     { label: "@ELENA_BOCHAROWA", href: "https://t.me/ELENA_BOCHAROWA" },
+    {
+      label: "@centr_nedvegemosti_osnovanie",
+      href: "https://t.me/centr_nedvegemosti_osnovanie",
+    },
   ],
 } as const;
 

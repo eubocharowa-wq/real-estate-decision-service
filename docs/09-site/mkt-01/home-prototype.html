@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Прототип главной — Основание</title>
+    <style>
+      :root {
+        --navy: #102337;
+        --deep: #0a1929;
+        --gold: #d4b576;
+        --white: #ffffff;
+        --paper: #f3f5f7;
+        --ink: #17263b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 17px/1.55 "Iowan Old Style", Palatino, Georgia, serif;
+      }
+      a { color: inherit; }
+      img { display: block; max-width: 100%; }
+      .wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
+      header {
+        background: var(--deep);
+        color: var(--white);
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem 1.2rem;
+        align-items: center;
+        padding: 0.8rem 0;
+      }
+      .bar nav { order: 3; flex: 1 0 100%; }
+      .bar .cta { order: 2; margin-left: auto; }
+      .brand { display: flex; gap: 0.7rem; align-items: center; text-decoration: none; }
+      .brand img { width: 52px; height: 52px; }
+      .brand strong { color: var(--gold); font-size: 1.05rem; }
+      .brand span { display: block; color: var(--white); font: 0.72rem/1.3 -apple-system, sans-serif; }
+        nav, .mobile-nav { display: flex; flex-wrap: wrap; gap: 0.45rem 0.9rem; font: 0.92rem/1.3 -apple-system, sans-serif; }
+      .mobile-nav { display: none; }
+      .mobile-nav summary { color: var(--gold); cursor: pointer; }
+      .mobile-nav a { display: block; padding: 0.35rem 0; }
+      nav a { color: var(--white); text-decoration: none; }
+      .cta, .button {
+        display: inline-flex;
+        border-radius: 999px;
+        background: var(--gold);
+        color: var(--navy);
+        padding: 0.75rem 1.1rem;
+        font: 700 0.95rem/1 -apple-system, sans-serif;
+        text-decoration: none;
+      }
+      .hero {
+        background: var(--navy);
+        color: var(--white);
+        padding: 2.2rem 0 2.6rem;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.8fr);
+        gap: 2rem;
+        align-items: center;
+      }
+      .kicker { margin: 0 0 0.7rem; color: var(--gold); font: 700 0.78rem/1.3 -apple-system, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+      h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
+      h1 { margin: 0 0 0.8rem; font-size: clamp(2.3rem, 4.4vw, 4rem); max-width: 12ch; }
+      .lead { margin: 0 0 1rem; max-width: 34rem; font-size: 1.15rem; }
+      .facts { margin: 0 0 1.3rem; padding: 0; list-style: none; }
+      .facts li { margin: 0.25rem 0; }
+      .portrait { margin: 0; }
+      .portrait img { width: 100%; height: auto; border-radius: 1.25rem; }
+      section { padding: 4rem 0; }
+      .light { background: var(--paper); color: var(--ink); }
+      .dark { background: var(--navy); color: var(--white); }
+      .deep { background: var(--deep); color: var(--white); }
+      h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 3vw, 2.7rem); max-width: 18ch; }
+      .dark h2, .deep h2, .dark .kicker, .deep .kicker { color: var(--gold); }
+      .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center; }
+      .split.reverse { grid-template-columns: 0.9fr 1.1fr; }
+      .split img { width: 100%; height: auto; border-radius: 1rem; }
+      figcaption { margin-top: 0.5rem; color: rgb(255 255 255 / 72%); font: 0.8rem/1.4 -apple-system, sans-serif; }
+      .situations { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; margin-top: 1.5rem; }
+      .situations article h3 { margin: 0 0 0.4rem; font-size: 1.35rem; }
+      .situations p, .copy p { margin: 0 0 0.8rem; }
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+      .steps li { padding-top: 0.8rem; border-top: 2px solid var(--gold); }
+      .steps strong { display: block; margin-bottom: 0.35rem; font: 700 0.8rem/1.2 -apple-system, sans-serif; }
+      .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .note { font: 0.95rem/1.45 -apple-system, sans-serif; }
+      footer { background: var(--deep); color: var(--white); padding: 1.4rem 0 2rem; font: 0.9rem/1.4 -apple-system, sans-serif; }
+      @media (max-width: 800px) {
+        .hero-grid, .split, .split.reverse, .situations, .steps, .pair { grid-template-columns: 1fr; }
+        .hero { padding-top: 1.4rem; }
+        .portrait { max-width: 12rem; }
+        .portrait img { max-height: 16rem; object-fit: cover; object-position: center top; }
+        h1 { max-width: none; }
+        nav { display: none; }
+        .mobile-nav { display: block; margin-left: auto; }
+        header .cta { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="wrap note" style="padding-top: 0.6rem">Прототип для приёмки. На опубликованную главную не перенесён.</p>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top">
+          <img src="../../../public/brand/brand-logo.webp" alt="" width="1254" height="1254" />
+          <span><span>Центр ипотеки и недвижимости</span><strong>Основание</strong></span>
+        </a>
+        <details class="mobile-nav">
+          <summary>Разделы</summary>
+          <a href="#new">Новостройки</a>
+          <a href="#secondary">Вторичное жильё</a>
+          <a href="#houses">Дома</a>
+          <a href="#land">Земельные участки</a>
+          <a href="#mortgage">Ипотека</a>
+          <a href="#invest">Инвестиции</a>
+          <a href="#services">Услуги</a>
+          <a href="#materials">Полезные материалы</a>
+          <a href="#expert">Об эксперте</a>
+          <a href="#contact">Контакты</a>
+        </details>
+        <nav aria-label="Прототип меню">
+          <a href="#new">Новостройки</a>
+          <a href="#secondary">Вторичное жильё</a>
+          <a href="#houses">Дома</a>
+          <a href="#land">Земельные участки</a>
+          <a href="#mortgage">Ипотека</a>
+          <a href="#invest">Инвестиции</a>
+          <a href="#services">Услуги</a>
+          <a href="#materials">Полезные материалы</a>
+          <a href="#expert">Об эксперте</a>
+          <a href="#contact">Контакты</a>
+        </nav>
+        <a class="cta" href="#contact">Обсудить покупку</a>
+      </div>
+    </header>
+
+    <div class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Елена Бочарова — эксперт по недвижимости</p>
+          <h1>Помогаю выбрать недвижимость и грамотно организовать сделку.</h1>
+          <p class="lead">Выбор объекта, ипотека, проверка документов и сопровождение покупки.</p>
+          <ul class="facts">
+            <li>15 лет опыта работы в недвижимости.</li>
+            <li>Высшее юридическое образование.</li>
+          </ul>
+          <a class="button" href="#contact">Обсудить покупку недвижимости.</a>
+        </div>
+        <figure class="portrait">
+          <img src="../../../public/brand/elena-portrait.webp" alt="Елена Бочарова" width="1200" height="1500" />
+        </figure>
+      </div>
+    </div>
+
+    <section class="light">
+      <div class="wrap">
+        <h2>Когда имеет смысл обратиться</h2>
+        <div class="situations">
+          <article>
+            <h3>Нужно выбрать объект</h3>
+            <p>Есть бюджет и срок, но нет уверенности, какой комплекс, квартира, дом или участок смотреть первым.</p>
+          </article>
+          <article>
+            <h3>Объект уже найден</h3>
+            <p>Продавец называет цену и условия. До аванса нужно понять, что подтверждено документами.</p>
+          </article>
+          <article>
+            <h3>Нужна ипотека</h3>
+            <p>Условия кредита влияют на выбор. Их стоит понять до заявки, не принимая расчёт за решение банка.</p>
+          </article>
+          <article>
+            <h3>Сделка сложнее обычной</h3>
+            <p>Несколько участников, спорные документы или не хватает данных. Нужен один понятный следующий шаг.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark" id="new">
+      <div class="wrap split">
+        <figure>
+          <img src="../../../public/brand/new-buildings.webp" alt="Иллюстрация двора жилого дома" width="1600" height="1200" />
+          <figcaption>Иллюстрация, не фотография конкретного жилого комплекса.</figcaption>
+        </figure>
+        <div>
+          <p class="kicker">Приоритетное направление</p>
+          <h2>Новостройки</h2>
+          <p>Помогу сравнить жилые комплексы, планировки и условия покупки до брони. Список объектов на продажу здесь не выложен: работа начинается с вашей задачи.</p>
+          <a class="button" href="#contact">Обсудить новостройку</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="light" id="secondary">
+      <div class="wrap split reverse">
+        <div>
+          <h2>Вторичное жильё</h2>
+          <p>Квартира на вторичном рынке — отдельная покупка. Помогу оценить цену, состав сделки и документы до задатка.</p>
+          <a class="button" href="#contact">Обсудить квартиру</a>
+        </div>
+        <figure>
+          <img src="../../../public/brand/secondary.webp" alt="Иллюстрация квартиры" width="1600" height="1200" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="deep">
+      <div class="wrap pair">
+        <article id="houses">
+          <h2>Дома</h2>
+          <p>Дом смотрю вместе с землёй под ним: что продаётся одним лотом, какие документы уже есть и какие расходы нужно заложить до решения.</p>
+          <p class="note">Отдельной фотографии дома в утверждённом комплекте нет. Чужой кадр квартиры здесь не используется.</p>
+          <a class="button" href="#contact">Обсудить дом</a>
+        </article>
+        <article id="land">
+          <h2>Земельные участки</h2>
+          <p>Участок проверяю отдельно от квартиры и дома: назначение, доступ и ограничения, которые уже подтверждены. Неподтверждённое не заменяю выводом.</p>
+          <p class="note">Нужна фотография конкретного участка с правом использования. Пока раздел остаётся без картинки.</p>
+          <a class="button" href="#contact">Обсудить участок</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="light" id="mortgage">
+      <div class="wrap split">
+        <figure>
+          <img src="../../../public/brand/mortgage.webp" alt="Документы по покупке жилья без персональных данных" width="1600" height="1200" />
+        </figure>
+        <div>
+          <h2>Ипотека</h2>
+          <p>Помогу понять известные условия кредита и сложную ситуацию до заявки. Каталог программ, семейная ипотека, рефинансирование и расчёты на сайте ещё не опубликованы.</p>
+          <a class="button" href="#contact">Обсудить ипотеку</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark" id="invest">
+      <div class="wrap split reverse">
+        <div>
+          <h2>Инвестиции</h2>
+          <p>До вложения капитала оцениваю сценарий: цену входа, срок, расходы и спрос. Доходность не обещаю. Готовых лотов на странице нет.</p>
+          <a class="button" href="#contact">Обсудить вложение</a>
+        </div>
+        <figure>
+          <img src="../../../public/brand/investment.webp" alt="Иллюстрация здания и площадки" width="1600" height="1200" />
+          <figcaption>Иллюстрация, не конкретный объект и не точная панорама города.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="light" id="services">
+      <div class="wrap split">
+        <figure>
+          <img src="../../../public/brand/property-check.webp" alt="Иллюстрация фасада и документов" width="1600" height="1200" />
+        </figure>
+        <div>
+          <h2>Проверка и сопровождение</h2>
+          <p>Если объект уже выбран, центр проверяет доступные документы и условия сделки. При необходимости Елена смотрит объект на месте. Сопровождение помогает пройти согласованные шаги сделки.</p>
+          <p>Разбор документов не заменяет юридическое заключение. Осмотр не заменяет техническое обследование. Стоимость называем после уточнения объёма.</p>
+          <a class="button" href="#contact">Уточнить объём</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="deep" id="expert">
+      <div class="wrap">
+        <p class="kicker">От первого лица</p>
+        <h2>Как я работаю</h2>
+        <p>Я начинаю с вашей задачи: бюджет, срок, кто будет жить или для чего нужен объект. Затем отделяю подтверждённые сведения от тех, которые ещё нельзя считать фактом.</p>
+        <p>Вы получаете понятный следующий шаг: продолжать, уточнить документ или остановиться. 15 лет в недвижимости и высшее юридическое образование помогают читать условия сделки, а не только смотреть фотографии.</p>
+      </div>
+    </section>
+
+    <section class="light">
+      <div class="wrap">
+        <h2>Порядок сотрудничества</h2>
+        <ol class="steps">
+          <li><strong>01</strong> Вы описываете задачу и то, что уже известно.</li>
+          <li><strong>02</strong> Согласуем объём, срок и стоимость.</li>
+          <li><strong>03</strong> Я выполняю согласованную работу.</li>
+          <li><strong>04</strong> Вы получаете пояснение и решаете, как двигаться дальше.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="paper light" id="materials">
+      <div class="wrap">
+        <h2>Полезные материалы</h2>
+        <p>Новые экспертные материалы под направления центра ещё не подготовлены. Прежние инвестиционные разборы на сайте остаются доступны, но в этот прототип не вынесены как актуальная редакционная подборка.</p>
+      </div>
+    </section>
+
+    <section class="dark" id="contact">
+      <div class="wrap">
+        <h2>Обсудим покупку</h2>
+        <p>Напишите Елене или позвоните. Формы на сайте нет.</p>
+        <p><a class="button" href="https://t.me/ELENA_BOCHAROWA">Написать в Telegram</a></p>
+        <p><a href="tel:+79109434422">+7 (910) 943-44-22</a></p>
+      </div>
+    </section>
+    <footer>
+      <div class="wrap">Центр ипотеки и недвижимости «Основание». Прототип главной страницы, 7 декабря 2026.</div>
+    </footer>
+  </body>
+</html>
