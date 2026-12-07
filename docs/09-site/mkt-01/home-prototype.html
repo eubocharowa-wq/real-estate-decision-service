@@ -45,16 +45,21 @@
       .header-cta { white-space: nowrap; }
       .hero { background: var(--navy); color: var(--white); }
       .hero-grid {
-        display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.72fr);
-        gap: 3rem; align-items: center; padding: 2.4rem 0;
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.72fr);
+        grid-template-areas: "copy portrait" "stats portrait";
+        gap: 1.4rem 3rem; align-items: center; padding: 2.6rem 0 2.2rem;
       }
+      .copy { grid-area: copy; }
+      .stats { grid-area: stats; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 0; padding-top: 1.2rem; border-top: 1px solid rgb(212 181 118 / 45%); }
+      .stats strong { display: block; color: var(--gold); font-size: 1.55rem; letter-spacing: -0.03em; line-height: 1.15; }
+      .stats span { display: block; margin-top: 0.25rem; font-size: 0.95rem; }
       .kicker { margin: 0 0 0.9rem; color: var(--gold); font: 700 0.82rem/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
       h1, h2, h3 { font-family: var(--sans); font-weight: 650; letter-spacing: -0.035em; line-height: 1.05; }
       h1 { margin: 0 0 1rem; font-size: clamp(2.35rem, 3.6vw, 3.55rem); max-width: 16ch; }
-      .lead { margin: 0 0 1.1rem; max-width: 34rem; font-size: 1.2rem; }
-      .facts { margin: 0 0 1.6rem; padding: 0; list-style: none; }
-      .portrait { margin: 0; }
-      .portrait img { width: 100%; height: min(68vh, 640px); object-fit: cover; object-position: center 18%; border-radius: 1.4rem; }
+      .lead { margin: 0 0 1.4rem; max-width: 34rem; font-size: 1.2rem; }
+      .hero .button { width: min(100%, 28rem); justify-content: center; border-radius: 0.75rem; padding: 1.05rem 1.2rem; }
+      .portrait { grid-area: portrait; margin: 0; align-self: stretch; }
+      .portrait img { width: 100%; height: 100%; min-height: 28rem; object-fit: cover; object-position: center 15%; border-radius: 1.4rem; }
       section { padding: 4.5rem 0; }
       .light { background: var(--paper); color: var(--ink); }
       .dark { background: var(--navy); color: var(--white); }
@@ -66,8 +71,21 @@
       .situations article, .duo article, .services article { min-width: 0; }
       h3 { margin: 0 0 0.45rem; font-size: 1.25rem; }
       p { margin: 0 0 0.8rem; }
-      .feature { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; }
-      .feature img, .wide img { width: 100%; height: auto; border-radius: 1.1rem; }
+      .stage img, .card img, .tile img { width: 100%; height: 100%; object-fit: cover; }
+      .stage { margin: 0 0 1.4rem; }
+      .stage img { height: min(62vh, 34rem); border-radius: 1.3rem; }
+      .cards, .tiles { display: grid; gap: 1.2rem; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .tiles { grid-template-columns: 1fr 1fr; margin-top: 2.4rem; }
+      .card, .tile { min-width: 0; }
+      .card { background: var(--white); color: var(--ink); border-radius: 1.3rem; overflow: hidden; }
+      .card img, .tile img, .photo-slot { height: 16rem; }
+      .card div, .tile { padding: 0; }
+      .card div { padding: 1.1rem 1.2rem 1.3rem; }
+      .card h2, .card h3 { color: var(--ink); }
+      .card figcaption { color: rgb(23 38 59 / 68%); }
+      .tile img, .tile .photo-slot { border-radius: 1.1rem; }
+      .tile h3 { margin-top: 0.9rem; }
       figcaption { margin-top: 0.55rem; color: rgb(255 255 255 / 74%); font-size: 0.82rem; }
       .light figcaption { color: rgb(23 38 59 / 68%); }
       .duo { grid-template-columns: 1.15fr 0.85fr; align-items: center; }
@@ -94,10 +112,11 @@
           background: var(--deep); border: 1px solid rgb(212 181 118 / 35%);
           border-radius: 1rem; padding: 0.9rem 1rem; gap: 0.7rem;
         }
-        .hero-grid, .feature, .duo, .services, .situations, .steps, .pair { grid-template-columns: 1fr; }
-        .hero-grid { padding-top: 1.6rem; gap: 1.4rem; }
-        .portrait { order: 2; max-width: 16rem; }
-        .portrait img { height: 22rem; border-radius: 1.1rem; }
+        .hero-grid, .situations, .steps, .cards, .tiles { grid-template-columns: 1fr; }
+        .hero-grid { grid-template-areas: "copy" "portrait" "stats"; padding-top: 1.6rem; gap: 1.2rem; }
+        .portrait { max-width: 18rem; }
+        .portrait img { height: 16rem; min-height: 0; border-radius: 1.1rem; }
+        .stats { border-top: 0; padding-top: 0; }
         h1 { max-width: none; }
         .wrap { width: min(1180px, calc(100% - 2rem)); }
       }
@@ -148,19 +167,19 @@
 
     <section class="hero" id="top">
       <div class="wrap hero-grid">
-        <div>
+        <div class="copy">
           <p class="kicker">Елена Бочарова — эксперт по недвижимости</p>
           <h1>Помогаю выбрать недвижимость и грамотно организовать сделку</h1>
           <p class="lead">Выбор объекта, ипотека, проверка документов и сопровождение покупки</p>
-          <ul class="facts">
-            <li>15 лет профессионального опыта в недвижимости</li>
-            <li>Высшее юридическое образование</li>
-          </ul>
           <a class="button" href="#contact">Обсудить покупку недвижимости</a>
         </div>
         <figure class="portrait">
           <img src="../../../public/brand/elena-portrait.webp" alt="Елена Бочарова" width="1200" height="1500" />
         </figure>
+        <div class="stats">
+          <p><strong>15 лет</strong><span>Профессионального опыта в недвижимости</span></p>
+          <p><strong>Высшее юридическое образование</strong><span>Помогает читать документы сделки</span></p>
+        </div>
       </div>
     </section>
 
@@ -188,83 +207,60 @@
       </div>
     </section>
 
-    <section class="dark" id="new">
-      <div class="wrap feature">
-        <figure>
+    <section class="light" id="new">
+      <div class="wrap">
+        <figure class="stage">
           <img src="../../../public/brand/new-buildings.webp" alt="Иллюстрация двора жилого дома" width="1600" height="1200" />
           <figcaption>Иллюстрация двора. Это не фотография конкретного жилого комплекса.</figcaption>
         </figure>
-        <div>
-          <p class="kicker">Приоритетное направление</p>
-          <h2>Новостройки</h2>
-          <p>Центр помогает выбрать жилой комплекс под бюджет, район и срок. Сравниваем планировку, состав цены и условия покупки до брони.</p>
-          <p>Вы получаете понятный список того, что уже можно сравнивать, и вопросов, которые нужно закрыть до решения.</p>
-          <a class="button" href="#contact">Обсудить новостройку</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="light" id="secondary">
-      <div class="wrap duo">
-        <div>
-          <h2>Вторичное жильё</h2>
-          <p>Центр ищет квартиру под вашу задачу, оценивает стоимость, проверяет документы и сопровождает сделку в согласованном объёме.</p>
-          <p>Результат — ясность по цене, составу покупки и документам до задатка.</p>
-          <a class="button" href="#contact">Обсудить квартиру</a>
-        </div>
-        <figure class="wide">
-          <img src="../../../public/brand/secondary.webp" alt="Иллюстрация квартиры" width="1600" height="1200" />
-          <figcaption>Иллюстрация интерьера, не объявление конкретной квартиры.</figcaption>
-        </figure>
-      </div>
-      <div class="wrap pair" style="margin-top: 2.5rem">
-        <article id="houses">
-          <div class="photo-slot" role="img" aria-label="Место для фотографии дома"></div>
-          <h3 style="margin-top: 1rem">Дома</h3>
-          <p>Центр смотрит дом целиком: характеристики здания, участок, коммуникации, документы и расходы, которые влияют на покупку.</p>
-        </article>
-        <article id="land">
-          <div class="photo-slot" role="img" aria-label="Место для фотографии участка"></div>
-          <h3 style="margin-top: 1rem">Земельные участки</h3>
-          <p>Центр разбирает назначение, границы, ограничения, доступ, коммуникации и условия, от которых зависит строительство.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="deep">
-      <div class="wrap pair">
-        <article id="mortgage">
-          <h2>Ипотека</h2>
-          <p>Центр помогает выбрать программу, оценить первоначальный взнос и ежемесячную нагрузку с учётом конкретного объекта. Решение об одобрении принимает банк.</p>
-          <a class="button" href="#contact">Обсудить ипотеку</a>
-        </article>
-        <article id="invest">
-          <h2>Инвестиции</h2>
-          <p>Центр ищет инвестиционные возможности, оценивает проект и обсуждает привлечение финансирования в согласованных пределах.</p>
-          <p>Вы видите, на чём держится сценарий. Доходность не обещается.</p>
-          <a class="button" href="#contact">Обсудить вложение</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="light" id="services">
-      <div class="wrap services">
-        <figure class="wide">
-          <img src="../../../public/brand/property-check.webp" alt="Иллюстрация фасада и документов" width="1600" height="1200" />
-          <figcaption>Иллюстрация, не фотография конкретного объекта и не кадр выезда.</figcaption>
-        </figure>
-        <div>
-          <h2>Проверка и сопровождение</h2>
-          <article>
-            <h3>Проверка недвижимости</h3>
-            <p>Центр проверяет документы, цену и условия сделки до аванса. Вы получаете пояснение: что подтверждено и что ещё нужно уточнить.</p>
+        <h2>Новостройки</h2>
+        <p>Центр помогает выбрать жилой комплекс под бюджет, район и срок. Сравниваем планировку, состав цены и условия покупки до брони.</p>
+        <p>Вы получаете понятный список того, что уже можно сравнивать, и вопросов, которые нужно закрыть до решения.</p>
+        <div class="tiles">
+          <article class="tile" id="secondary">
+            <img src="../../../public/brand/secondary.webp" alt="Иллюстрация квартиры" width="1600" height="1200" />
+            <h3>Вторичное жильё</h3>
+            <p>Центр ищет квартиру, оценивает стоимость, проверяет документы и сопровождает сделку в согласованном объёме.</p>
           </article>
-          <article>
+          <article class="tile" id="houses">
+            <div class="photo-slot" role="img" aria-label="Место для фотографии дома"></div>
+            <h3>Дома</h3>
+            <p>Центр смотрит дом целиком: здание, участок, коммуникации, документы и расходы, которые влияют на покупку.</p>
+          </article>
+          <article class="tile" id="land">
+            <div class="photo-slot" role="img" aria-label="Место для фотографии участка"></div>
+            <h3>Земельные участки</h3>
+            <p>Центр разбирает назначение, границы, ограничения, доступ, коммуникации и условия строительства.</p>
+          </article>
+          <article class="tile" id="mortgage">
+            <img src="../../../public/brand/mortgage.webp" alt="Иллюстрация документов по ипотеке" width="1600" height="1200" />
+            <h3>Ипотека</h3>
+            <p>Центр помогает выбрать программу, оценить взнос и ежемесячную нагрузку с учётом объекта. Одобрение даёт банк.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark" id="invest">
+      <div class="wrap cards">
+        <article class="card">
+          <img src="../../../public/brand/investment.webp" alt="Иллюстрация жилого дома" width="1600" height="1200" />
+          <div>
+            <h2>Инвестиции</h2>
+            <p>Центр ищет инвестиционные возможности, оценивает проект и обсуждает привлечение финансирования в согласованных пределах. Доходность не обещается.</p>
+            <figcaption>Иллюстрация, не конкретный объект.</figcaption>
+          </div>
+        </article>
+        <article class="card" id="services">
+          <img src="../../../public/brand/property-check.webp" alt="Иллюстрация фасада и документов" width="1600" height="1200" />
+          <div>
+            <h2>Проверка недвижимости</h2>
+            <p>Центр проверяет документы, цену и условия сделки до аванса. Вы получаете пояснение: что подтверждено и что ещё нужно уточнить.</p>
             <h3>Юридическое сопровождение</h3>
             <p>Центр ведёт документы и сопровождает сделку в согласованном объёме. Это профессиональная помощь, а не полномочия адвоката или нотариуса.</p>
-          </article>
-          <a class="button" href="#contact">Уточнить объём работы</a>
-        </div>
+            <figcaption>Иллюстрация, не кадр конкретного объекта или выезда.</figcaption>
+          </div>
+        </article>
       </div>
     </section>
 
