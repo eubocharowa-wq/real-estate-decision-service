@@ -1,9 +1,6 @@
 import Image, { type ImageProps } from "next/image";
 
-import {
-  brandAssetSrc,
-  illustrationCaption,
-} from "../../src/site-content/brand-assets";
+import { brandAssetSrc } from "../../src/site-content/brand-assets";
 
 type BrandCoverProps = Readonly<{
   src: string;
@@ -13,6 +10,7 @@ type BrandCoverProps = Readonly<{
   /** Full-bleed cover directly under the header. The frame is not cropped. */
   bleed?: boolean;
   priority?: boolean;
+  /** Set only when the picture can be read as one real object or skyline. */
   caption?: string;
 }>;
 
@@ -37,7 +35,7 @@ export function BrandCover({
   height,
   bleed = false,
   priority = false,
-  caption = illustrationCaption,
+  caption,
 }: BrandCoverProps) {
   return (
     <figure className={bleed ? "hero-cover" : "brand-cover"}>
@@ -49,7 +47,7 @@ export function BrandCover({
         style={fullFrame}
         priority={priority || bleed}
       />
-      <figcaption>{caption}</figcaption>
+      {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   );
 }

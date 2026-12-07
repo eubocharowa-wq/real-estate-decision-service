@@ -11,17 +11,27 @@ describe("HomePage", () => {
       "Помогаем выбрать недвижимость и разобраться в условиях покупки",
     );
     expect(html).toContain("Новостройки");
-    expect(html).toContain("Вторичная недвижимость");
+    expect(html).toContain("Вторичное жильё");
+    expect(html).toContain("Дома");
+    expect(html).toContain("Земельные участки");
     expect(html).toContain("Ипотека");
     expect(html).toContain("Проверка недвижимости");
     expect(html).toContain("Инвестиции");
+    expect(html).toContain("Услуги");
     expect(html).toContain('href="/new-buildings"');
+    expect(html).toContain('href="/secondary"');
+    expect(html).toContain('href="/houses"');
+    expect(html).toContain('href="/land"');
+    expect(html).toContain('href="/mortgage"');
+    expect(html).toContain('href="/investments"');
+    expect(html).toContain('href="/services"');
     expect(html).toContain("/brand/home-cover.webp");
     expect(html).toContain("/brand/new-buildings.webp");
     expect(html).not.toContain("/brand/elena-portrait.webp");
     expect(html).not.toContain("Гид по новостройкам");
     expect(html).toContain('href="/property-check"');
-    expect(html).toContain('href="/how-it-works"');
+    expect(html).not.toContain('href="/selection"');
+    expect(html).not.toContain('href="/#mortgage"');
     expect(html).not.toContain("не принимает новые запросы");
   });
 

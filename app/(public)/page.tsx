@@ -11,7 +11,7 @@ import { BrandCover, BrandImage } from "./brand-media";
 export const metadata: Metadata = {
   title: "Основание — выбор недвижимости и условия покупки",
   description:
-    "Елена Бочарова помогает выбрать недвижимость и разобраться в условиях покупки: новостройки, вторичное жильё, ипотека, проверка объекта и инвестиции.",
+    "Елена Бочарова помогает выбрать недвижимость и разобраться в условиях покупки: новостройки, вторичное жильё, дома, участки, ипотека, инвестиции и услуги.",
   robots: { index: false, follow: false },
 };
 
@@ -28,41 +28,61 @@ const directions = [
     id: "secondary",
     image: brandAssets.secondary,
     photo: "Иллюстрация квартиры",
-    kicker: "Квартиры, дома и участки",
-    title: "Вторичная недвижимость",
-    text: "Разбираем квартиру, дом или участок до задатка: цену, состав покупки и то, что важно именно вам.",
-    href: publicProfile.contactsHref,
-    action: "Обсудить с экспертом",
+    caption: true,
+    kicker: "Квартиры",
+    title: "Вторичное жильё",
+    text: "Разбираем квартиру до задатка: цену, состав покупки и то, что ещё не подтверждено.",
+    href: "/secondary",
+  },
+  {
+    id: "houses",
+    image: null,
+    photo: "",
+    caption: false,
+    kicker: "Строение и земля под ним",
+    title: "Дома",
+    text: "Дом разбираем отдельно: строение, участок под ним, документы и состав цены.",
+    href: "/houses",
+  },
+  {
+    id: "land",
+    image: null,
+    photo: "",
+    caption: false,
+    kicker: "Земля",
+    title: "Земельные участки",
+    text: "Участок — отдельная покупка. Смотрим назначение и то, что ещё нельзя считать решённым.",
+    href: "/land",
   },
   {
     id: "mortgage",
     image: brandAssets.mortgage,
     photo: "Иллюстрация документов по покупке жилья",
+    caption: false,
     kicker: "Условия кредита",
     title: "Ипотека",
     text: "Разбираем условия кредитования до заявки. Это не одобрение банка и не обещание ставки.",
-    href: publicProfile.contactsHref,
-    action: "Обсудить с экспертом",
-  },
-  {
-    id: "check",
-    image: brandAssets.propertyCheck,
-    photo: "Иллюстрация проверки фасада и документов",
-    kicker: "Объект уже выбран",
-    title: "Проверка недвижимости",
-    text: "Проверяем объект, доступные документы, стоимость и условия сделки до аванса.",
-    href: "/property-check",
-    action: "Как проходит проверка",
+    href: "/mortgage",
   },
   {
     id: "investment",
     image: brandAssets.investment,
     photo: "Иллюстрация здания и площадки проекта",
+    caption: true,
     kicker: "До вложения денег",
     title: "Инвестиции",
     text: "Разбираем объект или проект до вложения капитала. Доходность не обещаем.",
-    href: publicProfile.contactsHref,
-    action: "Обсудить с экспертом",
+    href: "/investments",
+  },
+  {
+    id: "services",
+    image: brandAssets.propertyCheck,
+    photo: "Иллюстрация проверки фасада и документов",
+    caption: true,
+    kicker: "Объект уже выбран",
+    title: "Услуги",
+    text: "Проверка недвижимости, выездной осмотр, юридическое сопровождение и помощь в сложных сделках.",
+    href: "/services",
   },
 ] as const;
 
@@ -81,8 +101,8 @@ export default function HomePage() {
       <header className="concept-hero">
         <h1>Помогаем выбрать недвижимость и разобраться в условиях покупки</h1>
         <p className="public-lead">
-          Новостройка, квартира или дом, ипотека, уже выбранный объект или
-          вложение: разбираем задачу и показываем, на что опираться до решения.
+          Новостройка, квартира, дом, участок, ипотека или вложение: разбираем
+          задачу и показываем, на что опираться до решения.
         </p>
         <div className="public-hero-actions">
           <Link
@@ -110,6 +130,7 @@ export default function HomePage() {
               width={1600}
               height={1200}
             />
+            <figcaption>{illustrationCaption}</figcaption>
           </figure>
           <div className="direction-copy">
             <p className="public-kicker">{feature.kicker}</p>
@@ -117,11 +138,8 @@ export default function HomePage() {
               <Link href="/new-buildings">{feature.title}</Link>
             </h3>
             <p>{feature.text}</p>
-            <Link
-              className="button button-primary"
-              href={publicProfile.contactsHref}
-            >
-              Обсудить новостройку
+            <Link className="button button-primary" href="/new-buildings">
+              Открыть раздел
             </Link>
           </div>
         </article>
@@ -130,24 +148,33 @@ export default function HomePage() {
           {directions.map((direction) => (
             <li key={direction.id} id={direction.id}>
               <article className="direction-card">
-                <figure className="direction-visual">
-                  <BrandImage
-                    src={direction.image}
-                    alt={direction.photo}
-                    width={1600}
-                    height={1200}
-                  />
-                  {direction.id === "investment" ? (
-                    <figcaption>{illustrationCaption}</figcaption>
-                  ) : null}
-                </figure>
+                {direction.image ? (
+                  <figure className="direction-visual">
+                    <BrandImage
+                      src={direction.image}
+                      alt={direction.photo}
+                      width={1600}
+                      height={1200}
+                    />
+                    {direction.caption ? (
+                      <figcaption>{illustrationCaption}</figcaption>
+                    ) : null}
+                  </figure>
+                ) : null}
                 <div className="direction-copy">
                   <p className="public-kicker">{direction.kicker}</p>
-                  <h3>{direction.title}</h3>
+                  <h3>
+                    <Link href={direction.href}>{direction.title}</Link>
+                  </h3>
                   <p>{direction.text}</p>
                   <Link className="direction-action" href={direction.href}>
-                    {direction.action}
+                    Открыть раздел
                   </Link>
+                  {direction.id === "services" ? (
+                    <Link className="direction-action" href="/property-check">
+                      Проверка недвижимости
+                    </Link>
+                  ) : null}
                 </div>
               </article>
             </li>
@@ -187,7 +214,7 @@ export default function HomePage() {
           </a>
         </div>
         <p>
-          <Link href="/how-it-works">Как проходит подбор</Link>
+          <Link href="/services">Посмотреть услуги</Link>
         </p>
       </section>
     </div>

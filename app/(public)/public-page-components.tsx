@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { publicProfile } from "../../src/site-content/public-profile";
+
 type PublicPageHeroProps = Readonly<{
   eyebrow: string;
   title: string;
@@ -34,8 +36,8 @@ type PublicCtaProps = Readonly<{
 export function PublicCta({
   title,
   text,
-  href = "/selection",
-  action = "Начать бесплатный подбор",
+  href = publicProfile.contactsHref,
+  action = "Обсудить задачу",
 }: PublicCtaProps) {
   return (
     <section className="public-cta" aria-label="Следующий шаг">

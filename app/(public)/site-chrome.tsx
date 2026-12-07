@@ -2,64 +2,9 @@ import Link from "next/link";
 
 import { resolvePilotRuntimeConfig } from "../../src/pilot-hardening/config";
 import { brandAssets } from "../../src/site-content/brand-assets";
-import {
-  entryScenarioHref,
-  entryScenarios,
-} from "../../src/site-content/entry-scenarios";
+import { commercialNavigation } from "../../src/site-content/commercial-navigation";
 import { publicProfile } from "../../src/site-content/public-profile";
 import { BrandImage } from "./brand-media";
-
-type NavigationItem = Readonly<{
-  href: string;
-  label: string;
-}>;
-
-/**
- * scripts/prepare-github-pages-preview.mjs deletes app/comparison (and other
- * server-only routes) before the static export builds. Without this filter,
- * "Сравнение" would render as a nav link to a page that does not exist in
- * that build — scripts/check-pages-preview-links.mjs would then fail the
- * build on that dead link, which is the backstop if this list and the
- * script's own route list ever drift apart.
- */
-const isPagesPreview = process.env.GITHUB_PAGES_STATIC_PREVIEW === "1";
-const PAGES_PREVIEW_EXCLUDED_HREFS: ReadonlySet<string> = new Set([
-  "/comparison",
-]);
-
-const aboutLink: NavigationItem = { href: "/about", label: "Об эксперте" };
-const contactsLink: NavigationItem = {
-  href: publicProfile.contactsHref,
-  label: "Контакты",
-};
-
-/** One header row. The longer product list stays in the footer, not a second bar. */
-const headerNavigation: readonly NavigationItem[] = [
-  { href: "/new-buildings", label: "Новостройки" },
-  { href: "/#mortgage", label: "Ипотека" },
-  aboutLink,
-  contactsLink,
-];
-
-const productNavigation: readonly NavigationItem[] = [
-  { href: "/new-buildings", label: "Новостройки" },
-  { href: "/selection", label: "Подбор" },
-  { href: "/how-it-works", label: "Как это работает" },
-  { href: "/comparison", label: "Сравнение" },
-  { href: "/expert-review", label: "Экспертная проверка" },
-  { href: "/methodology", label: "Как проверяем" },
-  { href: "/materials", label: "Материалы" },
-].filter(
-  (item) => !isPagesPreview || !PAGES_PREVIEW_EXCLUDED_HREFS.has(item.href),
-);
-
-function ScenarioLinks() {
-  return entryScenarios.map((scenario) => (
-    <Link key={scenario.id} href={entryScenarioHref(scenario)}>
-      {scenario.title}
-    </Link>
-  ));
-}
 
 /**
  * A pilot/demo deployment must say so, visibly, on every public page — not
@@ -96,7 +41,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="site-nav" aria-label="Основная навигация">
-          {headerNavigation.map((item) => (
+          {commercialNavigation.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
@@ -113,19 +58,11 @@ export function SiteHeader() {
         <details className="site-menu">
           <summary>Меню</summary>
           <nav aria-label="Меню разделов">
-            {headerNavigation.map((item) => (
+            {commercialNavigation.map((item) => (
               <Link key={item.href} href={item.href}>
                 {item.label}
               </Link>
             ))}
-            <ScenarioLinks />
-            {productNavigation
-              .filter((item) => item.href !== "/new-buildings")
-              .map((item) => (
-                <Link key={item.href} href={item.href}>
-                  {item.label}
-                </Link>
-              ))}
           </nav>
         </details>
       </div>
@@ -138,51 +75,26 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <section
-          className="site-footer-column site-footer-scenarios"
-          aria-label="Сценарии"
+          className="site-footer-column site-footer-sections"
+          aria-label="Разделы"
         >
-          <h2>Сценарии</h2>
-          <nav aria-label="Сценарии">
+          <h2>Разделы</h2>
+          <nav aria-label="Разделы сайта">
             <ul>
-              {entryScenarios.map((scenario) => (
-                <li key={scenario.id}>
-                  <Link href={entryScenarioHref(scenario)}>
-                    {scenario.title}
-                  </Link>
+              {commercialNavigation.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
             </ul>
           </nav>
         </section>
 
-        <section className="site-footer-column" aria-label="Продукт">
-          <h2>Продукт</h2>
-          <ul>
-            {productNavigation.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="site-footer-column" aria-label="О сервисе">
-          <h2>О сервисе</h2>
-          <ul>
-            <li>
-              <Link href={aboutLink.href}>{aboutLink.label}</Link>
-            </li>
-            <li>
-              <Link href="/methodology">Как проверяем</Link>
-            </li>
-          </ul>
-        </section>
-
         <section className="site-footer-column" aria-label="Связь и сообщества">
           <h2>Связь и сообщества</h2>
           <ul>
             <li>
-              <Link href={contactsLink.href}>{contactsLink.label}</Link>
+              <Link href={publicProfile.contactsHref}>Контакты</Link>
             </li>
             <li>
               <a href={publicProfile.phone.href}>{publicProfile.phone.label}</a>
