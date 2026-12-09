@@ -5011,6 +5011,60 @@ fieldset {
     border-top: 0;
     padding-top: 0;
   }
+
+  .services-situation {
+    min-height: 0;
+    gap: 0.25rem 0.6rem;
+    padding: 0.7rem 0.85rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "icon title"
+      "text text";
+  }
+
+  .services-situation .services-icon {
+    grid-area: icon;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.15rem;
+  }
+
+  .commercial-shell .services-situation h3 {
+    grid-area: title;
+    align-self: center;
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .commercial-shell .services-situation p {
+    grid-area: text;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .services-situation-grid {
+    gap: 0.6rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 800px) {
+  .services-hero {
+    grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+    grid-template-areas:
+      "copy copy"
+      "action action"
+      "portrait facts";
+    align-items: center;
+    column-gap: 1.5rem;
+  }
+
+  .services-hero-portrait {
+    max-width: none;
+  }
+
+  .services-facts {
+    align-self: center;
+  }
 }
 
 @media (min-width: 801px) and (max-width: 1099px) {
