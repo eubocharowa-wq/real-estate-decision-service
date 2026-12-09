@@ -6,10 +6,10 @@
 
 | Страница | Блок | Файл | Размеры | Как обозначен |
 |---|---|---|---|---|
-| `/`, `/houses` | Готовый дом | `public/brand/property/houses.webp` | 1200×900 | Тематическая иллюстрация, не конкретный дом |
+| `/`, `/houses`, `/services` | Готовый дом | `public/brand/property/houses.webp` | 1200×900 | Тематическая иллюстрация, не конкретный дом |
 | `/houses` | Строительство | `public/brand/property/house-construction.webp` | 1200×900 | Второй сюжет той же страницы, не новая услуга |
-| `/`, `/land` | Участок | `public/brand/property/land.webp` | 1200×900 | Тематическая иллюстрация, не конкретный участок |
-| `/`, `/secondary` | Квартира | `public/brand/property/secondary-interior.webp` | 1200×900 | Тематическая иллюстрация интерьера, не объявление |
+| `/`, `/land`, `/services` | Участок | `public/brand/property/land.webp` | 1200×900 | Тематическая иллюстрация, не конкретный участок |
+| `/`, `/secondary`, `/services` | Квартира | `public/brand/property/secondary-interior.webp` | 1200×900 | Тематическая иллюстрация интерьера, не объявление |
 | `/investments` | Коммерческое помещение | `public/brand/property/commercial.webp` | 1200×900 | Тематическая иллюстрация. Отдельного маршрута нет |
 
 `experts/about-candidate.webp` в проект не копировался.
@@ -20,14 +20,14 @@
 |---|---|---|---|
 | Шапка | Знак | `brand-logo.webp` 1254×1254 | Не заменялся |
 | `/` | Портрет первого экрана | `elena-portrait.webp` 1200×1500 | Утверждённый портрет, кадр целиком |
-| `/` | Новостройки | `new-buildings.webp` 1600×1200 | Крупный блок. Подпись под фото |
+| `/`, `/services` | Новостройки | `new-buildings.webp` 1600×1200 | Крупный блок на главной. На `/services` — карточка с подписью |
 | `/`, `/mortgage` | Ипотека, предмет | `mortgage.webp` 1600×1200 | Иллюстрация |
 | `/`, `/investments` | Инвестиции, предмет | `investment.webp` 1600×1200 | Иллюстрация рядом с коммерческим сюжетом |
-| `/`, `/services` | Услуги, предмет | `property-check.webp` 1600×1200 | Иллюстрация |
+| `/` | Услуги, предмет | `property-check.webp` 1600×1200 | Иллюстрация на карточке главной. Со страницы `/services` снята |
 | `/new-buildings` | Эксперт | `experts/new-buildings.webp` 1086×1448 | На главной больше нет |
 | `/mortgage` | Эксперт | `experts/mortgage.webp` 1024×1536 | На главной больше нет |
 | `/investments` | Эксперт | `experts/investments.webp` 1086×1448 | На главной больше нет |
-| `/services` | Эксперт | `experts/legal.webp` 1086×1448 | На главной больше нет |
+| `/services` | Первый экран | `experts/legal.webp` 1086×1448 | Слева на компьютере, целиком. На главной этого кадра нет |
 | `/property-check` | Выезд | `experts/property-inspection.webp` 1086×1448 | Без изменений |
 | `/new-buildings` | Обложка | `new-buildings-cover.webp` 1920×1080 | Без подписи-иллюстрации на обложке |
 | `/about` | Обложка | `about-cover.webp` 1754×897 | Новый портрет не ставился |

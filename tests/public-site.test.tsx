@@ -379,7 +379,9 @@ describe("public content pages", () => {
         .getAttribute("href"),
     ).toBe("/secondary");
     expect(
-      within(directions).getByRole("link", { name: "Дома" }).getAttribute("href"),
+      within(directions)
+        .getByRole("link", { name: "Дома" })
+        .getAttribute("href"),
     ).toBe("/houses");
     expect(
       within(directions)
@@ -387,7 +389,9 @@ describe("public content pages", () => {
         .getAttribute("href"),
     ).toBe("/land");
     expect(
-      within(directions).getByRole("link", { name: "Ипотека" }).getAttribute("href"),
+      within(directions)
+        .getByRole("link", { name: "Ипотека" })
+        .getAttribute("href"),
     ).toBe("/mortgage");
     expect(
       within(directions)
@@ -395,7 +399,9 @@ describe("public content pages", () => {
         .getAttribute("href"),
     ).toBe("/investments");
     expect(
-      within(directions).getByRole("link", { name: "Услуги" }).getAttribute("href"),
+      within(directions)
+        .getByRole("link", { name: "Услуги" })
+        .getAttribute("href"),
     ).toBe("/services");
     expect(
       within(directions)
@@ -533,7 +539,11 @@ describe("public content pages", () => {
       [LandPage, landMetadata, "Земельные участки"],
       [MortgagePage, mortgageMetadata, "Ипотека"],
       [InvestmentsPage, investmentsMetadata, "Инвестиции"],
-      [ServicesPage, servicesMetadata, "Услуги"],
+      [
+        ServicesPage,
+        servicesMetadata,
+        "От выбора недвижимости до сделки — на вашей стороне",
+      ],
     ] as const;
 
     for (const [Page, metadata, title] of pages) {
