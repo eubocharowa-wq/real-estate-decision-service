@@ -5346,9 +5346,13 @@ fieldset {
 .buildings-points {
   display: grid;
   gap: 0.7rem;
-  max-width: 44rem;
   margin: 0;
   padding: 0;
+}
+
+.buildings-outcomes {
+  grid-template-columns: 1fr 1fr;
+  max-width: none;
 }
 
 .buildings-outcomes {
@@ -5377,6 +5381,85 @@ fieldset {
 .buildings-points {
   margin-bottom: 1rem;
   padding-left: 1.1rem;
+}
+
+.buildings-check-grid li:last-child {
+  grid-column: 1 / -1;
+}
+
+.buildings-check-grid li:last-child .buildings-check {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "icon title"
+    "icon text";
+  align-items: start;
+  column-gap: 0.85rem;
+}
+
+.buildings-check-grid li:last-child .buildings-icon {
+  grid-area: icon;
+  margin-top: 0.15rem;
+}
+
+.buildings-check-grid li:last-child h3 {
+  grid-area: title;
+}
+
+.buildings-check-grid li:last-child p {
+  grid-area: text;
+  max-width: 52rem;
+}
+
+.buildings-invest-panel {
+  padding: 1.25rem 1.3rem 0.45rem;
+  border: 1px solid rgb(212 181 118 / 40%);
+  border-radius: 1rem;
+}
+
+.buildings-invest-panel p {
+  max-width: none;
+}
+
+.buildings-invest-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 2rem;
+  margin: 0.35rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.buildings-invest-list li {
+  padding-left: 1.35rem;
+  line-height: 1.45;
+}
+
+.buildings-invest-list li::before {
+  content: "";
+  float: left;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: 0.45rem 0 0 -1.35rem;
+  border-radius: 50%;
+  background: #d4b576;
+}
+
+.commercial-shell .buildings-band-deep .buildings-invest-list li,
+.commercial-shell .buildings-invest-note {
+  color: #ffffff;
+}
+
+.buildings-chosen .public-hero-actions {
+  align-content: start;
+}
+
+.buildings-mortgage {
+  align-items: start;
+}
+
+.buildings-region,
+.buildings-region p {
+  max-width: 52rem;
 }
 
 .buildings-points li {
@@ -5457,6 +5540,17 @@ fieldset {
     grid-area: text;
     font-size: 0.95rem;
     line-height: 1.4;
+  }
+
+  .buildings-outcomes,
+  .buildings-invest-list {
+    grid-template-columns: 1fr;
+  }
+
+  .buildings-check-grid li:last-child .buildings-check {
+    grid-template-areas:
+      "icon title"
+      "text text";
   }
 }
 

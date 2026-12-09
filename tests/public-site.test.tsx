@@ -494,18 +494,26 @@ describe("public content pages", () => {
       }),
     ).toBeDefined();
     expect(screen.queryByText(/Гид по новостройкам/)).toBeNull();
+    expect(screen.queryByText(/Публичный каталог/)).toBeNull();
     expect(
-      screen.getByText(/Публичный каталог жилых комплексов/),
+      screen.getByText(/в Туле и Тульской области/),
     ).toBeDefined();
     expect(
-      screen.getByText(/первый регион наполнения аналитической базы/),
+      screen.getByText(/покупку в другом регионе/),
     ).toBeDefined();
-    expect(screen.getByText(/не ограничение географии проекта/)).toBeDefined();
     expect(
       screen.getByText(/Объём, срок и стоимость согласуем до начала/),
     ).toBeDefined();
-    expect(screen.getByText(/Доходность не обещается/)).toBeDefined();
-    expect(screen.getByText(/не техническое обследование/)).toBeDefined();
+    expect(
+      screen.getByText(/не являются гарантией будущей доходности/),
+    ).toBeDefined();
+    expect(screen.queryByText(/не техническое обследование/)).toBeNull();
+    expect(
+      screen.getByText(/не заменяет техническое обследование/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Решение об одобрении принимает банк/),
+    ).toBeDefined();
     expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
     expect(container.innerHTML).not.toContain('href="/selection"');

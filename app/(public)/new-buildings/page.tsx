@@ -14,7 +14,7 @@ import { commercialRobots, DirectionContacts } from "../direction-page";
 export const metadata: Metadata = {
   title: "Новостройки — Основание",
   description:
-    "Елена Бочарова помогает сравнить жилые комплексы, планировки и условия покупки до брони. Тула и Тульская область — первый регион наполнения, не ограничение географии. Каталог на сайте не открыт.",
+    "Елена Бочарова помогает сравнить жилые комплексы, планировки и условия покупки до брони. Тула и Тульская область — первый регион, с которого начинается разбор. Покупку в другом регионе тоже можно обсудить.",
   robots: commercialRobots,
 };
 
@@ -104,6 +104,25 @@ const outcomes = [
   "Обоснованный вывод перед принятием решения.",
 ] as const;
 
+const lifePoints = [
+  "Удобство ежедневных маршрутов.",
+  "Расположение комнат и функциональность планировки.",
+  "Освещённость квартиры и расположение окон.",
+  "Места для хранения вещей.",
+  "Безопасность двора и доступность парковки.",
+  "Инфраструктуру для детей и взрослых.",
+  "Будущие расходы на содержание жилья.",
+] as const;
+
+const investPoints = [
+  "Стоимость квартиры относительно конкурирующих предложений.",
+  "Полную сумму вложений с учётом отделки и сопутствующих расходов.",
+  "Потенциальный спрос на аренду.",
+  "Конкуренцию после сдачи жилого комплекса.",
+  "Ликвидность конкретной планировки.",
+  "Возможные сроки и условия перепродажи.",
+] as const;
+
 const purchasePoints = [
   "Стоимость квартиры при разных условиях покупки.",
   "Первоначальный взнос.",
@@ -187,8 +206,10 @@ function LineIcon({ name }: { name: string }) {
     ),
     price: (
       <>
-        <path d="M12 3v18" />
-        <path d="M16 7.5c0-1.5-1.6-2.5-4-2.5s-4 1-4 2.5 1.6 2.5 4 2.5 4 1 4 2.5-1.6 2.5-4 2.5-4-1-4-2.5" />
+        <rect x="5" y="3" width="14" height="18" rx="2" />
+        <path d="M8 7h8" />
+        <path d="M8 12h.01M12 12h.01M16 12h.01" />
+        <path d="M8 16h.01M12 16h.01M16 16h.01" />
       </>
     ),
     docs: (
@@ -288,9 +309,10 @@ export default function NewBuildingsGuidePage() {
         <div className="buildings-wrap">
           <h2 id="buildings-checks">Что важно проверить до покупки</h2>
           <p className="buildings-lead">
-            Я не представляю отдел продаж застройщика. Сведения из документов
-            отделяю от рекламных заявлений. Это не техническое обследование
-            здания и не гарантия юридической безопасности.
+            Я работаю на стороне покупателя, а не отдела продаж застройщика.
+            Сведения из документов отделяю от рекламных заявлений. Разбор не
+            заменяет техническое обследование здания и не является гарантией
+            юридической безопасности.
           </p>
           <ul className="buildings-check-grid">
             {checks.map((item) => (
@@ -318,14 +340,28 @@ export default function NewBuildingsGuidePage() {
               alt="Тематическая иллюстрация двора жилого комплекса. Это не конкретный объект продажи"
               width={1600}
               height={1200}
+              loading="eager"
             />
             <figcaption>{illustrationCaption}</figcaption>
           </figure>
           <div>
             <h2 id="buildings-life">Квартира для жизни</h2>
             <p>
-              Оценка недвижимости с учётом состава семьи, привычек, бюджета,
-              ежедневных маршрутов и будущих потребностей.
+              Квартира должна соответствовать вашему образу жизни, а не только
+              бюджету.
+            </p>
+            <p>
+              При выборе я обращаю внимание на детали, которые становятся
+              особенно важными после переезда:
+            </p>
+            <ul className="buildings-points">
+              {lifePoints.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p>
+              Важно понимать, насколько удобно вам будет жить здесь через
+              несколько лет.
             </p>
           </div>
         </div>
@@ -336,13 +372,24 @@ export default function NewBuildingsGuidePage() {
         id="for-invest"
         aria-labelledby="buildings-invest"
       >
-        <div className="buildings-wrap buildings-prose">
+        <div className="buildings-wrap">
           <h2 id="buildings-invest">Квартира для инвестиций</h2>
-          <p>
-            Оценка стоимости входа, расходов, конкурентного окружения,
-            потенциального спроса и сценариев реализации.
-          </p>
-          <p>Доходность не обещается. Рост стоимости не обещается.</p>
+          <div className="buildings-invest-panel">
+            <p>
+              Низкая цена на этапе строительства ещё не делает квартиру
+              выгодной инвестицией.
+            </p>
+            <p>Перед покупкой важно оценить:</p>
+            <ul className="buildings-invest-list">
+              {investPoints.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="buildings-invest-note">
+              Сравниваю возможные сценарии и риски. Расчёты не являются
+              гарантией будущей доходности.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -350,18 +397,20 @@ export default function NewBuildingsGuidePage() {
         className="buildings-band buildings-band-light"
         aria-labelledby="buildings-region"
       >
-        <div className="buildings-wrap buildings-prose">
+        <div className="buildings-wrap buildings-prose buildings-region">
           <h2 id="buildings-region">
             Новостройки Тулы и Тульской области
           </h2>
           <p>
-            Тула и Тульская область — первый регион наполнения аналитической
-            базы, а не ограничение географии проекта.
+            Изучаю жилые комплексы, районы, предложения застройщиков и условия
+            покупки недвижимости в Туле и Тульской области.
           </p>
           <p>
-            Публичный каталог жилых комплексов ещё не открыт. Здесь нет
-            карточек, цен и фильтров. Разберём ваш район и конкретный выбор по
-            обращению.
+            Помогу сравнить интересующие вас варианты и разобраться в
+            особенностях конкретного жилого комплекса.
+          </p>
+          <p>
+            Рассматриваете покупку в другом регионе? Обсудим вашу задачу.
           </p>
           <Link
             className="button button-primary"
@@ -391,25 +440,27 @@ export default function NewBuildingsGuidePage() {
         id="chosen"
         aria-labelledby="buildings-chosen"
       >
-        <div className="buildings-wrap buildings-prose">
-          <h2 id="buildings-chosen">
-            Прежде чем бронировать квартиру, проверьте свой выбор.
-          </h2>
-          <p>
-            Пришлите название жилого комплекса, планировку или ссылку на
-            предложение застройщика.
-          </p>
-          <p>
-            Помогу разобраться в характеристиках квартиры, стоимости и
-            существенных условиях покупки.
-          </p>
-          <p>Объём, срок и стоимость согласуем до начала работы.</p>
-          <Link
-            className="button button-primary"
-            href={publicProfile.contactsHref}
-          >
-            Обсудить выбранную квартиру
-          </Link>
+        <div className="buildings-wrap buildings-split buildings-chosen">
+          <div className="buildings-prose">
+            <h2 id="buildings-chosen">
+              Прежде чем бронировать квартиру, проверьте свой выбор.
+            </h2>
+            <p>
+              Пришлите название жилого комплекса, планировку или ссылку на
+              предложение застройщика.
+            </p>
+            <p>
+              Помогу разобраться в характеристиках квартиры, стоимости и
+              существенных условиях покупки.
+            </p>
+            <p>Объём, срок и стоимость согласуем до начала работы.</p>
+            <Link
+              className="button button-primary"
+              href={publicProfile.contactsHref}
+            >
+              Обсудить выбранную квартиру
+            </Link>
+          </div>
           <DirectionContacts />
         </div>
       </section>
@@ -419,21 +470,23 @@ export default function NewBuildingsGuidePage() {
         id="mortgage-terms"
         aria-labelledby="buildings-mortgage"
       >
-        <div className="buildings-wrap buildings-prose">
-          <h2 id="buildings-mortgage">Ипотека и условия покупки</h2>
-          <p>
-            Сравню, как меняется покупка при разных условиях. Ставки и
-            предложения банков на этой странице не публикуются. Одобрение даёт
-            банк.
-          </p>
+        <div className="buildings-wrap buildings-split buildings-mortgage">
+          <div className="buildings-prose">
+            <h2 id="buildings-mortgage">Ипотека и условия покупки</h2>
+            <p>
+              Сравню, как меняется покупка при разных условиях. Условия
+              кредитования зависят от программы банка и параметров покупки.
+              Решение об одобрении принимает банк.
+            </p>
+            <Link className="buildings-card-link" href="/mortgage">
+              Подробнее об ипотеке
+            </Link>
+          </div>
           <ul className="buildings-points">
             {purchasePoints.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <Link className="buildings-card-link" href="/mortgage">
-            Подробнее об ипотеке
-          </Link>
         </div>
       </section>
 
