@@ -5585,3 +5585,441 @@ fieldset {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Secondary housing. Separate classes so services and new-buildings stay unchanged. */
+
+.secondary-page {
+  background: #0a1929;
+}
+
+.secondary-hero {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.72fr) minmax(0, 1.15fr);
+  grid-template-areas:
+    "portrait copy"
+    "portrait facts"
+    "portrait action";
+  gap: 1.15rem 3rem;
+  align-items: center;
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+  padding: 2.2rem 0 2.6rem;
+}
+
+.secondary-hero-copy {
+  grid-area: copy;
+}
+
+.secondary-hero-portrait {
+  grid-area: portrait;
+  margin: 0;
+}
+
+.secondary-hero-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.3rem;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.secondary-facts {
+  grid-area: facts;
+  margin: 0;
+  border-top: 1px solid rgb(212 181 118 / 45%);
+  padding-top: 1rem;
+}
+
+.secondary-hero-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  grid-area: action;
+}
+
+.secondary-hero-action .button {
+  width: auto;
+}
+
+.commercial-shell .secondary-hero h1 {
+  max-width: 14em;
+  margin: 0 0 0.85rem;
+  color: #ffffff;
+  font-family: var(--font-interface), Arial, Helvetica, sans-serif;
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.secondary-hero-text p {
+  max-width: 38rem;
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.secondary-hero-text p + p {
+  margin-top: 0.75rem;
+}
+
+.commercial-shell .secondary-expert-name {
+  margin: 0 0 0.35rem;
+  color: #d4b576;
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.commercial-shell .secondary-facts p {
+  margin: 0;
+  color: #ffffff;
+  line-height: 1.45;
+}
+
+.commercial-shell .secondary-facts .secondary-expert-name {
+  color: #d4b576;
+}
+
+.secondary-band {
+  padding: 2.75rem 0;
+  scroll-margin-top: 1rem;
+}
+
+.secondary-band-light {
+  background: #f3f5f7;
+  color: #17263b;
+}
+
+.secondary-band-navy {
+  background: #102337;
+  color: #ffffff;
+}
+
+.secondary-band-deep {
+  background: #0a1929;
+  color: #ffffff;
+}
+
+.secondary-wrap {
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+}
+
+.commercial-shell .secondary-band h2 {
+  max-width: 18em;
+  margin: 0 0 1.2rem;
+  font-family: var(--font-interface), Arial, Helvetica, sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.commercial-shell .secondary-band-light h2,
+.commercial-shell .secondary-band-light h3,
+.commercial-shell .secondary-band-light p,
+.commercial-shell .secondary-band-light li {
+  color: #17263b;
+}
+
+.commercial-shell .secondary-band-navy h2,
+.commercial-shell .secondary-band-navy p,
+.commercial-shell .secondary-band-deep h2,
+.commercial-shell .secondary-band-deep p,
+.commercial-shell .secondary-band-deep li {
+  color: #ffffff;
+}
+
+.secondary-lead,
+.secondary-prose p,
+.secondary-panel p {
+  max-width: 46rem;
+  margin: 0 0 0.9rem;
+  line-height: 1.55;
+}
+
+.secondary-prose .button,
+.secondary-panel .button {
+  margin-top: 0.4rem;
+}
+
+.secondary-situation-grid,
+.secondary-check-grid {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.secondary-situation-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.secondary-check-grid {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1.2rem;
+}
+
+.secondary-situation,
+.secondary-check {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 0.95rem 1rem 1.05rem;
+  border: 1px solid rgb(16 35 55 / 10%);
+  border-radius: 0.9rem;
+  background: #ffffff;
+  color: #17263b;
+}
+
+.secondary-situation {
+  text-decoration: none;
+}
+
+.secondary-situation:hover,
+.secondary-check:hover {
+  border-color: #d4b576;
+}
+
+.commercial-shell .secondary-situation h3,
+.commercial-shell .secondary-check h3,
+.commercial-shell .secondary-situation p,
+.commercial-shell .secondary-check p {
+  margin: 0;
+  color: #17263b;
+  text-decoration: none;
+}
+
+.commercial-shell .secondary-situation h3,
+.commercial-shell .secondary-check h3 {
+  font-family: var(--font-interface), Arial, Helvetica, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.commercial-shell .secondary-situation p,
+.commercial-shell .secondary-check p {
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.secondary-icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  color: #d4b576;
+}
+
+.secondary-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+}
+
+.secondary-photo {
+  margin: 0;
+}
+
+.secondary-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+
+.secondary-photo figcaption {
+  margin: 0.55rem 0 0;
+  color: rgb(23 38 59 / 68%);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.secondary-points,
+.secondary-outcomes,
+.secondary-sale-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.secondary-points {
+  padding-left: 1.1rem;
+}
+
+.secondary-points li,
+.secondary-sale-list li,
+.secondary-outcomes li {
+  line-height: 1.45;
+}
+
+.secondary-outcomes {
+  grid-template-columns: 1fr 1fr;
+  max-width: none;
+  list-style: none;
+  counter-reset: secondary-result;
+}
+
+.secondary-outcomes li {
+  counter-increment: secondary-result;
+  padding-left: 2.4rem;
+}
+
+.secondary-outcomes li::before {
+  content: counter(secondary-result);
+  float: left;
+  margin-left: -2.4rem;
+  color: #d4b576;
+  font-weight: 750;
+}
+
+.secondary-panel {
+  padding: 1.25rem 1.3rem 1.35rem;
+  border: 1px solid rgb(212 181 118 / 40%);
+  border-radius: 1rem;
+}
+
+.secondary-panel p {
+  max-width: none;
+}
+
+.secondary-sale-list {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 0.35rem;
+  list-style: none;
+}
+
+.secondary-sale-list li {
+  padding-left: 1.35rem;
+}
+
+.secondary-sale-list li::before {
+  content: "";
+  float: left;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: 0.45rem 0 0 -1.35rem;
+  border-radius: 50%;
+  background: #d4b576;
+}
+
+.secondary-chosen,
+.secondary-mortgage {
+  align-items: start;
+}
+
+.secondary-chosen .public-hero-actions {
+  align-content: start;
+}
+
+.commercial-shell .secondary-band a.secondary-card-link {
+  color: #8a6a32;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.18rem;
+}
+
+@media (max-width: 800px) {
+  .secondary-hero,
+  .secondary-situation-grid,
+  .secondary-check-grid,
+  .secondary-split,
+  .secondary-outcomes,
+  .secondary-sale-list {
+    grid-template-columns: 1fr;
+  }
+
+  .secondary-hero {
+    grid-template-areas:
+      "copy"
+      "action"
+      "portrait"
+      "facts";
+    gap: 1rem;
+    padding-top: 1.4rem;
+  }
+
+  .secondary-hero-portrait {
+    max-width: 16rem;
+  }
+
+  .secondary-facts {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .secondary-hero-action {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .secondary-hero-action .button {
+    width: 100%;
+  }
+
+  .secondary-situation,
+  .secondary-check {
+    min-height: 0;
+    gap: 0.25rem 0.6rem;
+    padding: 0.7rem 0.85rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "icon title"
+      "text text";
+  }
+
+  .secondary-situation .secondary-icon,
+  .secondary-check .secondary-icon {
+    grid-area: icon;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.15rem;
+  }
+
+  .commercial-shell .secondary-situation h3,
+  .commercial-shell .secondary-check h3 {
+    grid-area: title;
+    align-self: center;
+    font-size: 1rem;
+  }
+
+  .commercial-shell .secondary-situation p,
+  .commercial-shell .secondary-check p {
+    grid-area: text;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 800px) {
+  .secondary-hero {
+    grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+    grid-template-areas:
+      "copy copy"
+      "action action"
+      "portrait facts";
+    align-items: center;
+    column-gap: 1.5rem;
+  }
+
+  .secondary-hero-portrait {
+    max-width: none;
+  }
+
+  .secondary-facts {
+    align-self: center;
+  }
+
+  .secondary-situation-grid,
+  .secondary-check-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

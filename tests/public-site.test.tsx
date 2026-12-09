@@ -549,6 +549,57 @@ describe("public content pages", () => {
     ]);
   });
 
+  it("explains a resale apartment without a catalogue or a guaranteed sale", () => {
+    const { container } = render(<SecondaryHousingPage />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Вторичное жильё. Важно знать, что именно вы покупаете.",
+      }),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/не является гарантией абсолютной юридической безопасности/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Визуальный осмотр не заменяет техническое обследование/),
+    ).toBeDefined();
+    expect(screen.getByText(/Срок продажи и цена не гарантируются/)).toBeDefined();
+    expect(
+      screen.getByText(/Решение об одобрении принимает банк/),
+    ).toBeDefined();
+    expect(screen.getByText(/не фотография конкретного объекта/)).toBeDefined();
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+    expect(container.innerHTML).not.toContain('href="/selection"');
+    expect(container.innerHTML).not.toContain('href="/expert-review"');
+    for (const name of [
+      "Помогите мне выбрать квартиру",
+      "Обсудить продажу квартиры",
+      "Обсудить мою ситуацию",
+      "Обсудить выбранную квартиру",
+    ]) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+        "/about#contacts",
+      );
+    }
+    expect(
+      screen.getByRole("link", { name: "Я уже нашёл квартиру" }).getAttribute("href"),
+    ).toBe("#chosen");
+    expect(
+      screen.getByRole("link", { name: "Подробнее об ипотеке" }).getAttribute("href"),
+    ).toBe("/mortgage");
+    expect(
+      container.querySelector(
+        'img[src="/brand/property/secondary-interior.webp"]',
+      ),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
+    ).toBe("/brand/elena-portrait.webp");
+    expect(secondaryMetadata.robots).toEqual({ index: false, follow: false });
+    expect(secondaryMetadata.title).toBe("Вторичное жильё — Основание");
+  });
+
   it("uses Elena's approved portraits for each expert direction", () => {
     const cases = [
       [MortgagePage, "/brand/experts/mortgage.webp"],
@@ -571,7 +622,11 @@ describe("public content pages", () => {
 
   it("gives each new commercial direction its own page without a form or a price", () => {
     const pages = [
-      [SecondaryHousingPage, secondaryMetadata, "Вторичное жильё"],
+      [
+        SecondaryHousingPage,
+        secondaryMetadata,
+        "Вторичное жильё. Важно знать, что именно вы покупаете.",
+      ],
       [HousesPage, housesMetadata, "Дома"],
       [LandPage, landMetadata, "Земельные участки"],
       [MortgagePage, mortgageMetadata, "Ипотека"],
