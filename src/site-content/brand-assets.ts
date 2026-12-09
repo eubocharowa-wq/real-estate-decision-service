@@ -16,6 +16,17 @@ export const brandAssets = {
     propertyInspection: "/brand/experts/property-inspection.webp",
     investments: "/brand/experts/investments.webp",
   },
+  /**
+   * Generated thematic scenes. They are not listings, addresses or site visits.
+   * about-candidate.webp stays out until the owner accepts that portrait.
+   */
+  property: {
+    houses: "/brand/property/houses.webp",
+    houseConstruction: "/brand/property/house-construction.webp",
+    land: "/brand/property/land.webp",
+    secondaryInterior: "/brand/property/secondary-interior.webp",
+    commercial: "/brand/property/commercial.webp",
+  },
 } as const;
 
 /** Next does not prefix unoptimized image URLs with the Pages base path. */

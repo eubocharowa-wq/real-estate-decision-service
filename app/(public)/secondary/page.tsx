@@ -34,10 +34,14 @@ export default function SecondaryHousingPage() {
         </p>
       </header>
 
-      <ObjectIllustration
-        src={brandAssets.secondary}
-        alt="Иллюстрация квартиры, не объявление конкретного объекта"
-      />
+      <div className="page-visual-band">
+        <ObjectIllustration
+          src={brandAssets.property.secondaryInterior}
+          alt="Тематическая иллюстрация жилого интерьера. Это не объявление конкретной квартиры"
+          width={1200}
+          height={900}
+        />
+      </div>
 
       <section className="concept-plain" aria-label="Чем помогаем">
         <h2>Чем помогаем</h2>

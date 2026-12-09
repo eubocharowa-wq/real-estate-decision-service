@@ -44,6 +44,13 @@ export default function InvestmentsPage() {
         alt="Иллюстрация здания и площадки, не конкретный объект и не точная панорама города"
       />
 
+      <ObjectIllustration
+        src={brandAssets.property.commercial}
+        alt="Тематическая иллюстрация коммерческого помещения. Это не конкретный объект и не отдельный раздел сайта"
+        width={1200}
+        height={900}
+      />
+
       <section className="concept-plain" aria-label="Чем помогаем">
         <h2>Чем помогаем</h2>
         <ul className="public-list">

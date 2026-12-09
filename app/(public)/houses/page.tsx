@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { commercialRobots, DirectionContacts } from "../direction-page";
+import { brandAssets } from "../../../src/site-content/brand-assets";
+import {
+  commercialRobots,
+  DirectionContacts,
+  ObjectIllustration,
+} from "../direction-page";
 
 export const metadata: Metadata = {
   title: "Дома — Основание",
@@ -28,6 +33,15 @@ export default function HousesPage() {
         </p>
       </header>
 
+      <div className="page-visual-band">
+        <ObjectIllustration
+          src={brandAssets.property.houses}
+          alt="Тематическая иллюстрация готового загородного дома. Это не конкретный объект продажи"
+          width={1200}
+          height={900}
+        />
+      </div>
+
       <section className="concept-plain" aria-label="Чем помогаем">
         <h2>Чем помогаем</h2>
         <ul className="public-list">
@@ -43,6 +57,25 @@ export default function HousesPage() {
           стоимость согласуем до начала.
         </p>
         <DirectionContacts />
+      </section>
+
+      <section className="theme-split" aria-label="Дом на этапе строительства">
+        <ObjectIllustration
+          embedded
+          src={brandAssets.property.houseConstruction}
+          alt="Тематическая иллюстрация строящегося дома. Это не конкретный объект продажи"
+          width={1200}
+          height={900}
+        />
+        <div>
+          <h2>Дом на этапе строительства</h2>
+          <p>
+            Если строение ещё не закончено, разбираем его вместе с участком и
+            документами: что уже подтверждено и чего ещё нет. Это та же работа с
+            покупкой дома, не отдельная услуга. Иллюстрация не показывает
+            конкретный адрес.
+          </p>
+        </div>
       </section>
     </div>
   );

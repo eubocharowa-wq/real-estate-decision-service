@@ -16,6 +16,7 @@ test("primary navigation has no dead application links", async ({ page }) => {
       : page.locator(".site-nav");
   if (viewport && viewport.width <= 820)
     await page.getByText("Меню", { exact: true }).click();
+  else await page.locator("details.site-nav-group summary").click();
   const hrefs = await navigation
     .getByRole("link")
     .evaluateAll((links) =>

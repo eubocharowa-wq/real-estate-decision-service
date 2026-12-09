@@ -6,236 +6,273 @@ import {
   illustrationCaption,
 } from "../../src/site-content/brand-assets";
 import { publicProfile } from "../../src/site-content/public-profile";
-import { BrandCover, BrandImage, ExpertPortrait } from "./brand-media";
+import { BrandImage } from "./brand-media";
 
 export const metadata: Metadata = {
   title: "Основание — выбор недвижимости и условия покупки",
   description:
-    "Елена Бочарова помогает выбрать недвижимость и разобраться в условиях покупки: новостройки, вторичное жильё, дома, участки, ипотека, инвестиции и услуги.",
+    "Елена Бочарова помогает выбрать недвижимость и организовать сделку: новостройки, вторичное жильё, дома, участки, ипотека, инвестиции и услуги.",
   robots: { index: false, follow: false },
 };
 
-const feature = {
-  image: brandAssets.newBuildings,
-  photo: "Иллюстрация двора жилого комплекса",
-  portrait: brandAssets.experts.newBuildings,
-  kicker: "Приоритетное направление",
-  title: "Новостройки",
-  text: "Помогаем выбрать жилой комплекс и сравнить застройщиков, планировки и условия покупки до брони.",
+const scene = {
+  width: 1200,
+  height: 900,
 } as const;
 
-const directions = [
+const tiles = [
   {
     id: "secondary",
-    image: brandAssets.secondary,
-    photo: "Иллюстрация квартиры",
-    caption: true,
+    image: brandAssets.property.secondaryInterior,
+    photo: "Тематическая иллюстрация жилого интерьера квартиры",
     kicker: "Квартиры",
     title: "Вторичное жильё",
     text: "Разбираем квартиру до задатка: цену, состав покупки и то, что ещё не подтверждено.",
     href: "/secondary",
+    width: scene.width,
+    height: scene.height,
   },
   {
     id: "houses",
-    image: null,
-    photo: "",
-    caption: false,
+    image: brandAssets.property.houses,
+    photo: "Тематическая иллюстрация готового загородного дома",
     kicker: "Строение и земля под ним",
     title: "Дома",
     text: "Дом разбираем отдельно: строение, участок под ним, документы и состав цены.",
     href: "/houses",
+    width: scene.width,
+    height: scene.height,
   },
   {
     id: "land",
-    image: null,
-    photo: "",
-    caption: false,
+    image: brandAssets.property.land,
+    photo: "Тематическая иллюстрация загородного участка",
     kicker: "Земля",
     title: "Земельные участки",
     text: "Участок — отдельная покупка. Смотрим назначение и то, что ещё нельзя считать решённым.",
     href: "/land",
+    width: scene.width,
+    height: scene.height,
   },
   {
     id: "mortgage",
     image: brandAssets.mortgage,
     photo: "Иллюстрация документов по покупке жилья",
-    portrait: brandAssets.experts.mortgage,
-    caption: false,
     kicker: "Условия кредита",
     title: "Ипотека",
     text: "Разбираем условия кредитования до заявки. Это не одобрение банка и не обещание ставки.",
     href: "/mortgage",
-  },
-  {
-    id: "investment",
-    image: brandAssets.investment,
-    photo: "Иллюстрация здания и площадки проекта",
-    portrait: brandAssets.experts.investments,
-    caption: true,
-    kicker: "До вложения денег",
-    title: "Инвестиции",
-    text: "Разбираем объект или проект до вложения капитала. Доходность не обещаем.",
-    href: "/investments",
-  },
-  {
-    id: "services",
-    image: brandAssets.propertyCheck,
-    photo: "Иллюстрация проверки фасада и документов",
-    portrait: brandAssets.experts.legal,
-    caption: true,
-    kicker: "Объект уже выбран",
-    title: "Услуги",
-    text: "Проверка недвижимости, выездной осмотр, юридическое сопровождение и помощь в сложных сделках.",
-    href: "/services",
+    width: 1600,
+    height: 1200,
   },
 ] as const;
+
+function ThemePhoto({
+  src,
+  alt,
+  width,
+  height,
+  stage = false,
+}: Readonly<{
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  stage?: boolean;
+}>) {
+  return (
+    <figure className={stage ? "home-photo home-photo-stage" : "home-photo"}>
+      <BrandImage src={src} alt={alt} width={width} height={height} />
+      <figcaption>{illustrationCaption}</figcaption>
+    </figure>
+  );
+}
 
 export default function HomePage() {
   return (
     <div className="home-concept">
-      <BrandCover
-        src={brandAssets.homeCover}
-        alt="Елена Бочарова и знак центра «Основание»"
-        width={1717}
-        height={916}
-        bleed
-        priority
-      />
-
-      <header className="concept-hero">
-        <h1>Помогаем выбрать недвижимость и разобраться в условиях покупки</h1>
-        <p className="public-lead">
-          Новостройка, квартира, дом, участок, ипотека или вложение: разбираем
-          задачу и показываем, на что опираться до решения.
-        </p>
-        <div className="public-hero-actions">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="home-hero-copy">
+          <p className="public-kicker">
+            Елена Бочарова — эксперт по недвижимости
+          </p>
+          <h1 id="home-title">
+            Помогаю выбрать недвижимость и грамотно организовать сделку
+          </h1>
+          <p className="public-lead">
+            Выбор объекта, ипотека, проверка документов и сопровождение покупки
+          </p>
           <Link
-            className="button button-primary"
+            className="button button-primary home-hero-cta"
             href={publicProfile.contactsHref}
           >
-            Обсудить вашу ситуацию
+            Обсудить покупку недвижимости
           </Link>
-          <a
-            className="button button-secondary"
-            href={publicProfile.phone.href}
-          >
-            {publicProfile.phone.label}
-          </a>
         </div>
-      </header>
+        <figure className="home-hero-portrait">
+          <BrandImage
+            src={brandAssets.portrait}
+            alt="Елена Бочарова"
+            width={1200}
+            height={1500}
+            priority
+          />
+        </figure>
+        <div className="home-hero-facts">
+          <p>
+            <strong>15 лет</strong>
+            <span>опыта работы в недвижимости</span>
+          </p>
+          <p>
+            <strong>Высшее юридическое образование</strong>
+            <span>Помогает читать документы сделки</span>
+          </p>
+        </div>
+      </section>
 
-      <section className="concept-directions" aria-label="Направления">
-        <h2>Наши направления</h2>
-        <article className="direction-feature">
-          <figure className="direction-visual">
-            <BrandImage
-              src={feature.image}
-              alt={feature.photo}
-              width={1600}
-              height={1200}
-            />
-            <figcaption>{illustrationCaption}</figcaption>
-          </figure>
-          <div className="direction-copy">
-            <p className="public-kicker">{feature.kicker}</p>
-            <h3>
-              <Link href="/new-buildings">{feature.title}</Link>
-            </h3>
-            <p>{feature.text}</p>
-            <ExpertPortrait src={feature.portrait} width={1086} height={1448} />
-            <Link className="button button-primary" href="/new-buildings">
-              Открыть раздел
-            </Link>
-          </div>
+      <section className="home-band home-band-light" aria-label="Направления">
+        <article className="home-stage">
+          <ThemePhoto
+            stage
+            src={brandAssets.newBuildings}
+            alt="Тематическая иллюстрация двора жилого комплекса"
+            width={1600}
+            height={1200}
+          />
+          <p className="public-kicker">Приоритетное направление</p>
+          <h2>
+            <Link href="/new-buildings">Новостройки</Link>
+          </h2>
+          <p>
+            Помогаем выбрать жилой комплекс и сравнить застройщиков, планировки
+            и условия покупки до брони.
+          </p>
+          <Link className="home-text-link" href="/new-buildings">
+            Открыть раздел
+          </Link>
         </article>
 
-        <ul className="direction-grid">
-          {directions.map((direction) => (
+        <ul className="home-tiles">
+          {tiles.map((direction) => (
             <li key={direction.id} id={direction.id}>
-              <article className="direction-card">
-                {direction.image ? (
-                  <figure className="direction-visual">
-                    <BrandImage
-                      src={direction.image}
-                      alt={direction.photo}
-                      width={1600}
-                      height={1200}
-                    />
-                    {direction.caption ? (
-                      <figcaption>{illustrationCaption}</figcaption>
-                    ) : null}
-                  </figure>
-                ) : null}
-                <div className="direction-copy">
-                  <p className="public-kicker">{direction.kicker}</p>
-                  <h3>
-                    <Link href={direction.href}>{direction.title}</Link>
-                  </h3>
-                  <p>{direction.text}</p>
-                  {"portrait" in direction ? (
-                    <ExpertPortrait
-                      src={direction.portrait}
-                      width={
-                        direction.portrait === brandAssets.experts.mortgage
-                          ? 1024
-                          : 1086
-                      }
-                      height={
-                        direction.portrait === brandAssets.experts.mortgage
-                          ? 1536
-                          : 1448
-                      }
-                    />
-                  ) : null}
-                  <Link className="direction-action" href={direction.href}>
-                    Открыть раздел
-                  </Link>
-                  {direction.id === "services" ? (
-                    <Link className="direction-action" href="/property-check">
-                      Проверка недвижимости
-                    </Link>
-                  ) : null}
-                </div>
+              <article>
+                <ThemePhoto
+                  src={direction.image}
+                  alt={direction.photo}
+                  width={direction.width}
+                  height={direction.height}
+                />
+                <p className="public-kicker">{direction.kicker}</p>
+                <h3>
+                  <Link href={direction.href}>{direction.title}</Link>
+                </h3>
+                <p>{direction.text}</p>
+                <Link className="home-text-link" href={direction.href}>
+                  Открыть раздел
+                </Link>
               </article>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="expert-band" aria-labelledby="home-expert-title">
-        <p className="public-kicker">Ваш эксперт</p>
-        <h2 id="home-expert-title">{publicProfile.name}</h2>
-        <p>
-          {publicProfile.experience}. {publicProfile.education}.
-        </p>
-        <Link className="direction-action" href="/about">
-          Подробнее об эксперте
-        </Link>
+      <section
+        className="home-band home-band-dark"
+        aria-label="Инвестиции и услуги"
+      >
+        <div className="home-pair">
+          <article className="home-pair-card">
+            <ThemePhoto
+              src={brandAssets.investment}
+              alt="Тематическая иллюстрация здания и площадки проекта"
+              width={1600}
+              height={1200}
+            />
+            <div>
+              <p className="public-kicker">До вложения денег</p>
+              <h2>
+                <Link href="/investments">Инвестиции</Link>
+              </h2>
+              <p>
+                Разбираем объект или проект до вложения капитала. Доходность не
+                обещаем.
+              </p>
+              <Link className="home-text-link" href="/investments">
+                Открыть раздел
+              </Link>
+            </div>
+          </article>
+          <article className="home-pair-card" id="services">
+            <ThemePhoto
+              src={brandAssets.propertyCheck}
+              alt="Тематическая иллюстрация проверки фасада и документов"
+              width={1600}
+              height={1200}
+            />
+            <div>
+              <p className="public-kicker">Объект уже выбран</p>
+              <h2>
+                <Link href="/services">Услуги</Link>
+              </h2>
+              <p>
+                Проверка недвижимости, выездной осмотр, юридическое
+                сопровождение и помощь в сложных сделках.
+              </p>
+              <Link className="home-text-link" href="/services">
+                Открыть раздел
+              </Link>
+              <Link className="home-text-link" href="/property-check">
+                Проверка недвижимости
+              </Link>
+            </div>
+          </article>
+        </div>
       </section>
 
-      <section className="concept-close" aria-label="Как проходит работа">
-        <h2>Обсудим вашу задачу</h2>
-        <p>
-          До начала согласуем объём, срок и стоимость. После этого приступаем к
-          работе.
-        </p>
-        <div className="public-hero-actions">
-          <a
-            className="button button-primary"
-            href={publicProfile.telegram.href}
-          >
-            {publicProfile.telegram.label}
-          </a>
-          <a
-            className="button button-secondary"
-            href={publicProfile.phone.href}
-          >
-            {publicProfile.phone.label}
-          </a>
+      <section
+        className="home-band home-band-light"
+        aria-labelledby="home-expert-title"
+      >
+        <div className="home-prose">
+          <p className="public-kicker">Ваш эксперт</p>
+          <h2 id="home-expert-title">{publicProfile.name}</h2>
+          <p>
+            {publicProfile.experience}. {publicProfile.education}.
+          </p>
+          <Link className="home-text-link" href="/about">
+            Подробнее об эксперте
+          </Link>
         </div>
-        <p>
-          <Link href="/services">Посмотреть услуги</Link>
-        </p>
+      </section>
+
+      <section
+        className="home-band home-band-deep"
+        aria-label="Как проходит работа"
+      >
+        <div className="home-prose home-prose-center">
+          <h2>Обсудим вашу задачу</h2>
+          <p>
+            До начала согласуем объём, срок и стоимость. После этого приступаем
+            к работе.
+          </p>
+          <div className="public-hero-actions">
+            <a
+              className="button button-primary"
+              href={publicProfile.telegram.href}
+            >
+              {publicProfile.telegram.label}
+            </a>
+            <a
+              className="button button-secondary"
+              href={publicProfile.phone.href}
+            >
+              {publicProfile.phone.label}
+            </a>
+          </div>
+          <p>
+            <Link href="/services">Посмотреть услуги</Link>
+          </p>
+        </div>
       </section>
     </div>
   );

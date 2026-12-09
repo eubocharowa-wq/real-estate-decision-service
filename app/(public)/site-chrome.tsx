@@ -41,7 +41,17 @@ export function SiteHeader() {
         </Link>
 
         <nav className="site-nav" aria-label="Основная навигация">
-          {commercialNavigation.map((item) => (
+          <details className="site-nav-group">
+            <summary>Недвижимость</summary>
+            <div>
+              {commercialNavigation.slice(0, 4).map((item) => (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </details>
+          {commercialNavigation.slice(4).map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>

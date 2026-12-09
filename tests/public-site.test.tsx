@@ -365,50 +365,52 @@ describe("public content pages", () => {
       ).toBe(item.href);
     }
 
-    const home = screen.getByRole("region", { name: "Направления" });
+    const home = container.querySelector(".home-concept");
+    expect(home).not.toBeNull();
+    const directions = home as HTMLElement;
     expect(
-      within(home)
+      within(directions)
         .getByRole("link", { name: "Новостройки" })
         .getAttribute("href"),
     ).toBe("/new-buildings");
     expect(
-      within(home)
+      within(directions)
         .getByRole("link", { name: "Вторичное жильё" })
         .getAttribute("href"),
     ).toBe("/secondary");
     expect(
-      within(home).getByRole("link", { name: "Дома" }).getAttribute("href"),
+      within(directions).getByRole("link", { name: "Дома" }).getAttribute("href"),
     ).toBe("/houses");
     expect(
-      within(home)
+      within(directions)
         .getByRole("link", { name: "Земельные участки" })
         .getAttribute("href"),
     ).toBe("/land");
     expect(
-      within(home).getByRole("link", { name: "Ипотека" }).getAttribute("href"),
+      within(directions).getByRole("link", { name: "Ипотека" }).getAttribute("href"),
     ).toBe("/mortgage");
     expect(
-      within(home)
+      within(directions)
         .getByRole("link", { name: "Инвестиции" })
         .getAttribute("href"),
     ).toBe("/investments");
     expect(
-      within(home).getByRole("link", { name: "Услуги" }).getAttribute("href"),
+      within(directions).getByRole("link", { name: "Услуги" }).getAttribute("href"),
     ).toBe("/services");
     expect(
-      within(home)
+      within(directions)
         .getByRole("link", { name: "Проверка недвижимости" })
         .getAttribute("href"),
     ).toBe("/property-check");
     expect(container.querySelector(".hero-cover figcaption")).toBeNull();
     expect(container.querySelector(".brand-cover figcaption")).toBeNull();
-    expect(home.querySelector("form, input, textarea")).toBeNull();
-    expect(home.innerHTML).not.toContain('href="/#mortgage"');
-    expect(home.innerHTML).not.toContain('href="/mortgage/complex"');
-    expect(home.innerHTML).not.toContain('href="/selection"');
+    expect(directions.querySelector("form, input, textarea")).toBeNull();
+    expect(directions.innerHTML).not.toContain('href="/#mortgage"');
+    expect(directions.innerHTML).not.toContain('href="/mortgage/complex"');
+    expect(directions.innerHTML).not.toContain('href="/selection"');
     expect(
       screen
-        .getByRole("link", { name: "Обсудить вашу ситуацию" })
+        .getByRole("link", { name: "Обсудить покупку недвижимости" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
   });
@@ -436,7 +438,7 @@ describe("public content pages", () => {
       'src="/real-estate-decision-service/brand/brand-logo.webp"',
     );
     expect(container.innerHTML).toContain(
-      'src="/real-estate-decision-service/brand/home-cover.webp"',
+      'src="/real-estate-decision-service/brand/elena-portrait.webp"',
     );
   });
 
@@ -634,10 +636,11 @@ describe("public content pages", () => {
     ).toBeNull();
     expect(
       document.querySelector('img[src="/brand/elena-portrait.webp"]'),
-    ).toBeNull();
+    ).not.toBeNull();
     expect(
       document.querySelector('img[src="/brand/home-cover.webp"]'),
-    ).not.toBeNull();
+    ).toBeNull();
+    expect(document.body.innerHTML).not.toContain("/brand/experts/");
   });
 
   it("renders materials with case-study cards linking to their own pages", () => {

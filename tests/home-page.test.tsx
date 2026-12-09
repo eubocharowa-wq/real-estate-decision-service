@@ -8,7 +8,7 @@ describe("HomePage", () => {
     const html = renderToStaticMarkup(<HomePage />);
 
     expect(html).toContain(
-      "Помогаем выбрать недвижимость и разобраться в условиях покупки",
+      "Помогаю выбрать недвижимость и грамотно организовать сделку",
     );
     expect(html).toContain("Новостройки");
     expect(html).toContain("Вторичное жильё");
@@ -25,9 +25,13 @@ describe("HomePage", () => {
     expect(html).toContain('href="/mortgage"');
     expect(html).toContain('href="/investments"');
     expect(html).toContain('href="/services"');
-    expect(html).toContain("/brand/home-cover.webp");
+    expect(html).toContain("/brand/elena-portrait.webp");
     expect(html).toContain("/brand/new-buildings.webp");
-    expect(html).not.toContain("/brand/elena-portrait.webp");
+    expect(html).toContain("/brand/property/houses.webp");
+    expect(html).toContain("/brand/property/land.webp");
+    expect(html).toContain("/brand/property/secondary-interior.webp");
+    expect(html).not.toContain("/brand/home-cover.webp");
+    expect(html).not.toContain("/brand/experts/");
     expect(html).not.toContain("Гид по новостройкам");
     expect(html).toContain('href="/property-check"');
     expect(html).not.toContain('href="/selection"');

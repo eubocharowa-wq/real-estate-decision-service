@@ -32,10 +32,24 @@ export function DirectionContacts() {
 export function ObjectIllustration({
   src,
   alt,
-}: Readonly<{ src: string; alt: string }>) {
+  width = 1600,
+  height = 1200,
+  embedded = false,
+}: Readonly<{
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  /** Inside an already padded column. Does not add the page gutter again. */
+  embedded?: boolean;
+}>) {
   return (
-    <figure className="direction-page-visual">
-      <BrandImage src={src} alt={alt} width={1600} height={1200} />
+    <figure
+      className={
+        embedded ? "direction-page-visual is-embedded" : "direction-page-visual"
+      }
+    >
+      <BrandImage src={src} alt={alt} width={width} height={height} />
       <figcaption>{illustrationCaption}</figcaption>
     </figure>
   );

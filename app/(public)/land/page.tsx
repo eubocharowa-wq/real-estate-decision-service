@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { commercialRobots, DirectionContacts } from "../direction-page";
+import { brandAssets } from "../../../src/site-content/brand-assets";
+import {
+  commercialRobots,
+  DirectionContacts,
+  ObjectIllustration,
+} from "../direction-page";
 
 export const metadata: Metadata = {
   title: "Земельные участки — Основание",
@@ -27,6 +32,15 @@ export default function LandPage() {
           и что ещё нельзя считать решённым. Это не каталог участков.
         </p>
       </header>
+
+      <div className="page-visual-band">
+        <ObjectIllustration
+          src={brandAssets.property.land}
+          alt="Тематическая иллюстрация загородного участка. Это не конкретный объект продажи"
+          width={1200}
+          height={900}
+        />
+      </div>
 
       <section className="concept-plain" aria-label="Чем помогаем">
         <h2>Чем помогаем</h2>
