@@ -8,19 +8,63 @@ import {
 } from "../../../src/site-content/brand-assets";
 import { publicProfile } from "../../../src/site-content/public-profile";
 import { BrandImage } from "../brand-media";
+import { CommunitySubscribe } from "../community-subscribe";
 import { commercialRobots, DirectionContacts } from "../direction-page";
 
 export const metadata: Metadata = {
   title: "Услуги — Основание",
   description:
-    "Елена Бочарова помогает выбрать недвижимость, разобраться в ипотеке, проверить документы и сопроводить сделку. Объём, срок и стоимость согласуем до начала.",
+    "Елена Бочарова помогает разобраться в покупке недвижимости, условиях кредитования и сложной сделке. Объём, срок и стоимость согласуем до начала работы.",
   robots: commercialRobots,
 };
+
+const situations = [
+  {
+    title: "Хочу купить недвижимость",
+    text: "Не знаю, какой вариант выбрать и на что обратить внимание.",
+    href: "#directions",
+    icon: "buy",
+  },
+  {
+    title: "Уже нашёл подходящий объект",
+    text: "Хочу убедиться, что цена обоснована, а документы и условия проверены.",
+    href: "#service-check",
+    icon: "found",
+  },
+  {
+    title: "Нужна ипотека",
+    text: "Хочу понять свои возможности, условия банков и реальную стоимость покупки.",
+    href: "#service-mortgage",
+    icon: "mortgage",
+  },
+  {
+    title: "Предстоит сложная сделка",
+    text: "Есть обременения, несколько собственников или нестандартные условия.",
+    href: "#service-complex",
+    icon: "complex",
+  },
+  {
+    title: "Покупаю недвижимость дистанционно",
+    text: "Нужен человек, который посетит объект и покажет его реальное состояние.",
+    href: "#service-visit",
+    icon: "visit",
+  },
+  {
+    title: "Хочу вложить деньги в недвижимость",
+    text: "Нужно оценить экономику объекта, перспективы и возможные риски.",
+    href: "#service-invest",
+    icon: "invest",
+  },
+] as const;
 
 const propertyDirections = [
   {
     title: "Новостройки",
-    text: "Помогу сравнить жилые комплексы, планировки, цены и условия покупки.",
+    paragraphs: [
+      "Помогу выбрать квартиру, в которой будет удобно жить. Сравню жилые комплексы, планировки, районы, качество строительства и условия покупки.",
+      "Покажу особенности, которые важно знать до бронирования.",
+    ],
+    action: "Подробнее о новостройках",
     href: "/new-buildings",
     image: brandAssets.newBuildings,
     width: 1600,
@@ -29,7 +73,11 @@ const propertyDirections = [
   },
   {
     title: "Вторичная недвижимость",
-    text: "Помогу выбрать квартиру, оценить её стоимость и проверить документы.",
+    paragraphs: [
+      "Помогу найти квартиру, соответствующую вашим требованиям и бюджету. Оценю стоимость, проверю документы и обстоятельства продажи.",
+      "Сопровожу переговоры и оформление сделки.",
+    ],
+    action: "Подробнее о вторичном жилье",
     href: "/secondary",
     image: brandAssets.property.secondaryInterior,
     width: 1200,
@@ -37,8 +85,12 @@ const propertyDirections = [
     alt: "Тематическая иллюстрация жилого интерьера. Это не объявление конкретной квартиры",
   },
   {
-    title: "Дома",
-    text: "Помогу выбрать готовый дом или рассмотреть вариант строительства.",
+    title: "Дома и строительство",
+    paragraphs: [
+      "При покупке дома важно оценить не только его внешний вид. Значение имеют участок, коммуникации, документы и будущие расходы.",
+      "Помогу сравнить покупку готового дома со строительством.",
+    ],
+    action: "Подробнее о домах",
     href: "/houses",
     image: brandAssets.property.houses,
     width: 1200,
@@ -47,7 +99,11 @@ const propertyDirections = [
   },
   {
     title: "Земельные участки",
-    text: "Проверю назначение земли, ограничения и возможности использования участка.",
+    paragraphs: [
+      "Красивый участок не всегда подходит для строительства.",
+      "Проверю назначение земли, ограничения, доступ и сведения о коммуникациях. Помогу понять, соответствует ли участок вашим планам.",
+    ],
+    action: "Подробнее о земельных участках",
     href: "/land",
     image: brandAssets.property.land,
     width: 1200,
@@ -58,44 +114,67 @@ const propertyDirections = [
 
 const professionalServices = [
   {
+    id: "service-mortgage",
     title: "Ипотека",
-    text: "Помогу разобраться в ипотечных программах, условиях банков и размере платежей.",
+    text: "Помогу разобраться в условиях кредитования, сравнить предложения и оценить финансовую нагрузку.",
+    result: "Понимание возможностей и условий кредитования.",
+    boundary: "Решение об одобрении принимает банк.",
+    action: "Подробнее об ипотеке",
     href: "/mortgage",
     icon: "mortgage",
   },
   {
+    id: "service-check",
     title: "Проверка недвижимости",
-    text: "Проверю доступные документы, характеристики объекта и условия покупки до внесения аванса.",
+    text: "Проверю доступные документы, характеристики объекта и существенные условия покупки до передачи денег.",
+    result: "Понимание выявленных рисков до сделки.",
+    action: "Подробнее о проверке недвижимости",
     href: "/property-check",
-    action: "Как проходит проверка",
     icon: "check",
   },
   {
-    title: "Выездной осмотр",
-    text: "Осмотрю объект и его окружение. Подготовлю фото- и видеоотчёт. Это визуальный осмотр, а не техническое обследование. Тула и Тульская область — первая территория таких выездов; другие регионы обсуждаем отдельно.",
+    id: "service-visit",
+    title: "Выездная проверка",
+    text: "Посещу объект, осмотрю его состояние и окружение. Подготовлю фото- и видеоотчёт.",
+    result: "Представление об объекте без личного присутствия.",
+    boundary:
+      "Это визуальный осмотр, а не техническое обследование. Тула и Тульская область — первая территория таких выездов; другие регионы обсуждаем отдельно.",
+    action: "Обсудить выездную проверку",
+    href: publicProfile.contactsHref,
     icon: "visit",
   },
   {
+    id: "service-legal",
     title: "Юридическое сопровождение",
-    text: "Помогу разобраться в документах, условиях договора и порядке проведения сделки. Разбор документа не является юридическим заключением.",
+    text: "Помогу разобраться в документах, обязательствах сторон и условиях договора.",
+    result: "Понимание условий и последовательности сделки.",
+    boundary: "Разбор документа не является юридическим заключением.",
+    action: "Обсудить юридическое сопровождение",
+    href: publicProfile.contactsHref,
     icon: "legal",
   },
   {
-    title: "Помощь в сложных сделках",
-    text: "Помогу разобраться в нестандартных условиях, спорных вопросах и недостающих документах.",
+    id: "service-complex",
+    title: "Сложные сделки",
+    text: "Помогу разобраться с обременениями, альтернативными сделками и нестандартными обстоятельствами.",
+    result: "Понятный план дальнейших действий.",
+    action: "Подробнее о сложных сделках",
     href: "/expert-review",
-    action: "Когда нужна такая помощь",
     icon: "complex",
   },
   {
+    id: "service-invest",
     title: "Инвестиционные проекты",
-    text: "Профессиональная оценка недвижимости и проектов развития до вложения капитала.",
+    text: "Оценка недвижимости и проектов развития. Проверка документов, экономики и возможных рисков.",
+    result: "Обоснованное решение до вложения капитала.",
+    boundary: "Доходность не обещается.",
+    action: "Подробнее об инвестиционных проектах",
     href: "/investments",
     icon: "invest",
   },
 ] as const;
 
-function ServiceIcon({ name }: { name: string }) {
+function LineIcon({ name }: { name: string }) {
   const common = {
     viewBox: "0 0 24 24",
     fill: "none",
@@ -106,18 +185,32 @@ function ServiceIcon({ name }: { name: string }) {
     "aria-hidden": true,
   };
   const paths: Record<string, ReactNode> = {
-    mortgage: (
+    buy: (
       <>
         <path d="M4 10.5 12 4l8 6.5" />
         <path d="M6 9.5V20h12V9.5" />
-        <path d="M10 20v-5h4v5" />
+        <path d="M10 20v-6h4v6" />
+      </>
+    ),
+    found: (
+      <>
+        <circle cx="11" cy="11" r="6" />
+        <path d="m20 20-4.2-4.2" />
+      </>
+    ),
+    mortgage: (
+      <>
+        <path d="M4 10h16" />
+        <path d="M6 10v9M10 10v9M14 10v9M18 10v9" />
+        <path d="M3 19h18" />
+        <path d="M12 3 4 10h16L12 3Z" />
       </>
     ),
     check: (
       <>
         <path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" />
         <path d="M14 3.5V8h4" />
-        <path d="M8.5 13.5 11 16l4.5-5" />
+        <path d="m8.5 13.5 2.5 2.5 4.5-5" />
       </>
     ),
     visit: (
@@ -128,11 +221,9 @@ function ServiceIcon({ name }: { name: string }) {
     ),
     legal: (
       <>
-        <path d="M12 3.5v17" />
-        <path d="M8 20.5h8" />
-        <path d="M12 6.5 5.5 10h13L12 6.5Z" />
-        <path d="M6.5 10v2.5a3.5 3.5 0 0 0 7 0V10" />
-        <path d="M12 10v2.5a3.5 3.5 0 0 0 7 0V10" />
+        <path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" />
+        <path d="M14 3.5V8h4" />
+        <path d="M8.5 12.5h7M8.5 16h5" />
       </>
     ),
     complex: (
@@ -146,10 +237,8 @@ function ServiceIcon({ name }: { name: string }) {
     invest: (
       <>
         <path d="M4 19.5h16" />
-        <path d="M7 19.5V11" />
-        <path d="M12 19.5V7" />
-        <path d="M17 19.5v-5" />
-        <path d="M5 8.5 10 5l4 3 5-4" />
+        <path d="M7 19.5V11M12 19.5V7M17 19.5v-5" />
+        <path d="m5 8.5 5-3.5 4 3 5-4" />
       </>
     ),
   };
@@ -165,14 +254,28 @@ export default function ServicesPage() {
     <div className="services-page">
       <section className="services-hero" aria-labelledby="services-title">
         <div className="services-hero-copy">
-          <h1 id="services-title">
-            От выбора недвижимости до сделки — на вашей стороне
-          </h1>
-          <p className="public-lead">
-            Помогу выбрать подходящую недвижимость, разобраться в условиях
-            ипотеки и проверить документы. Возьму на себя организацию и
-            сопровождение сделки.
+          <h1 id="services-title">Недвижимость. Ипотека. Сделки.</h1>
+          <p className="services-hero-accent">
+            Ваши интересы — на каждом этапе.
           </p>
+          <div className="services-hero-text">
+            <p>
+              Покупаете недвижимость, оформляете ипотеку или столкнулись со
+              сложной сделкой?
+            </p>
+            <p>
+              Помогу разобраться в условиях, оценить риски и принять
+              обоснованное решение.
+            </p>
+          </div>
+        </div>
+        <div className="services-hero-action">
+          <Link
+            className="button button-primary services-cta"
+            href={publicProfile.contactsHref}
+          >
+            Обсудить мою ситуацию
+          </Link>
         </div>
         <figure className="services-hero-portrait">
           <BrandImage
@@ -185,27 +288,38 @@ export default function ServicesPage() {
         </figure>
         <div className="services-facts">
           <p className="services-expert-name">{publicProfile.name}</p>
-          <p>15 лет опыта в недвижимости.</p>
-          <p>Высшее юридическое образование.</p>
-        </div>
-        <div className="services-hero-action">
-          <Link
-            className="button button-primary services-cta"
-            href={publicProfile.contactsHref}
-          >
-            Обсудить вашу задачу
-          </Link>
+          <p>{publicProfile.experience}.</p>
+          <p>{publicProfile.education}.</p>
         </div>
       </section>
 
       <section
         className="services-band services-band-light"
-        aria-labelledby="services-help"
+        aria-labelledby="services-situations"
       >
         <div className="services-wrap">
-          <h2 id="services-help">Чем я могу вам помочь</h2>
+          <h2 id="services-situations">С какой ситуацией вы столкнулись?</h2>
+          <ul className="services-situation-grid">
+            {situations.map((situation) => (
+              <li key={situation.href}>
+                <a className="services-situation" href={situation.href}>
+                  <LineIcon name={situation.icon} />
+                  <h3>{situation.title}</h3>
+                  <p>{situation.text}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-          <h3>Недвижимость</h3>
+      <section
+        className="services-band services-band-navy"
+        id="directions"
+        aria-labelledby="services-directions"
+      >
+        <div className="services-wrap">
+          <h2 id="services-directions">Направления недвижимости</h2>
           <ul className="services-property-grid">
             {propertyDirections.map((direction) => (
               <li key={direction.href}>
@@ -219,36 +333,17 @@ export default function ServicesPage() {
                     />
                     <figcaption>{illustrationCaption}</figcaption>
                   </figure>
-                  <div>
-                    <h4>
-                      <Link href={direction.href}>{direction.title}</Link>
-                    </h4>
-                    <p>{direction.text}</p>
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ul>
-
-          <h3>Профессиональные услуги</h3>
-          <ul className="services-offer-grid">
-            {professionalServices.map((service) => (
-              <li key={service.title}>
-                <article className="services-offer-card">
-                  <ServiceIcon name={service.icon} />
-                  <h4>
-                    {"href" in service ? (
-                      <Link href={service.href}>{service.title}</Link>
-                    ) : (
-                      service.title
-                    )}
-                  </h4>
-                  <p>{service.text}</p>
-                  {"action" in service ? (
-                    <p>
-                      <Link href={service.href}>{service.action}</Link>
+                  <div className="services-property-body">
+                    <h3>{direction.title}</h3>
+                    {direction.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                    <p className="services-card-action">
+                      <Link className="services-card-link" href={direction.href}>
+                        {direction.action}
+                      </Link>
                     </p>
-                  ) : null}
+                  </div>
                 </article>
               </li>
             ))}
@@ -257,25 +352,89 @@ export default function ServicesPage() {
       </section>
 
       <section
+        className="services-band services-band-light"
+        aria-labelledby="services-professional"
+      >
+        <div className="services-wrap">
+          <h2 id="services-professional">Профессиональные услуги</h2>
+          <ul className="services-offer-grid">
+            {professionalServices.map((service) => (
+              <li key={service.id}>
+                <article className="services-offer-card" id={service.id}>
+                  <LineIcon name={service.icon} />
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                  <p className="services-result">
+                    <span>Результат: </span>
+                    {service.result}
+                  </p>
+                  {"boundary" in service ? <p>{service.boundary}</p> : null}
+                  <p className="services-card-action">
+                    <Link className="services-card-link" href={service.href}>
+                      {service.action}
+                    </Link>
+                  </p>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section
+        className="services-band services-band-navy"
+        aria-labelledby="services-experience"
+      >
+        <div className="services-wrap services-experience">
+          <h2 id="services-experience">Мой опыт — в интересах вашей сделки</h2>
+          <p>
+            За 15 лет работы с недвижимостью я научилась видеть больше, чем
+            показывает объявление.
+          </p>
+          <p>
+            За привлекательной ценой могут скрываться сложные условия покупки.
+            За красивой презентацией — особенности, которые повлияют на вашу
+            повседневную жизнь.
+          </p>
+          <p>
+            Высшее юридическое образование помогает мне оценивать не только
+            недвижимость, но и обстоятельства сделки.
+          </p>
+          <p>
+            Я объясню, на что стоит обратить внимание. Какие вопросы задать
+            продавцу или застройщику. Что необходимо проверить до передачи
+            денег.
+          </p>
+          <p>Моя задача — помочь вам принять обоснованное решение.</p>
+        </div>
+      </section>
+
+      <section
         className="services-band services-band-deep"
         aria-labelledby="services-start"
       >
         <div className="services-wrap services-close">
-          <h2 id="services-start">Не знаете, с чего начать?</h2>
+          <h2 id="services-start">Расскажите, какая задача перед вами стоит</h2>
+          <p>Необязательно заранее знать, какая именно услуга вам нужна.</p>
           <p>
-            Расскажите, какую недвижимость рассматриваете и какие вопросы вас
-            беспокоят. Определим, какая помощь нужна именно в вашей ситуации.
+            Планируете покупку? Уже выбрали объект? Нужна помощь с ипотекой или
+            документами?
           </p>
-          <p>Объём, срок и стоимость согласуем до начала работы.</p>
+          <p>
+            Начнём с вашей ситуации. Определим необходимые действия, объём
+            работы, сроки и стоимость.
+          </p>
           <Link
             className="button button-primary services-cta"
             href={publicProfile.contactsHref}
           >
-            Обсудить вашу задачу
+            Обсудить мою ситуацию
           </Link>
           <DirectionContacts />
         </div>
       </section>
+
+      <CommunitySubscribe />
     </div>
   );
 }

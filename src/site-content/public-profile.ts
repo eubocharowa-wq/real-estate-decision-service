@@ -19,10 +19,23 @@ export const publicProfile = {
     label: "Написать Елене в Telegram",
     href: "https://t.me/ELENA_BOCHAROWA",
   },
+  /**
+   * Order is part of the contact list: VK, then the information channel.
+   * `telegram` above is Elena's personal chat and is not a community.
+   */
   communities: [
-    { label: "Сообщество VK", href: "https://vk.ru/club231315767" },
     {
+      id: "vk",
+      name: "ВКонтакте",
+      label: "Сообщество VK",
+      subscribeLabel: "Подписаться на сообщество",
+      href: "https://vk.ru/club231315767",
+    },
+    {
+      id: "telegram-channel",
+      name: "Telegram",
       label: "Канал в Telegram",
+      subscribeLabel: "Подписаться на канал",
       href: "https://t.me/centr_nedvegemosti_osnovanie",
     },
   ],

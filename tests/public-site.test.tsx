@@ -183,8 +183,11 @@ describe("public site chrome", () => {
       ["Контакты", "/about#contacts"],
       ["+7 (910) 943-44-22", "tel:+79109434422"],
       ["Написать Елене в Telegram", "https://t.me/ELENA_BOCHAROWA"],
-      ["Сообщество VK", "https://vk.ru/club231315767"],
-      ["Канал в Telegram", "https://t.me/centr_nedvegemosti_osnovanie"],
+      ["ВКонтакте Подписаться на сообщество", "https://vk.ru/club231315767"],
+      [
+        "Telegram Подписаться на канал",
+        "https://t.me/centr_nedvegemosti_osnovanie",
+      ],
     ]) {
       expect(
         within(contacts)
@@ -542,7 +545,7 @@ describe("public content pages", () => {
       [
         ServicesPage,
         servicesMetadata,
-        "От выбора недвижимости до сделки — на вашей стороне",
+        "Недвижимость. Ипотека. Сделки.",
       ],
     ] as const;
 
@@ -560,22 +563,76 @@ describe("public content pages", () => {
     }
 
     expect(screen.queryByRole("heading", { name: "Услуги" })).toBeNull();
-    render(<ServicesPage />);
-    expect(screen.getByText("Выездной осмотр")).toBeDefined();
+    const { container } = render(<ServicesPage />);
+    expect(screen.getByText("Выездная проверка")).toBeDefined();
     expect(
       screen.getByText(/не является юридическим заключением/),
     ).toBeDefined();
     expect(screen.getByText(/не техническое обследование/)).toBeDefined();
+    expect(screen.getByText(/Тула и Тульская область/)).toBeDefined();
+    expect(
+      screen.getByText(/Решение об одобрении принимает банк/),
+    ).toBeDefined();
+    expect(screen.getByText(/Доходность не обещается/)).toBeDefined();
+    expect(container.innerHTML).not.toMatch(/рефинанс/i);
+    expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(
       screen
-        .getByRole("link", { name: "Как проходит проверка" })
+        .getByRole("link", { name: "Подробнее о проверке недвижимости" })
         .getAttribute("href"),
     ).toBe("/property-check");
     expect(
       screen
-        .getByRole("link", { name: "Когда нужна такая помощь" })
+        .getByRole("link", { name: "Подробнее о сложных сделках" })
         .getAttribute("href"),
     ).toBe("/expert-review");
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее о новостройках" })
+        .getAttribute("href"),
+    ).toBe("/new-buildings");
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее о домах" })
+        .getAttribute("href"),
+    ).toBe("/houses");
+    expect(
+      screen
+        .getByRole("link", { name: /Покупаю недвижимость дистанционно/ })
+        .getAttribute("href"),
+    ).toBe("#service-visit");
+    expect(
+      screen
+        .getByRole("link", { name: "Обсудить выездную проверку" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen
+        .getByRole("link", { name: "Обсудить юридическое сопровождение" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    const discuss = screen.getAllByRole("link", {
+      name: "Обсудить мою ситуацию",
+    });
+    expect(discuss).toHaveLength(2);
+    for (const link of discuss) {
+      expect(link.getAttribute("href")).toBe("/about#contacts");
+    }
+    expect(
+      screen
+        .getByRole("link", { name: /Подписаться на канал/ })
+        .getAttribute("href"),
+    ).toBe("https://t.me/centr_nedvegemosti_osnovanie");
+    expect(
+      screen
+        .getByRole("link", { name: /Подписаться на сообщество/ })
+        .getAttribute("href"),
+    ).toBe("https://vk.ru/club231315767");
+    expect(
+      screen
+        .getByRole("link", { name: "Написать Елене в Telegram" })
+        .getAttribute("href"),
+    ).toBe("https://t.me/ELENA_BOCHAROWA");
     render(<MortgagePage />);
     expect(screen.getByText(/ещё не выложены/)).toBeDefined();
     expect(screen.getByText(/не одобрение банка/)).toBeDefined();

@@ -5,6 +5,7 @@ import { brandAssets } from "../../src/site-content/brand-assets";
 import { commercialNavigation } from "../../src/site-content/commercial-navigation";
 import { publicProfile } from "../../src/site-content/public-profile";
 import { BrandImage } from "./brand-media";
+import { CommunitySubscribeCards } from "./community-subscribe";
 
 /**
  * A pilot/demo deployment must say so, visibly, on every public page — not
@@ -114,12 +115,11 @@ export function SiteFooter() {
                 {publicProfile.telegram.label}
               </a>
             </li>
-            {publicProfile.communities.map((community) => (
-              <li key={community.href}>
-                <a href={community.href}>{community.label}</a>
-              </li>
-            ))}
           </ul>
+          <p className="site-footer-subscribe-lead">
+            Подписывайтесь на сообщества
+          </p>
+          <CommunitySubscribeCards />
         </section>
 
         <section className="site-footer-column" aria-label="Правовое">

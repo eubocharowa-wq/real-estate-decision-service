@@ -4512,7 +4512,7 @@ fieldset {
   }
 }
 
-/* Services page only. Light paper, deep navy, gold accents. */
+/* Services page. Deep navy, navy, gold, white, light neutral #E9EDF2. */
 
 .services-hero {
   display: grid;
@@ -4562,8 +4562,8 @@ fieldset {
 }
 
 .commercial-shell .services-hero h1 {
-  max-width: 16ch;
-  margin: 0 0 1rem;
+  max-width: 12ch;
+  margin: 0 0 0.85rem;
   color: #ffffff;
   font-family: var(--font-interface), Arial, Helvetica, sans-serif;
   font-size: clamp(2.05rem, 3.2vw, 3.15rem);
@@ -4572,11 +4572,24 @@ fieldset {
   line-height: 1.08;
 }
 
-.commercial-shell .services-hero .public-lead {
+.services-hero-accent {
+  margin: 0 0 1rem;
+  color: #d4b576;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.services-hero-text p {
   max-width: 38rem;
   margin: 0;
   color: #ffffff;
   font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.services-hero-text p + p {
+  margin-top: 0.75rem;
 }
 
 .commercial-shell .services-expert-name {
@@ -4607,12 +4620,17 @@ fieldset {
 }
 
 .services-band-light {
-  background: #f3f5f7;
+  background: #e9edf2;
   color: #17263b;
 }
 
-.services-band-deep {
+.services-band-navy {
   background: #102337;
+  color: #ffffff;
+}
+
+.services-band-deep {
+  background: #0a1929;
   color: #ffffff;
 }
 
@@ -4630,14 +4648,17 @@ fieldset {
 }
 
 .commercial-shell .services-band-light h2,
+.commercial-shell .services-band-navy h2,
 .commercial-shell .services-band-deep h2,
-.commercial-shell .services-hero h1 {
+.commercial-shell .services-hero h1,
+.commercial-shell .community-subscribe h2 {
   font-family: var(--font-interface), Arial, Helvetica, sans-serif;
 }
 
 .commercial-shell .services-band-light h2,
+.commercial-shell .services-band-navy h2,
 .commercial-shell .services-band-deep h2 {
-  max-width: 18ch;
+  max-width: 16em;
   margin: 0 0 1.4rem;
   font-size: clamp(1.9rem, 3vw, 2.6rem);
   font-weight: 650;
@@ -4645,20 +4666,30 @@ fieldset {
   line-height: 1.1;
 }
 
+.commercial-shell .services-band-navy h2,
+.commercial-shell .services-band-navy p,
 .commercial-shell .services-band-deep h2,
 .commercial-shell .services-band-deep p,
 .commercial-shell .services-band-deep a:not(.button) {
   color: #ffffff;
 }
 
-.commercial-shell .services-band-light h3 {
-  margin: 1.6rem 0 0.9rem;
-  font-size: 1.15rem;
-  font-weight: 750;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.commercial-shell .services-experience {
+  max-width: 44rem;
 }
 
+.commercial-shell .services-experience p {
+  max-width: 40rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.commercial-shell .services-experience p:last-child {
+  margin-bottom: 0;
+}
+
+.services-situation-grid,
 .services-property-grid,
 .services-offer-grid {
   display: grid;
@@ -4666,6 +4697,51 @@ fieldset {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.services-situation-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.services-situation {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  height: 100%;
+  min-height: 8.5rem;
+  padding: 1rem 1rem 1.1rem;
+  border: 1px solid rgb(16 35 55 / 10%);
+  border-radius: 0.9rem;
+  background: #ffffff;
+  color: #17263b;
+  text-decoration: none;
+}
+
+.services-situation:hover {
+  border-color: #d4b576;
+}
+
+.commercial-shell .services-band-light a.services-situation,
+.commercial-shell .services-band-light a.services-situation h3,
+.commercial-shell .services-band-light a.services-situation p {
+  color: #17263b;
+  text-decoration: none;
+}
+
+.commercial-shell .services-situation h3 {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-interface), Arial, Helvetica, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+.commercial-shell .services-situation p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
 }
 
 .services-property-grid {
@@ -4678,6 +4754,8 @@ fieldset {
 
 .services-property-card,
 .services-offer-card {
+  display: flex;
+  flex-direction: column;
   height: 100%;
   overflow: hidden;
   border-radius: 1.1rem;
@@ -4705,20 +4783,22 @@ fieldset {
   line-height: 1.4;
 }
 
-.services-property-card div,
+.services-property-body,
 .services-offer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
   padding: 0.9rem 1rem 1.1rem;
 }
 
-.services-offer-card {
-  display: grid;
-  align-content: start;
-  gap: 0.45rem;
+.services-property-body {
+  flex: 1;
 }
 
-.commercial-shell .services-property-card h4,
-.commercial-shell .services-offer-card h4 {
-  margin: 0.2rem 0 0.4rem;
+.commercial-shell .services-property-card h3,
+.commercial-shell .services-offer-card h3 {
+  margin: 0.15rem 0 0;
   color: #102337;
   font-family: var(--font-interface), Arial, Helvetica, sans-serif;
   font-size: 1.25rem;
@@ -4735,17 +4815,20 @@ fieldset {
   line-height: 1.5;
 }
 
-.commercial-shell .services-property-card a,
-.commercial-shell .services-offer-card a {
-  color: #102337;
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.commercial-shell .services-offer-card p a {
+.commercial-shell .services-band a.services-card-link {
   color: #8a6a32;
+  font-weight: 750;
   text-decoration: underline;
   text-underline-offset: 0.18rem;
+}
+
+.services-card-action {
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.services-result span {
+  font-weight: 750;
 }
 
 .services-icon {
@@ -4753,6 +4836,15 @@ fieldset {
   width: 1.7rem;
   height: 1.7rem;
   color: #102337;
+}
+
+.services-offer-card .services-icon {
+  color: #d4b576;
+}
+
+.services-offer-card,
+.services-property-card {
+  scroll-margin-top: 1.25rem;
 }
 
 .services-close p {
@@ -4775,19 +4867,134 @@ fieldset {
   }
 }
 
+.community-subscribe {
+  background: #e9edf2;
+  color: #17263b;
+}
+
+.community-subscribe-inner {
+  width: min(100% - 2.5rem, 76rem);
+  margin: 0 auto;
+  padding: 2.75rem 0;
+}
+
+.commercial-shell .community-subscribe h2 {
+  max-width: 16ch;
+  margin: 0 0 1rem;
+  color: #102337;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.commercial-shell .community-subscribe p {
+  max-width: 40rem;
+  margin: 0 0 0.75rem;
+  color: #17263b;
+  line-height: 1.55;
+}
+
+.community-subscribe-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.community-subscribe-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "icon name"
+    "icon action";
+  gap: 0.15rem 0.85rem;
+  align-items: center;
+  min-height: 5.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgb(16 35 55 / 12%);
+  border-radius: 0.9rem;
+  background: #ffffff;
+  color: #102337;
+  text-decoration: none;
+}
+
+.community-subscribe-icon {
+  grid-area: icon;
+  width: 1.8rem;
+  height: 1.8rem;
+  color: #102337;
+}
+
+.community-subscribe-name {
+  grid-area: name;
+  font-weight: 750;
+}
+
+.community-subscribe-action {
+  grid-area: action;
+  color: #8a6a32;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.16rem;
+}
+
+.community-subscribe-card:hover {
+  border-color: #d4b576;
+}
+
+.site-footer-subscribe-lead {
+  margin: 1.15rem 0 0.65rem;
+  color: #ffffff;
+  font-weight: 750;
+}
+
+.site-footer .community-subscribe-list {
+  grid-template-columns: 1fr;
+  margin-top: 0;
+}
+
+.site-footer .community-subscribe-card {
+  background: transparent;
+  border-color: rgb(212 181 118 / 55%);
+  color: #ffffff;
+}
+
+.site-footer .community-subscribe-icon,
+.site-footer .community-subscribe-action {
+  color: #d4b576;
+}
+
+.site-footer-column a.community-subscribe-card:hover {
+  border-color: #d4b576;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.services-cta:focus-visible,
+.services-band-navy a:focus-visible,
+.services-band-deep a:focus-visible,
+.site-footer a.community-subscribe-card:focus-visible {
+  outline-color: #ffffff;
+}
+
 @media (max-width: 800px) {
   .services-hero,
+  .services-situation-grid,
   .services-property-grid,
-  .services-offer-grid {
+  .services-offer-grid,
+  .community-subscribe-list {
     grid-template-columns: 1fr;
   }
 
   .services-hero {
     grid-template-areas:
       "copy"
+      "action"
       "portrait"
-      "facts"
-      "action";
+      "facts";
     gap: 1rem;
     padding-top: 1.4rem;
   }
@@ -4797,11 +5004,17 @@ fieldset {
   }
 
   .commercial-shell .services-hero h1 {
-    max-width: none;
+    max-width: 12ch;
   }
 
   .services-facts {
     border-top: 0;
     padding-top: 0;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1099px) {
+  .services-situation-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
