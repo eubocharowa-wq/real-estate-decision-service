@@ -5072,3 +5072,422 @@ fieldset {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* New-buildings page. Same palette as services, separate class names. */
+
+.buildings-page {
+  background: #0a1929;
+}
+
+.buildings-hero {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.72fr) minmax(0, 1.15fr);
+  grid-template-areas:
+    "portrait copy"
+    "portrait facts"
+    "portrait action";
+  gap: 1.15rem 3rem;
+  align-items: center;
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+  padding: 2.2rem 0 2.6rem;
+}
+
+.buildings-hero-copy {
+  grid-area: copy;
+}
+
+.buildings-hero-portrait {
+  grid-area: portrait;
+  margin: 0;
+}
+
+.buildings-hero-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.3rem;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.buildings-facts {
+  grid-area: facts;
+  margin: 0;
+  border-top: 1px solid rgb(212 181 118 / 45%);
+  padding-top: 1rem;
+}
+
+.buildings-hero-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  grid-area: action;
+}
+
+.buildings-hero-action .button {
+  width: auto;
+}
+
+.commercial-shell .buildings-hero h1 {
+  max-width: 14em;
+  margin: 0 0 0.85rem;
+  color: #ffffff;
+  font-family: var(--font-interface), Arial, Helvetica, sans-serif;
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.buildings-hero-accent {
+  margin: 0 0 1rem;
+  color: #d4b576;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.buildings-hero-text p {
+  max-width: 38rem;
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.buildings-hero-text p + p {
+  margin-top: 0.75rem;
+}
+
+.commercial-shell .buildings-expert-name {
+  margin: 0 0 0.35rem;
+  color: #d4b576;
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.commercial-shell .buildings-facts p {
+  margin: 0;
+  color: #ffffff;
+  line-height: 1.45;
+}
+
+.commercial-shell .buildings-facts .buildings-expert-name {
+  color: #d4b576;
+}
+
+.buildings-band {
+  padding: 2.75rem 0;
+  scroll-margin-top: 1rem;
+}
+
+.buildings-band-light {
+  background: #e9edf2;
+  color: #17263b;
+}
+
+.buildings-band-navy {
+  background: #102337;
+  color: #ffffff;
+}
+
+.buildings-band-deep {
+  background: #0a1929;
+  color: #ffffff;
+}
+
+.buildings-wrap {
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+}
+
+.commercial-shell .buildings-band h2,
+.commercial-shell .buildings-hero h1 {
+  font-family: var(--font-interface), Arial, Helvetica, sans-serif;
+}
+
+.commercial-shell .buildings-band h2 {
+  max-width: 18em;
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.commercial-shell .buildings-band-light h2,
+.commercial-shell .buildings-band-light h3,
+.commercial-shell .buildings-band-light p,
+.commercial-shell .buildings-band-light li {
+  color: #17263b;
+}
+
+.commercial-shell .buildings-band-navy h2,
+.commercial-shell .buildings-band-navy p,
+.commercial-shell .buildings-band-deep h2,
+.commercial-shell .buildings-band-deep p {
+  color: #ffffff;
+}
+
+.buildings-lead,
+.buildings-prose p {
+  max-width: 42rem;
+  margin: 0 0 0.9rem;
+  line-height: 1.55;
+}
+
+.buildings-prose .button {
+  margin: 0.4rem 0 1.1rem;
+}
+
+.buildings-prose .public-hero-actions {
+  justify-content: flex-start;
+}
+
+.buildings-situation-grid,
+.buildings-check-grid {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.buildings-situation-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.buildings-check-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.2rem;
+}
+
+.buildings-situation,
+.buildings-check {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 0.95rem 1rem 1.05rem;
+  border: 1px solid rgb(16 35 55 / 10%);
+  border-radius: 0.9rem;
+  background: #ffffff;
+  color: #17263b;
+}
+
+.buildings-situation {
+  text-decoration: none;
+}
+
+.buildings-situation:hover,
+.buildings-check:hover {
+  border-color: #d4b576;
+}
+
+.commercial-shell .buildings-situation h3,
+.commercial-shell .buildings-check h3,
+.commercial-shell .buildings-situation p,
+.commercial-shell .buildings-check p {
+  margin: 0;
+  color: #17263b;
+  text-decoration: none;
+}
+
+.commercial-shell .buildings-situation h3,
+.commercial-shell .buildings-check h3 {
+  font-family: var(--font-interface), Arial, Helvetica, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.commercial-shell .buildings-situation p,
+.commercial-shell .buildings-check p {
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.buildings-icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  color: #d4b576;
+}
+
+.buildings-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+}
+
+.buildings-photo {
+  margin: 0;
+}
+
+.buildings-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+
+.buildings-photo figcaption {
+  margin: 0.55rem 0 0;
+  color: rgb(23 38 59 / 68%);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.buildings-outcomes,
+.buildings-points {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 44rem;
+  margin: 0;
+  padding: 0;
+}
+
+.buildings-outcomes {
+  list-style: none;
+  counter-reset: buildings-result;
+}
+
+.buildings-outcomes li {
+  counter-increment: buildings-result;
+  padding-left: 2.4rem;
+  line-height: 1.45;
+}
+
+.buildings-outcomes li::before {
+  content: counter(buildings-result);
+  float: left;
+  margin-left: -2.4rem;
+  color: #d4b576;
+  font-weight: 750;
+}
+
+.commercial-shell .buildings-band-navy .buildings-outcomes li {
+  color: #ffffff;
+}
+
+.buildings-points {
+  margin-bottom: 1rem;
+  padding-left: 1.1rem;
+}
+
+.buildings-points li {
+  line-height: 1.45;
+}
+
+.commercial-shell .buildings-band a.buildings-card-link {
+  color: #8a6a32;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.18rem;
+}
+
+@media (max-width: 800px) {
+  .buildings-hero,
+  .buildings-situation-grid,
+  .buildings-check-grid,
+  .buildings-split {
+    grid-template-columns: 1fr;
+  }
+
+  .buildings-hero {
+    grid-template-areas:
+      "copy"
+      "action"
+      "portrait"
+      "facts";
+    gap: 1rem;
+    padding-top: 1.4rem;
+  }
+
+  .buildings-hero-portrait {
+    max-width: 16rem;
+  }
+
+  .buildings-facts {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .buildings-hero-action {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .buildings-hero-action .button {
+    width: 100%;
+  }
+
+  .buildings-situation,
+  .buildings-check {
+    min-height: 0;
+    gap: 0.25rem 0.6rem;
+    padding: 0.7rem 0.85rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "icon title"
+      "text text";
+  }
+
+  .buildings-situation .buildings-icon,
+  .buildings-check .buildings-icon {
+    grid-area: icon;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.15rem;
+  }
+
+  .commercial-shell .buildings-situation h3,
+  .commercial-shell .buildings-check h3 {
+    grid-area: title;
+    align-self: center;
+    font-size: 1rem;
+  }
+
+  .commercial-shell .buildings-situation p,
+  .commercial-shell .buildings-check p {
+    grid-area: text;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 800px) {
+  .buildings-hero {
+    grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+    grid-template-areas:
+      "copy copy"
+      "action action"
+      "portrait facts";
+    align-items: center;
+    column-gap: 1.5rem;
+  }
+
+  .buildings-hero-portrait {
+    max-width: none;
+  }
+
+  .buildings-facts {
+    align-self: center;
+  }
+
+  .buildings-situation-grid,
+  .buildings-check-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1099px) {
+  .buildings-situation-grid,
+  .buildings-check-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

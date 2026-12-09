@@ -59,20 +59,20 @@ export function CommunitySubscribeCards() {
 }
 
 /** Reusable end-of-page invitation for commercial pages. */
-export function CommunitySubscribe() {
+export function CommunitySubscribe({
+  title = "Будьте в курсе рынка недвижимости",
+  text = "Обзоры новостроек, изменения ипотечных программ, разборы сделок и профессиональные рекомендации.",
+  titleId = "community-subscribe-title",
+}: {
+  title?: string;
+  text?: string;
+  titleId?: string;
+} = {}) {
   return (
-    <section
-      className="community-subscribe"
-      aria-labelledby="community-subscribe-title"
-    >
+    <section className="community-subscribe" aria-labelledby={titleId}>
       <div className="community-subscribe-inner">
-        <h2 id="community-subscribe-title">
-          Будьте в курсе рынка недвижимости
-        </h2>
-        <p>
-          Обзоры новостроек, изменения ипотечных программ, разборы сделок и
-          профессиональные рекомендации.
-        </p>
+        <h2 id={titleId}>{title}</h2>
+        <p>{text}</p>
         <p>Подписывайтесь на наши сообщества.</p>
         <CommunitySubscribeCards />
       </div>

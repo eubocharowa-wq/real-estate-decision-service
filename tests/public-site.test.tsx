@@ -490,29 +490,55 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Новостройки",
+        name: "Новостройки. Выбор начинается не с квартиры.",
       }),
     ).toBeDefined();
     expect(screen.queryByText(/Гид по новостройкам/)).toBeNull();
-    expect(screen.getByText(/а не каталог объявлений/)).toBeDefined();
-    expect(screen.getByText(/первый регион наполнения каталога/)).toBeDefined();
+    expect(
+      screen.getByText(/Публичный каталог жилых комплексов/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/первый регион наполнения аналитической базы/),
+    ).toBeDefined();
     expect(screen.getByText(/не ограничение географии проекта/)).toBeDefined();
     expect(
       screen.getByText(/Объём, срок и стоимость согласуем до начала/),
     ).toBeDefined();
-    expect(
-      container.querySelector('img[src="/brand/new-buildings-cover.webp"]'),
-    ).not.toBeNull();
+    expect(screen.getByText(/Доходность не обещается/)).toBeDefined();
+    expect(screen.getByText(/не техническое обследование/)).toBeDefined();
     expect(container.querySelector("form, input, textarea")).toBeNull();
-    expect(container.querySelector("figcaption")).toBeNull();
+    expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+    expect(container.innerHTML).not.toContain('href="/selection"');
+    expect(
+      screen
+        .getByRole("link", { name: "Помогите мне выбрать новостройку" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen
+        .getByRole("link", { name: "Обсудить выбранную квартиру" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее об ипотеке" })
+        .getAttribute("href"),
+    ).toBe("/mortgage");
+    expect(
+      container.querySelector('img[src="/brand/new-buildings.webp"]'),
+    ).not.toBeNull();
+    expect(screen.getByText(/не фотография конкретного объекта/)).toBeDefined();
     expect(newBuildingsMetadata.robots).toEqual({
       index: false,
       follow: false,
     });
     expect(newBuildingsMetadata.title).toBe("Новостройки — Основание");
-    expect(
-      container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
-    ).toBe("/brand/experts/new-buildings.webp");
+    const portraits = [
+      ...container.querySelectorAll('img[alt="Елена Бочарова"]'),
+    ];
+    expect(portraits.map((image) => image.getAttribute("src"))).toEqual([
+      "/brand/experts/new-buildings.webp",
+    ]);
   });
 
   it("uses Elena's approved portraits for each expert direction", () => {
