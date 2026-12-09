@@ -499,6 +499,29 @@ describe("public content pages", () => {
       follow: false,
     });
     expect(newBuildingsMetadata.title).toBe("Новостройки — Основание");
+    expect(
+      container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
+    ).toBe("/brand/experts/new-buildings.webp");
+  });
+
+  it("uses Elena's approved portraits for each expert direction", () => {
+    const cases = [
+      [MortgagePage, "/brand/experts/mortgage.webp"],
+      [InvestmentsPage, "/brand/experts/investments.webp"],
+      [ServicesPage, "/brand/experts/legal.webp"],
+      [PropertyCheckPage, "/brand/experts/property-inspection.webp"],
+    ] as const;
+
+    for (const [Page, src] of cases) {
+      const { container, unmount } = render(<Page />);
+      const portraits = [
+        ...container.querySelectorAll('img[alt="Елена Бочарова"]'),
+      ];
+      expect(portraits.map((image) => image.getAttribute("src"))).toEqual([
+        src,
+      ]);
+      unmount();
+    }
   });
 
   it("gives each new commercial direction its own page without a form or a price", () => {

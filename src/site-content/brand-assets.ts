@@ -9,6 +9,13 @@ export const brandAssets = {
   propertyCheck: "/brand/property-check.webp",
   investment: "/brand/investment.webp",
   newBuildingsCover: "/brand/new-buildings-cover.webp",
+  experts: {
+    mortgage: "/brand/experts/mortgage.webp",
+    legal: "/brand/experts/legal.webp",
+    newBuildings: "/brand/experts/new-buildings.webp",
+    propertyInspection: "/brand/experts/property-inspection.webp",
+    investments: "/brand/experts/investments.webp",
+  },
 } as const;
 
 /** Next does not prefix unoptimized image URLs with the Pages base path. */

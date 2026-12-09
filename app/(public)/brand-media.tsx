@@ -28,6 +28,24 @@ export function BrandImage({ alt, src, ...props }: ImageProps) {
 
 const fullFrame = { width: "100%", height: "auto" } as const;
 
+/** One person, Elena, in a direction-specific frame. The whole photo stays visible. */
+export function ExpertPortrait({
+  src,
+  width,
+  height,
+}: Readonly<{ src: string; width: number; height: number }>) {
+  return (
+    <figure className="expert-portrait">
+      <BrandImage
+        src={src}
+        alt="Елена Бочарова"
+        width={width}
+        height={height}
+      />
+    </figure>
+  );
+}
+
 export function BrandCover({
   src,
   alt,

@@ -6,7 +6,7 @@ import {
   illustrationCaption,
 } from "../../src/site-content/brand-assets";
 import { publicProfile } from "../../src/site-content/public-profile";
-import { BrandCover, BrandImage } from "./brand-media";
+import { BrandCover, BrandImage, ExpertPortrait } from "./brand-media";
 
 export const metadata: Metadata = {
   title: "Основание — выбор недвижимости и условия покупки",
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 const feature = {
   image: brandAssets.newBuildings,
   photo: "Иллюстрация двора жилого комплекса",
+  portrait: brandAssets.experts.newBuildings,
   kicker: "Приоритетное направление",
   title: "Новостройки",
   text: "Помогаем выбрать жилой комплекс и сравнить застройщиков, планировки и условия покупки до брони.",
@@ -58,6 +59,7 @@ const directions = [
     id: "mortgage",
     image: brandAssets.mortgage,
     photo: "Иллюстрация документов по покупке жилья",
+    portrait: brandAssets.experts.mortgage,
     caption: false,
     kicker: "Условия кредита",
     title: "Ипотека",
@@ -68,6 +70,7 @@ const directions = [
     id: "investment",
     image: brandAssets.investment,
     photo: "Иллюстрация здания и площадки проекта",
+    portrait: brandAssets.experts.investments,
     caption: true,
     kicker: "До вложения денег",
     title: "Инвестиции",
@@ -78,6 +81,7 @@ const directions = [
     id: "services",
     image: brandAssets.propertyCheck,
     photo: "Иллюстрация проверки фасада и документов",
+    portrait: brandAssets.experts.legal,
     caption: true,
     kicker: "Объект уже выбран",
     title: "Услуги",
@@ -138,6 +142,7 @@ export default function HomePage() {
               <Link href="/new-buildings">{feature.title}</Link>
             </h3>
             <p>{feature.text}</p>
+            <ExpertPortrait src={feature.portrait} width={1086} height={1448} />
             <Link className="button button-primary" href="/new-buildings">
               Открыть раздел
             </Link>
@@ -167,6 +172,21 @@ export default function HomePage() {
                     <Link href={direction.href}>{direction.title}</Link>
                   </h3>
                   <p>{direction.text}</p>
+                  {"portrait" in direction ? (
+                    <ExpertPortrait
+                      src={direction.portrait}
+                      width={
+                        direction.portrait === brandAssets.experts.mortgage
+                          ? 1024
+                          : 1086
+                      }
+                      height={
+                        direction.portrait === brandAssets.experts.mortgage
+                          ? 1536
+                          : 1448
+                      }
+                    />
+                  ) : null}
                   <Link className="direction-action" href={direction.href}>
                     Открыть раздел
                   </Link>

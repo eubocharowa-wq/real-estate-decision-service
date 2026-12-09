@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { brandAssets } from "../../../src/site-content/brand-assets";
 import { publicProfile } from "../../../src/site-content/public-profile";
-import { BrandCover } from "../brand-media";
+import { BrandCover, ExpertPortrait } from "../brand-media";
 
 export const metadata: Metadata = {
   title: "Новостройки — Основание",
@@ -37,6 +37,12 @@ export default function NewBuildingsGuidePage() {
           каталог объявлений.
         </p>
       </header>
+
+      <ExpertPortrait
+        src={brandAssets.experts.newBuildings}
+        width={1086}
+        height={1448}
+      />
 
       <section className="concept-plain" aria-label="Чем помогаем">
         <h2>Чем помогаем</h2>

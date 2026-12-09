@@ -3842,6 +3842,20 @@ fieldset {
   margin-left: 1rem;
 }
 
+.expert-portrait {
+  width: min(100%, 22rem);
+  margin: 1rem auto 1.25rem;
+}
+
+.expert-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.15rem;
+  object-fit: contain;
+  object-position: center top;
+}
+
 .direction-page-visual {
   width: min(100% - 2.5rem, 76rem);
   margin: 0 auto;

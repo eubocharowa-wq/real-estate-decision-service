@@ -7,6 +7,7 @@ import {
   DirectionContacts,
   ObjectIllustration,
 } from "../direction-page";
+import { ExpertPortrait } from "../brand-media";
 
 export const metadata: Metadata = {
   title: "Услуги — Основание",
@@ -50,6 +51,12 @@ export default function ServicesPage() {
           стоимость согласуем до начала.
         </p>
       </header>
+
+      <ExpertPortrait
+        src={brandAssets.experts.legal}
+        width={1086}
+        height={1448}
+      />
 
       <ObjectIllustration
         src={brandAssets.propertyCheck}

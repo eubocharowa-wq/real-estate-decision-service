@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { brandAssets } from "../../../src/site-content/brand-assets";
 import { commercialRobots, DirectionContacts } from "../direction-page";
-import { BrandImage } from "../brand-media";
+import { BrandImage, ExpertPortrait } from "../brand-media";
 
 export const metadata: Metadata = {
   title: "Ипотека — Основание",
@@ -28,6 +28,12 @@ export default function MortgagePage() {
           заявки. Это не одобрение банка и не обещание ставки.
         </p>
       </header>
+
+      <ExpertPortrait
+        src={brandAssets.experts.mortgage}
+        width={1024}
+        height={1536}
+      />
 
       <figure className="direction-page-visual">
         <BrandImage

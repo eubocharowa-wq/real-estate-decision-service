@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { brandAssets } from "../../../src/site-content/brand-assets";
 import { publicProfile } from "../../../src/site-content/public-profile";
+import { ExpertPortrait } from "../brand-media";
 
 export const metadata: Metadata = {
   title: "Проверка объекта перед покупкой — Основание",
@@ -95,6 +97,12 @@ export default function PropertyCheckPage() {
           — в том объёме, который согласуем заранее.
         </p>
       </header>
+
+      <ExpertPortrait
+        src={brandAssets.experts.propertyInspection}
+        width={1086}
+        height={1448}
+      />
 
       <section className="public-section" aria-label="Когда есть сомнение">
         <h2>Когда этой проверки достаточно как следующего шага</h2>
