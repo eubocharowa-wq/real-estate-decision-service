@@ -721,6 +721,64 @@ describe("public content pages", () => {
     expect(landMetadata.title).toBe("Земельные участки — Основание");
   });
 
+  it("explains a mortgage without rates, a calculator, or a bank approval", () => {
+    const { container } = render(<MortgagePage />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Ипотека. Важно не просто получить одобрение, а выбрать подходящие условия.",
+      }),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/не отдельная ипотечная программа/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Недостоверное подтверждение дохода не используется/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Снижение ставки не всегда означает экономию/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(
+        /Решение о предоставлении кредита, его размере и условиях принимает банк/,
+      ),
+    ).toBeDefined();
+    expect(screen.queryByText(/ещё не выложены/)).toBeNull();
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+    expect(container.innerHTML).not.toContain('href="/selection"');
+    for (const name of [
+      "Обсудить вашу ситуацию",
+      "Обсудить мою ситуацию",
+      "Обсудить рефинансирование",
+    ]) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+        "/about#contacts",
+      );
+    }
+    expect(
+      screen
+        .getByRole("link", { name: "Разобраться в ипотечных программах" })
+        .getAttribute("href"),
+    ).toBe("#programs");
+    for (const [name, href] of [
+      [/^Новостройки/, "/new-buildings"],
+      [/^Вторичное жильё/, "/secondary"],
+      [/^Дома и строительство/, "/houses"],
+      [/^Земельные участки/, "/land"],
+    ] as const) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(href);
+    }
+    expect(
+      container.querySelector('img[src="/brand/mortgage.webp"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
+    ).toBe("/brand/experts/mortgage.webp");
+    expect(mortgageMetadata.robots).toEqual({ index: false, follow: false });
+    expect(mortgageMetadata.title).toBe("Ипотека — Основание");
+  });
+
   it("uses Elena's approved portraits for each expert direction", () => {
     const cases = [
       [MortgagePage, "/brand/experts/mortgage.webp"],
@@ -758,7 +816,11 @@ describe("public content pages", () => {
         landMetadata,
         "Земельные участки. Важно понимать, что на этой земле можно реализовать.",
       ],
-      [MortgagePage, mortgageMetadata, "Ипотека"],
+      [
+        MortgagePage,
+        mortgageMetadata,
+        "Ипотека. Важно не просто получить одобрение, а выбрать подходящие условия.",
+      ],
       [InvestmentsPage, investmentsMetadata, "Инвестиции"],
       [
         ServicesPage,
@@ -852,8 +914,10 @@ describe("public content pages", () => {
         .getAttribute("href"),
     ).toBe("https://t.me/ELENA_BOCHAROWA");
     render(<MortgagePage />);
-    expect(screen.getByText(/ещё не выложены/)).toBeDefined();
-    expect(screen.getByText(/не одобрение банка/)).toBeDefined();
+    expect(
+      screen.getByText(/Решение о предоставлении кредита, его размере и условиях принимает банк/),
+    ).toBeDefined();
+    expect(screen.queryByText(/ещё не выложены/)).toBeNull();
   });
 
   it("explains a chosen object without a price, a form, or a client case", () => {
