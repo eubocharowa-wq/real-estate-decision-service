@@ -123,6 +123,18 @@ export const MORTGAGE_SOURCES = sourceSchema.parse([
         url: "https://www.vtb.ru/personal/ipoteka/dlya-semej-s-detmi/",
         kind: "program_page",
       },
+      {
+        url: "https://www.vtb.ru/personal/ipoteka/novostrojki/",
+        kind: "program_page",
+      },
+      {
+        url: "https://www.vtb.ru/personal/ipoteka/vtorichnoe-zhile/",
+        kind: "program_page",
+      },
+      {
+        url: "https://www.vtb.ru/personal/ipoteka/stroitelstvo-doma/",
+        kind: "program_page",
+      },
     ],
     dataTypes: ["program_page", "tariff", "bank_news"],
     ...manualSource,

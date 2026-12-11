@@ -16,16 +16,19 @@ export {
   scheduleGuard,
 } from "./schedule";
 export { classifyConditionChange, modelCallsForChange } from "./changes";
-export { accessRestriction, extractLabeledTerms } from "./extract";
+export { accessRestriction, extractBoundPage, extractLabeledTerms } from "./extract";
 export { collectorCannotConfirm, reviewCollectedTerms } from "./quality";
 export {
   AUTONOMOUS_MONITOR,
   OPENCLAW_ISOLATION,
   banksAfterSourceFailure,
   dueJobs,
+  OPENCLAW_ANALYSIS,
   openClawMayAnalyze,
   pilotTargets,
+  programPageTargets,
   runAutonomousPass,
+  runProgramPagePass,
 } from "./service";
 export { mortgageCollectorProfileRoot, profilePathIsContained } from "./profile-path";
 export {

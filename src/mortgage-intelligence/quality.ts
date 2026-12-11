@@ -9,6 +9,7 @@ export type QualityIssue =
   | "regional_limit_unparsed"
   | "document_conflict"
   | "evidence_missing"
+  | "number_not_bound"
   | "ambiguous_change";
 
 export type QualityReview = {
@@ -50,6 +51,9 @@ export function reviewCollectedTerms(input: {
   if (downPaymentUsedAsRate(input.pageText, input.terms)) {
     issues.push("rate_labeled_as_down_payment");
   }
+  if (!rateQuoteIsBound(input.pageText, input.terms) || !downPaymentQuoteIsBound(input.pageText, input.terms)) {
+    issues.push("number_not_bound");
+  }
   if (input.terms.psk.state === "range" && input.terms.psk.minPercent > input.terms.psk.maxPercent) {
     issues.push("psk_incomplete");
   }
@@ -74,6 +78,30 @@ export function collectorCannotConfirm(): {
   readonly reason: "collector_cannot_confirm";
 } {
   return { ok: false, reason: "collector_cannot_confirm" };
+}
+
+function rateQuoteIsBound(text: string, terms: ProgramTerms): boolean {
+  const rate = terms.rate;
+  if (rate.kind !== "fixed" && rate.kind !== "minimum") return true;
+  const page = compact(text);
+  const form = String(rate.percent).replace(".", ",");
+  const quoted = terms.rateConditions.map(compact).filter((line) => page.includes(line));
+  const percentLine = quoted.find((line) => line.includes(form) || line.includes(String(rate.percent)));
+  if (!percentLine || /скидк|калькулятор|платёж в месяц/i.test(percentLine)) return false;
+  return quoted.some((line) => /ставк/i.test(line));
+}
+
+function downPaymentQuoteIsBound(text: string, terms: ProgramTerms): boolean {
+  if (terms.downPaymentMinPercent.state !== "value") return true;
+  const page = compact(text);
+  const form = String(terms.downPaymentMinPercent.value).replace(".", ",");
+  const at = page.indexOf(form);
+  if (at < 0) return false;
+  return /взнос/i.test(page.slice(Math.max(0, at - 60), at + 60));
+}
+
+function compact(value: string): string {
+  return value.replace(/\u00a0/g, " ").replace(/[ \t]+/g, " ");
 }
 
 function downPaymentUsedAsRate(text: string, terms: ProgramTerms): boolean {
