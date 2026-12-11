@@ -1,0 +1,24 @@
+{
+  "id": "mortgage-collector",
+  "registered": "local gateway only; this file is not the live config and contains no secrets",
+  "workspace": "отдельный каталог агента, не репозиторий сайта и не каталог другого агента",
+  "agentDir": "отдельный каталог состояния, без секретов и клиентских данных",
+  "skills": ["mortgage-collector"],
+  "tools": {
+    "allow": ["browser"]
+  },
+  "sandbox": {
+    "mode": "all",
+    "scope": "agent",
+    "workspaceAccess": "none",
+    "browser": { "enabled": true }
+  },
+  "cron": null,
+  "networkCollection": false,
+  "mustNotReceive": [
+    "gateway token",
+    "reviewer passphrase",
+    "client data",
+    "site publication credentials"
+  ]
+}

@@ -13,8 +13,15 @@ export {
   runMortgageIntelligenceSchedule,
   scheduleGuard,
 } from "./schedule";
-export { MORTGAGE_COLLECTOR, collectorMay } from "./collector";
-export { FileMortgageStore } from "./file-store";
+export {
+  MORTGAGE_COLLECTOR,
+  MORTGAGE_COLLECTOR_SKILL,
+  MORTGAGE_COLLECTOR_TOOLS,
+  collectorMay,
+  ingestCollectorObservation,
+  prepareVtbCollectorRun,
+} from "./collector";
+export { FileMortgageStore, MortgageStoreError } from "./file-store";
 export { observedValue as parseObservedValue } from "./intake";
 export { NewsJournal } from "./news";
 export { importPilotObservations, PILOT_OBSERVATIONS } from "./pilot/observations";
