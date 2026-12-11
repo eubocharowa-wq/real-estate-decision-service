@@ -151,6 +151,131 @@ export const PILOT_OBSERVATIONS: readonly ObservationDraft[] = [
   },
 ];
 
+const INDEX = "https://www.vtb.ru/personal/ipoteka/";
+const INDEX_AT = "2026-12-12T00:47:00+03:00";
+
+const indexCard = (
+  amount: number,
+  property: string,
+): ProgramTerms =>
+  baseTerms({
+    loanAmountMax: { state: "value", value: amount },
+    downPaymentMinPercent: { state: "value", value: 20.1 },
+    termMonthsMax: { state: "value", value: 360 },
+    propertyRequirements: [property],
+    rateConditions: [
+      "На карточке процент 20,1 подписан как первый взнос. Отдельная ставка карточки на этой странице не указана. Цифры калькулятора на той же странице к карточке не переносятся.",
+    ],
+    fieldSources: {
+      loanAmountMax: INDEX,
+      downPaymentMinPercent: INDEX,
+      termMonthsMax: INDEX,
+    },
+  });
+
+/**
+ * One page read on 12.12.2026: https://www.vtb.ru/personal/ipoteka/
+ * robots.txt allows that address and disallows query strings and PDF files.
+ * No other VTB URL was opened.
+ */
+export const VTB_INDEX_OBSERVATIONS: readonly ObservationDraft[] = [
+  {
+    ...vtb,
+    importKey: "vtb-secondary-index-2026-12-12",
+    programId: "vtb_secondary",
+    programName: "ВТБ, вторичное жильё",
+    sourceUrl: INDEX,
+    observedAt: INDEX_AT,
+    now: "2026-12-12T00:55:00+03:00",
+    propertyKinds: ["secondary"],
+    evidenceIds: ["evidence:vtb-index-2026-12-12"],
+    terms: indexCard(
+      100_000_000,
+      "Карточка: квартира, апартаменты или таунхаус на вторичном рынке.",
+    ),
+  },
+  {
+    ...vtb,
+    importKey: "vtb-new-build-index-2026-12-12",
+    programId: "vtb_new_build",
+    programName: "ВТБ, новостройка",
+    sourceUrl: INDEX,
+    observedAt: INDEX_AT,
+    now: "2026-12-12T00:55:00+03:00",
+    propertyKinds: ["new_build"],
+    evidenceIds: ["evidence:vtb-index-2026-12-12"],
+    terms: indexCard(
+      100_000_000,
+      "Карточка: квартира, апартаменты или таунхаус от застройщика.",
+    ),
+  },
+  {
+    ...vtb,
+    importKey: "vtb-combined-index-2026-12-12",
+    programId: "vtb_combined",
+    programName: "ВТБ, комбинированная ипотека",
+    sourceUrl: INDEX,
+    observedAt: INDEX_AT,
+    now: "2026-12-12T00:55:00+03:00",
+    propertyKinds: ["family", "it"],
+    evidenceIds: ["evidence:vtb-index-2026-12-12"],
+    terms: indexCard(
+      30_000_000,
+      "Карточка: увеличенная сумма по семейной и ИТ-ипотеке.",
+    ),
+  },
+  {
+    ...vtb,
+    importKey: "vtb-family-index-2026-12-12",
+    programId: "vtb_family",
+    programName: "ВТБ, семейная ипотека",
+    sourceUrl: INDEX,
+    observedAt: INDEX_AT,
+    now: "2026-12-12T00:55:00+03:00",
+    propertyKinds: ["family"],
+    evidenceIds: ["evidence:vtb-index-2026-12-12"],
+    terms: indexCard(18_000_000, "Карточка: льготная ставка для семей с детьми. Сама ставка на карточке не указана."),
+  },
+  {
+    ...vtb,
+    importKey: "vtb-refinance-index-2026-12-12",
+    programId: "vtb_refinance",
+    programName: "ВТБ, рефинансирование",
+    sourceUrl: INDEX,
+    observedAt: INDEX_AT,
+    now: "2026-12-12T00:55:00+03:00",
+    propertyKinds: ["refinance"],
+    evidenceIds: ["evidence:vtb-index-2026-12-12"],
+    terms: baseTerms({
+      programStatus: "conditions_unavailable",
+      rateConditions: [
+        "На странице есть раздел «Рефинансирование», но в видимых карточках нет отдельной ставки, взноса и суммы. Скрытые карточки не открывались.",
+      ],
+    }),
+  },
+  {
+    ...vtb,
+    importKey: "vtb-izhs-index-2026-12-12",
+    programId: "vtb_izhs",
+    programName: "ВТБ, строительство дома",
+    sourceUrl: INDEX,
+    observedAt: INDEX_AT,
+    now: "2026-12-12T00:55:00+03:00",
+    propertyKinds: ["house"],
+    evidenceIds: ["evidence:vtb-index-2026-12-12"],
+    terms: baseTerms({
+      programStatus: "conditions_unavailable",
+      rateConditions: [
+        "На странице есть раздел «Свой дом» и упоминание строительства в вопросах, но отдельная карточка условий в видимом списке не выделена. Скрытые карточки не открывались.",
+      ],
+    }),
+  },
+];
+
+export function importVtbIndexObservations(store: MortgageConditionStore) {
+  return VTB_INDEX_OBSERVATIONS.map((observation) => store.observe(observation));
+}
+
 export function importPilotObservations(store: MortgageConditionStore) {
   const imported = PILOT_OBSERVATIONS.map((observation) => store.observe(observation));
   const sber = store.recordUnavailable({

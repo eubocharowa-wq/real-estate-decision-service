@@ -14,9 +14,12 @@ export {
   scheduleGuard,
 } from "./schedule";
 export {
+  MANDATORY_MONITOR_SEQUENCE,
   MORTGAGE_COLLECTOR,
   MORTGAGE_COLLECTOR_SKILL,
   MORTGAGE_COLLECTOR_TOOLS,
+  VTB_ONE_TIME_LIMITS,
+  browserProfileIsIsolated,
   collectorMay,
   ingestCollectorObservation,
   prepareVtbCollectorRun,
@@ -24,7 +27,12 @@ export {
 export { FileMortgageStore, MortgageStoreError } from "./file-store";
 export { observedValue as parseObservedValue } from "./intake";
 export { NewsJournal } from "./news";
-export { importPilotObservations, PILOT_OBSERVATIONS } from "./pilot/observations";
+export {
+  importPilotObservations,
+  importVtbIndexObservations,
+  PILOT_OBSERVATIONS,
+  VTB_INDEX_OBSERVATIONS,
+} from "./pilot/observations";
 export { MORTGAGE_SOURCES, MORTGAGE_SOURCE_CATALOG, mortgageSource } from "./sources";
 export {
   MortgageConditionStore,

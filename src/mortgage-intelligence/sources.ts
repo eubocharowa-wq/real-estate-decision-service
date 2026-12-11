@@ -82,12 +82,12 @@ export const MORTGAGE_SOURCES = sourceSchema.parse([
   {
     id: "domclick",
     name: "Домклик",
-    queue: "first",
+    queue: "extended",
     officialUrl: "https://domclick.ru/ipoteka",
     pages: [{ url: "https://domclick.ru/ipoteka", kind: "related_portal" }],
     dataTypes: ["program_page", "bank_news"],
     ...manualSource,
-    restrictions: `${sharedRestriction} Домклик — связанный сервис, а не замена страницы ПАО Сбербанк. Цифры с портала не считаются условиями банка без сверки с sberbank.ru.`,
+    restrictions: `${sharedRestriction} Домклик исключён из обязательного мониторинга. Это связанный сервис, а не замена страницы ПАО Сбербанк. Цифры с портала не считаются условиями банка без сверки с sberbank.ru.`,
   },
   {
     id: "vtb",

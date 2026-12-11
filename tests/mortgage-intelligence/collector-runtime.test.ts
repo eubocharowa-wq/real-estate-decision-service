@@ -6,11 +6,17 @@ import { describe, expect, it } from "vitest";
 
 import {
   FileMortgageStore,
+  MANDATORY_MONITOR_SEQUENCE,
   MORTGAGE_COLLECTOR,
   MORTGAGE_COLLECTOR_SKILL,
   MORTGAGE_COLLECTOR_TOOLS,
   MORTGAGE_INTELLIGENCE_SCHEDULE,
+  MORTGAGE_SOURCES,
   MortgageStoreError,
+  VTB_ONE_TIME_LIMITS,
+  browserProfileIsIsolated,
+  importPilotObservations,
+  importVtbIndexObservations,
   ingestCollectorObservation,
   prepareVtbCollectorRun,
   publicSnapshot,
@@ -26,7 +32,8 @@ const readyProbe: CollectorRuntimeProbe = {
   mortgageAgentRegistered: true,
   mortgageSkillInstalled: true,
   schedulerRegistered: false,
-  russianTrustedRootInKeychain: true,
+  sourceReachableWithTls: true,
+  browserProfileIsolated: true,
 };
 
 const draft = {
@@ -77,6 +84,57 @@ describe("mortgage collector runtime", () => {
       expect.arrayContaining(["shell", "read", "write", "web_fetch", "cron"]),
     );
     expect(MORTGAGE_INTELLIGENCE_SCHEDULE.enabled).toBe(false);
+    expect(run.blockers).not.toContain("source_not_reachable_with_tls");
+    expect(prepareVtbCollectorRun({ ...readyProbe, sourceReachableWithTls: false }).blockers).toContain(
+      "source_not_reachable_with_tls",
+    );
+    expect(browserProfileIsIsolated({
+      profileName: "mortgage-collector",
+      executablePath: "/Applications/Yandex.app/Contents/MacOS/Yandex",
+      userDataDir: "/Users/elena/.openclaw/browser/mortgage-collector/user-data",
+      cdpPort: 18811,
+    })).toBe(true);
+    expect(browserProfileIsIsolated({
+      profileName: "user",
+      executablePath: "/Applications/Yandex.app/Contents/MacOS/Yandex",
+      userDataDir: "/Users/elena/Library/Application Support/Yandex/YandexBrowser",
+      cdpPort: 18811,
+    })).toBe(false);
+    expect(MANDATORY_MONITOR_SEQUENCE).not.toContain("domclick");
+    expect(MANDATORY_MONITOR_SEQUENCE).toHaveLength(10);
+    expect(MORTGAGE_SOURCES.find((source) => source.id === "domclick")?.queue).toBe("extended");
+    expect(VTB_ONE_TIME_LIMITS).toEqual({
+      navigations: 1,
+      modelCalls: 0,
+      followLinks: false,
+      estimatedCostRub: 0,
+    });
+  });
+
+  it("stores the VTB index cards without the calculator rate", () => {
+    const directory = mkdtempSync(join(tmpdir(), "mortgage-vtb-index-"));
+    const file = new FileMortgageStore(join(directory, "store.json"));
+    const store = file.load();
+    importPilotObservations(store);
+    const imported = importVtbIndexObservations(store);
+    expect(imported.every((item) => item.ok)).toBe(true);
+    expect(store.latest("vtb_secondary")?.terms.rate).toEqual({ kind: "unknown" });
+    expect(store.latest("vtb_secondary")?.terms.downPaymentMinPercent).toEqual({
+      state: "value",
+      value: 20.1,
+    });
+    expect(store.latest("vtb_family")?.terms.loanAmountMax).toEqual({
+      state: "value",
+      value: 18_000_000,
+    });
+    expect(store.latest("vtb_combined")?.terms.loanAmountMax).toEqual({
+      state: "value",
+      value: 30_000_000,
+    });
+    expect(store.latest("vtb_izhs")?.terms.programStatus).toBe("conditions_unavailable");
+    expect(publicSnapshot(store, ["vtb_secondary", "vtb_family", "vtb_new_build"], NOW)).toEqual([]);
+    file.save(store);
+    expect(file.load().history("vtb_secondary").length).toBeGreaterThan(1);
   });
 
   it("keeps the skill from confirming or publishing", () => {

@@ -57,6 +57,32 @@ const REVIEW_KEYS = [
   "passphrase",
 ] as const;
 
+export const MANDATORY_MONITOR_SEQUENCE = [
+  "vtb",
+  "sber",
+  "domrf_bank",
+  "alfa",
+  "gazprombank",
+  "rshb",
+  "sovcombank",
+  "psb",
+  "uralsib",
+  "akbars",
+] as const;
+
+export const VTB_ONE_TIME_LIMITS = {
+  navigations: 1,
+  modelCalls: 0,
+  followLinks: false,
+  estimatedCostRub: 0,
+} as const;
+
+const PERSONAL_BROWSER_MARKERS = [
+  "/Library/Application Support/Yandex/",
+  "/Library/Application Support/Google/Chrome/",
+  "/.openclaw/browser/openclaw/",
+] as const;
+
 export type CollectorRuntimeProbe = {
   readonly commandPresent: boolean;
   readonly gatewayLoopback: boolean;
@@ -64,8 +90,23 @@ export type CollectorRuntimeProbe = {
   readonly mortgageAgentRegistered: boolean;
   readonly mortgageSkillInstalled: boolean;
   readonly schedulerRegistered: boolean;
-  readonly russianTrustedRootInKeychain: boolean;
+  readonly sourceReachableWithTls: boolean;
+  readonly browserProfileIsolated: boolean;
 };
+
+export function browserProfileIsIsolated(input: {
+  readonly profileName: string;
+  readonly executablePath: string;
+  readonly userDataDir: string;
+  readonly cdpPort: number;
+}): boolean {
+  if (input.profileName !== "mortgage-collector") return false;
+  if (input.cdpPort !== 18811) return false;
+  if (!input.executablePath.endsWith("/Yandex.app/Contents/MacOS/Yandex")) return false;
+  const dir = input.userDataDir;
+  if (!dir.includes("/.openclaw/browser/mortgage-collector/user-data")) return false;
+  return !PERSONAL_BROWSER_MARKERS.some((marker) => dir.includes(marker));
+}
 
 export function collectorMay(action: string): boolean {
   return (
@@ -95,7 +136,8 @@ export function prepareVtbCollectorRun(probe: CollectorRuntimeProbe): {
   if (!probe.mortgageAgentRegistered || !probe.mortgageSkillInstalled) {
     blockers.push("agent_not_registered");
   }
-  if (!probe.russianTrustedRootInKeychain) blockers.push("tls_trust_not_configured");
+  if (!probe.sourceReachableWithTls) blockers.push("source_not_reachable_with_tls");
+  if (!probe.browserProfileIsolated) blockers.push("browser_profile_not_isolated");
   if (probe.schedulerRegistered) blockers.push("scheduler_must_stay_off");
   return {
     bankId: "vtb",
