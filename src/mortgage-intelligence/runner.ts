@@ -135,6 +135,7 @@ export async function runIsolatedCollection(input: {
   readonly extract?: (capture: PageCapture) => readonly ObservationDraft[];
   readonly store?: MortgageConditionStore;
   readonly model?: { explain(text: string): Promise<void> };
+  readonly manageBrowser?: boolean;
 }): Promise<CollectionRunResult> {
   const errors: RunError[] = [];
   const refuse = (step: string, code: string): CollectionRunResult => {
@@ -164,10 +165,13 @@ export async function runIsolatedCollection(input: {
   const profile = profilePathIsContained(input.profile.candidateDir, input.profile.dedicatedRoot);
   if (!profile.ok) return refuse("profile", profile.reason);
 
+  const manageBrowser = input.manageBrowser !== false;
   let startedBrowser = false;
   try {
-    await input.browser.start({ userDataDir: profile.resolved, cdpPort: input.profile.cdpPort });
-    startedBrowser = true;
+    if (manageBrowser) {
+      await input.browser.start({ userDataDir: profile.resolved, cdpPort: input.profile.cdpPort });
+      startedBrowser = true;
+    }
     const capture = await input.browser.open(input.request.sourceUrl);
     if (!capture.tlsVerified || capture.error) {
       errors.push({ step: "tls", code: capture.error ?? "source_not_reachable_with_tls" });
