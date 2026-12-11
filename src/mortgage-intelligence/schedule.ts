@@ -4,6 +4,31 @@
  * Property refresh retries are a different queue and are not started here.
  */
 
+/**
+ * Prepared daily pass. It is not registered with the operating system.
+ * A sleeping or powered-off Mac misses 08:00 and this plan does not catch up.
+ * The same executor can move to an always-on host after a budget is approved.
+ * No host is provisioned here.
+ */
+export const DAILY_MONITOR_PREPARATION = {
+  timezone: "Europe/Moscow",
+  cron: "0 8 * * *",
+  enabled: false,
+  stopOnAccessError: true,
+  catchUpWhenMacWakes: false,
+  alwaysOnHost: "not_provisioned",
+} as const;
+
+export function remainderAfterAccessError<T>(
+  items: readonly T[],
+  failedIndex: number,
+): { readonly skipped: readonly T[] } {
+  if (!DAILY_MONITOR_PREPARATION.stopOnAccessError || failedIndex < 0) {
+    return { skipped: [] };
+  }
+  return { skipped: items.slice(failedIndex + 1) };
+}
+
 export const MORTGAGE_INTELLIGENCE_SCHEDULE = {
   timezone: "Europe/Moscow",
   enabled: false,

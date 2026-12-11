@@ -30,6 +30,9 @@ export class NewsJournal {
         existing.publishedAt === item.publishedAt &&
         existing.title.trim().toLowerCase() === item.title.trim().toLowerCase(),
     );
+    if (!Object.hasOwn(item, "effectiveAt")) {
+      return { ok: false, reason: "effective_date_required" };
+    }
     if (duplicate) return { ok: true, duplicate: true, item: duplicate };
     this.items.push(item);
     return { ok: true, duplicate: false, item };
