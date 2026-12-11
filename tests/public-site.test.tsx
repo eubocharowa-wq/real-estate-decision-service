@@ -659,6 +659,68 @@ describe("public content pages", () => {
     expect(housesMetadata.title).toBe("Дома — Основание");
   });
 
+  it("explains a plot without a catalogue or a guaranteed yield", () => {
+    const { container } = render(<LandPage />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Земельные участки. Важно понимать, что на этой земле можно реализовать.",
+      }),
+    ).toBeDefined();
+    expect(
+      screen.getByText(
+        /не заменяет кадастровые работы, инженерные изыскания или профильное техническое обследование/,
+      ),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Возможность строительства подтверждают документы/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/доходность не гарантируются/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Окончательное решение об одобрении принимает банк/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Первый регион работы — Тула и Тульская область/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/не фотография конкретного объекта/),
+    ).toBeDefined();
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+    expect(container.innerHTML).not.toContain('href="/selection"');
+    for (const name of [
+      "Помогите мне выбрать участок",
+      "Обсудить инвестиционную задачу",
+      "Обсудить выбранный участок",
+    ]) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+        "/about#contacts",
+      );
+    }
+    expect(
+      screen.getByRole("link", { name: "Я уже нашёл участок" }).getAttribute("href"),
+    ).toBe("#chosen");
+    expect(
+      screen.getByRole("link", { name: "Подробнее о домах" }).getAttribute("href"),
+    ).toBe("/houses");
+    expect(
+      screen.getByRole("link", { name: "Подробнее об инвестициях" }).getAttribute("href"),
+    ).toBe("/investments");
+    expect(
+      screen.getByRole("link", { name: "Подробнее об ипотеке" }).getAttribute("href"),
+    ).toBe("/mortgage");
+    expect(
+      container.querySelector('img[src="/brand/property/land.webp"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
+    ).toBe("/brand/elena-portrait.webp");
+    expect(landMetadata.robots).toEqual({ index: false, follow: false });
+    expect(landMetadata.title).toBe("Земельные участки — Основание");
+  });
+
   it("uses Elena's approved portraits for each expert direction", () => {
     const cases = [
       [MortgagePage, "/brand/experts/mortgage.webp"],
@@ -691,7 +753,11 @@ describe("public content pages", () => {
         housesMetadata,
         "Загородный дом. Важно понимать, что стоит за красивым фасадом.",
       ],
-      [LandPage, landMetadata, "Земельные участки"],
+      [
+        LandPage,
+        landMetadata,
+        "Земельные участки. Важно понимать, что на этой земле можно реализовать.",
+      ],
       [MortgagePage, mortgageMetadata, "Ипотека"],
       [InvestmentsPage, investmentsMetadata, "Инвестиции"],
       [
