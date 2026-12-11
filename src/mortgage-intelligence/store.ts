@@ -1,21 +1,21 @@
-import { verificationForReview, reviewTransition } from "./review";
-import type { ReviewActor, ReviewStatus } from "./review";
+import {
+  SUBSTANTIAL_FIELDS,
+  validateObservation,
+  type ObservationDraft,
+  type ObservedNumber,
+  type ProgramTerms,
+} from "./intake";
+import { verificationForReview } from "./review";
+import type { ReviewStatus } from "./review";
+import { mortgageSource } from "./sources";
 
-/**
- * A number taken from a source.
- * unknown — the source was read and the value was not found.
- * absent — the source states that the condition does not apply.
- * value 0 — a confirmed zero, which is neither unknown nor absent.
- */
-export type ObservedNumber =
-  | { readonly state: "unknown" }
-  | { readonly state: "absent" }
-  | { readonly state: "value"; readonly value: number };
+export type { ObservedNumber, ProgramTerms } from "./intake";
 
 export type MortgageDataset = "synthetic" | "operator";
 
 export type ProgramVersion = {
   readonly versionNumber: number;
+  readonly importKey: string;
   readonly programId: string;
   readonly bankId: string;
   readonly programName: string;
@@ -24,25 +24,31 @@ export type ProgramVersion = {
   readonly sourceUrl: string;
   readonly observedAt: string;
   readonly checkedAt: string | null;
-  readonly reviewStatus: ReviewStatus;
-  readonly verificationStatus: ReturnType<typeof verificationForReview>;
-  readonly ratePercent: ObservedNumber;
-  readonly downPaymentPercent: ObservedNumber;
-  readonly termYearsMax: ObservedNumber;
-  readonly oneTimeExpenses: ObservedNumber;
-  readonly annualInsurance: ObservedNumber;
+  reviewStatus: ReviewStatus;
+  verificationStatus: ReturnType<typeof verificationForReview>;
   readonly propertyKinds: readonly string[];
-  readonly regionScope: string;
-  readonly conditions: readonly string[];
+  readonly terms: ProgramTerms;
+  evidenceIds: readonly string[];
+  confirmation: {
+    readonly versionNumber: number;
+    readonly reviewerId: string;
+    readonly evidenceIds: readonly string[];
+    readonly confirmedAt: string;
+  } | null;
+  publication: {
+    readonly versionNumber: number;
+    readonly reviewerId: string;
+    readonly approvedAt: string;
+  } | null;
 };
 
 export type ConditionChange = {
   readonly programId: string;
   readonly fromVersion: number;
   readonly toVersion: number;
-  readonly field: "ratePercent" | "downPaymentPercent" | "termYearsMax";
-  readonly previous: ObservedNumber;
-  readonly next: ObservedNumber;
+  readonly field: string;
+  readonly previous: unknown;
+  readonly next: unknown;
   readonly at: string;
 };
 
@@ -51,7 +57,7 @@ export type CollectionRun = {
   readonly programId: string;
   readonly sourceId: string;
   readonly startedAt: string;
-  readonly status: "recorded" | "source_unavailable" | "rejected";
+  readonly status: "recorded" | "source_unavailable" | "rejected" | "duplicate";
   readonly reason: string | null;
   readonly checkedAtUpdated: boolean;
 };
@@ -70,28 +76,94 @@ export type PublicProgramSnapshot = {
   readonly conditions: readonly string[];
 };
 
-type ProgramHistory = {
-  readonly versions: ProgramVersion[];
+export type StoreSnapshot = {
+  readonly sequence: number;
+  readonly programs: readonly ProgramVersion[];
+  readonly changes: readonly ConditionChange[];
+  readonly runs: readonly CollectionRun[];
+  readonly importKeys: readonly string[];
 };
 
-const sameObservation = (left: ObservedNumber, right: ObservedNumber): boolean =>
-  JSON.stringify(left) === JSON.stringify(right);
+const reviewerBrand = Symbol("mortgage-reviewer-grant");
+
+export type ReviewerGrant = {
+  readonly reviewerId: string;
+  readonly issuedAt: string;
+  readonly [reviewerBrand]: true;
+};
+
+export function issueReviewerGrant(input: {
+  readonly reviewerId: string;
+  readonly passphrase: string;
+  readonly issuedAt: string;
+}):
+  | { readonly ok: true; readonly grant: ReviewerGrant }
+  | { readonly ok: false; readonly reason: "reviewer_passphrase_rejected" } {
+  const expected = process.env.MORTGAGE_REVIEWER_PASSPHRASE;
+  if (!expected || input.passphrase !== expected || !/^[a-z][a-z0-9:_-]{1,80}$/.test(input.reviewerId)) {
+    return { ok: false, reason: "reviewer_passphrase_rejected" };
+  }
+  return {
+    ok: true,
+    grant: {
+      reviewerId: input.reviewerId,
+      issuedAt: input.issuedAt,
+      [reviewerBrand]: true,
+    },
+  };
+}
+
+export function isReviewerGrant(value: unknown): value is ReviewerGrant {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    reviewerBrand in value &&
+    (value as ReviewerGrant)[reviewerBrand] === true
+  );
+}
+
+export const MORTGAGE_RATE_TTL_HOURS = 24;
 
 export function observedValue(value: number): ObservedNumber {
-  if (!Number.isFinite(value)) {
-    throw new Error("A rate or amount must be a finite number.");
+  if (!Number.isFinite(value) || value < 0) {
+    throw new Error("invalid_amount");
   }
   return { state: "value", value };
 }
 
 export class MortgageConditionStore {
-  private readonly programs = new Map<string, ProgramHistory>();
+  private readonly programs = new Map<string, ProgramVersion[]>();
   private readonly changes: ConditionChange[] = [];
   private readonly runs: CollectionRun[] = [];
+  private readonly importKeys = new Set<string>();
   private sequence = 0;
 
+  static fromSnapshot(snapshot: StoreSnapshot): MortgageConditionStore {
+    const store = new MortgageConditionStore();
+    store.sequence = snapshot.sequence;
+    for (const version of snapshot.programs) {
+      const list = store.programs.get(version.programId) ?? [];
+      list.push(version);
+      store.programs.set(version.programId, list);
+    }
+    store.changes.push(...snapshot.changes);
+    store.runs.push(...snapshot.runs);
+    for (const key of snapshot.importKeys) store.importKeys.add(key);
+    return store;
+  }
+
+  toSnapshot(): StoreSnapshot {
+    return {
+      sequence: this.sequence,
+      programs: [...this.programs.values()].flat(),
+      changes: [...this.changes],
+      runs: [...this.runs],
+      importKeys: [...this.importKeys],
+    };
+  }
+
   history(programId: string): readonly ProgramVersion[] {
-    return this.programs.get(programId)?.versions ?? [];
+    return this.programs.get(programId) ?? [];
   }
 
   changeLog(): readonly ConditionChange[] {
@@ -103,15 +175,20 @@ export class MortgageConditionStore {
   }
 
   latest(programId: string): ProgramVersion | null {
-    const versions = this.history(programId);
-    return versions.at(-1) ?? null;
+    return this.history(programId).at(-1) ?? null;
   }
 
   recordUnavailable(input: {
     readonly programId: string;
+    readonly bankId: string;
     readonly sourceId: string;
     readonly at: string;
-  }): CollectionRun {
+  }): CollectionRun | { readonly ok: false; readonly reason: string } {
+    const source = mortgageSource(input.sourceId);
+    if (!source || source.bankId !== input.bankId) {
+      return { ok: false, reason: "source_not_allowed" };
+    }
+    const previous = this.latest(input.programId);
     const run: CollectionRun = {
       runId: this.nextId("run"),
       programId: input.programId,
@@ -122,59 +199,50 @@ export class MortgageConditionStore {
       checkedAtUpdated: false,
     };
     this.runs.push(run);
+    if (previous && this.latest(input.programId)?.checkedAt !== previous.checkedAt) {
+      throw new Error("unavailable source moved the check date");
+    }
     return run;
   }
 
-  observe(input: {
-    readonly actor: ReviewActor;
-    readonly requestedStatus: ReviewStatus;
-    readonly programId: string;
-    readonly bankId: string;
-    readonly programName: string;
-    readonly dataset: MortgageDataset;
-    readonly sourceId: string;
-    readonly sourceUrl: string;
-    readonly observedAt: string;
-    readonly ratePercent: ObservedNumber;
-    readonly downPaymentPercent: ObservedNumber;
-    readonly termYearsMax: ObservedNumber;
-    readonly oneTimeExpenses: ObservedNumber;
-    readonly annualInsurance: ObservedNumber;
-    readonly propertyKinds: readonly string[];
-    readonly regionScope: string;
-    readonly conditions: readonly string[];
-  }):
+  observe(
+    input: ObservationDraft,
+  ):
     | { readonly ok: false; readonly reason: string }
-    | { readonly ok: true; readonly version: ProgramVersion } {
-    const transition = reviewTransition({
-      actor: input.actor,
-      to: input.requestedStatus,
-      dataset: input.dataset,
-    });
-    if (!transition.ok) {
+    | { readonly ok: true; readonly duplicate: boolean; readonly version: ProgramVersion } {
+    if (this.importKeys.has(input.importKey)) {
+      const existing = [...this.programs.values()]
+        .flat()
+        .find((version) => version.importKey === input.importKey);
+      if (!existing) return { ok: false, reason: "duplicate_without_version" };
       this.runs.push({
         runId: this.nextId("run"),
         programId: input.programId,
         sourceId: input.sourceId,
         startedAt: input.observedAt,
-        status: "rejected",
-        reason: transition.reason,
+        status: "duplicate",
+        reason: "duplicate_import",
         checkedAtUpdated: false,
       });
-      return transition;
+      return { ok: true, duplicate: true, version: existing };
     }
-    if (input.requestedStatus === "publication_approved") {
-      const confirmed = reviewTransition({
-        actor: input.actor,
-        to: "confirmed",
-        dataset: input.dataset,
+    const valid = validateObservation(input);
+    if (!valid.ok) {
+      this.runs.push({
+        runId: this.nextId("run"),
+        programId: input.programId,
+        sourceId: input.sourceId,
+        startedAt: input.now,
+        status: "rejected",
+        reason: valid.reason,
+        checkedAtUpdated: false,
       });
-      if (!confirmed.ok) return confirmed;
+      return valid;
     }
-
     const previous = this.latest(input.programId);
     const version: ProgramVersion = {
       versionNumber: (previous?.versionNumber ?? 0) + 1,
+      importKey: input.importKey,
       programId: input.programId,
       bankId: input.bankId,
       programName: input.programName,
@@ -183,20 +251,18 @@ export class MortgageConditionStore {
       sourceUrl: input.sourceUrl,
       observedAt: input.observedAt,
       checkedAt: input.observedAt,
-      reviewStatus: input.requestedStatus,
-      verificationStatus: verificationForReview(input.requestedStatus),
-      ratePercent: input.ratePercent,
-      downPaymentPercent: input.downPaymentPercent,
-      termYearsMax: input.termYearsMax,
-      oneTimeExpenses: input.oneTimeExpenses,
-      annualInsurance: input.annualInsurance,
+      reviewStatus: "needs_review",
+      verificationStatus: "unconfirmed",
       propertyKinds: [...input.propertyKinds],
-      regionScope: input.regionScope,
-      conditions: [...input.conditions],
+      terms: input.terms,
+      evidenceIds: [...input.evidenceIds],
+      confirmation: null,
+      publication: null,
     };
-    const history = this.programs.get(input.programId) ?? { versions: [] };
-    history.versions.push(version);
+    const history = this.programs.get(input.programId) ?? [];
+    history.push(version);
     this.programs.set(input.programId, history);
+    this.importKeys.add(input.importKey);
     if (previous) this.recordChanges(previous, version);
     this.runs.push({
       runId: this.nextId("run"),
@@ -207,69 +273,130 @@ export class MortgageConditionStore {
       reason: null,
       checkedAtUpdated: true,
     });
-    return { ok: true, version };
+    return { ok: true, duplicate: false, version };
+  }
+
+  confirmVersion(input: {
+    readonly programId: string;
+    readonly versionNumber: number;
+    readonly grant: unknown;
+    readonly evidenceIds: readonly string[];
+    readonly confirmedAt: string;
+    readonly now: string;
+  }): { readonly ok: true } | { readonly ok: false; readonly reason: string } {
+    if (!isReviewerGrant(input.grant)) {
+      return { ok: false, reason: "reviewer_grant_required" };
+    }
+    if (input.evidenceIds.length === 0) {
+      return { ok: false, reason: "evidence_required" };
+    }
+    const version = this.history(input.programId).find(
+      (item) => item.versionNumber === input.versionNumber,
+    );
+    if (!version) return { ok: false, reason: "version_missing" };
+    if (version.dataset !== "operator") {
+      return { ok: false, reason: "synthetic_data_cannot_be_published" };
+    }
+    if (Date.parse(input.confirmedAt) > Date.parse(input.now)) {
+      return { ok: false, reason: "datetime_in_future" };
+    }
+    version.confirmation = {
+      versionNumber: version.versionNumber,
+      reviewerId: input.grant.reviewerId,
+      evidenceIds: [...input.evidenceIds],
+      confirmedAt: input.confirmedAt,
+    };
+    version.reviewStatus = "confirmed";
+    version.verificationStatus = "confirmed";
+    return { ok: true };
+  }
+
+  approvePublication(input: {
+    readonly programId: string;
+    readonly versionNumber: number;
+    readonly grant: unknown;
+    readonly approvedAt: string;
+    readonly now: string;
+  }): { readonly ok: true } | { readonly ok: false; readonly reason: string } {
+    if (!isReviewerGrant(input.grant)) {
+      return { ok: false, reason: "reviewer_grant_required" };
+    }
+    const version = this.history(input.programId).find(
+      (item) => item.versionNumber === input.versionNumber,
+    );
+    if (!version?.confirmation || version.confirmation.versionNumber !== input.versionNumber) {
+      return { ok: false, reason: "confirmation_required" };
+    }
+    if (version.dataset !== "operator") {
+      return { ok: false, reason: "synthetic_data_cannot_be_published" };
+    }
+    if (this.latest(input.programId)?.versionNumber !== input.versionNumber) {
+      return { ok: false, reason: "not_current_version" };
+    }
+    if (!this.fresh(version, input.now)) {
+      return { ok: false, reason: "stale_or_future_check" };
+    }
+    version.publication = {
+      versionNumber: version.versionNumber,
+      reviewerId: input.grant.reviewerId,
+      approvedAt: input.approvedAt,
+    };
+    version.reviewStatus = "publication_approved";
+    return { ok: true };
   }
 
   markConflict(input: {
     readonly programId: string;
     readonly at: string;
-    readonly field: ConditionChange["field"];
-    readonly other: ObservedNumber;
+    readonly field: (typeof SUBSTANTIAL_FIELDS)[number];
+    readonly other: unknown;
   }): { readonly ok: true } | { readonly ok: false; readonly reason: string } {
     const current = this.latest(input.programId);
     if (!current) return { ok: false, reason: "program_missing" };
-    const previousValue = current[input.field];
-    if (sameObservation(previousValue, input.other)) return { ok: true };
     const conflicted: ProgramVersion = {
       ...current,
       versionNumber: current.versionNumber + 1,
+      importKey: `${current.importKey}:conflict:${input.at}`,
       observedAt: input.at,
       reviewStatus: "conflicting",
       verificationStatus: "conflicting",
+      confirmation: null,
+      publication: null,
     };
-    this.programs.get(input.programId)?.versions.push(conflicted);
+    this.programs.get(input.programId)?.push(conflicted);
     this.changes.push({
       programId: input.programId,
       fromVersion: current.versionNumber,
       toVersion: conflicted.versionNumber,
       field: input.field,
-      previous: previousValue,
+      previous: current.terms[input.field],
       next: input.other,
       at: input.at,
     });
     return { ok: true };
   }
 
-  markStale(programId: string, now: string, ttlHours: number): boolean {
-    const current = this.latest(programId);
-    if (!current?.checkedAt) return false;
-    const ageMs = Date.parse(now) - Date.parse(current.checkedAt);
-    if (ageMs <= ttlHours * 60 * 60 * 1000) return false;
-    this.programs.get(programId)?.versions.push({
-      ...current,
-      versionNumber: current.versionNumber + 1,
-      observedAt: now,
-      reviewStatus: "stale",
-      verificationStatus: "stale",
-    });
-    return true;
+  private fresh(version: ProgramVersion, now: string): boolean {
+    if (!version.checkedAt) return false;
+    const checked = Date.parse(version.checkedAt);
+    const current = Date.parse(now);
+    if (Number.isNaN(checked) || Number.isNaN(current)) return false;
+    if (checked > current) return false;
+    return current - checked <= MORTGAGE_RATE_TTL_HOURS * 60 * 60 * 1000;
   }
 
   private recordChanges(previous: ProgramVersion, next: ProgramVersion): void {
-    const fields = [
-      "ratePercent",
-      "downPaymentPercent",
-      "termYearsMax",
-    ] as const;
-    for (const field of fields) {
-      if (sameObservation(previous[field], next[field])) continue;
+    for (const field of SUBSTANTIAL_FIELDS) {
+      const before = JSON.stringify(previous.terms[field]);
+      const after = JSON.stringify(next.terms[field]);
+      if (before === after) continue;
       this.changes.push({
         programId: next.programId,
         fromVersion: previous.versionNumber,
         toVersion: next.versionNumber,
         field,
-        previous: previous[field],
-        next: next[field],
+        previous: previous.terms[field],
+        next: next.terms[field],
         at: next.observedAt,
       });
     }
@@ -281,12 +408,10 @@ export class MortgageConditionStore {
   }
 }
 
-const publishedNumber = (value: ObservedNumber): number | null =>
-  value.state === "value" ? value.value : null;
-
 export function publicSnapshot(
   store: MortgageConditionStore,
   programIds: readonly string[],
+  now: string,
 ): readonly PublicProgramSnapshot[] {
   const published: PublicProgramSnapshot[] = [];
   for (const programId of programIds) {
@@ -295,33 +420,32 @@ export function publicSnapshot(
     if (version.dataset !== "operator") continue;
     if (version.reviewStatus !== "publication_approved") continue;
     if (version.verificationStatus !== "confirmed") continue;
+    if (version.publication?.versionNumber !== version.versionNumber) continue;
+    if (version.confirmation?.versionNumber !== version.versionNumber) continue;
     if (!version.checkedAt) continue;
-    const ratePercent = publishedNumber(version.ratePercent);
-    const downPaymentPercent = publishedNumber(version.downPaymentPercent);
-    const termYearsMax = publishedNumber(version.termYearsMax);
-    if (
-      ratePercent === null ||
-      downPaymentPercent === null ||
-      termYearsMax === null ||
-      version.conditions.length === 0
-    ) {
-      continue;
-    }
+    const checked = Date.parse(version.checkedAt);
+    const current = Date.parse(now);
+    if (Number.isNaN(checked) || checked > current) continue;
+    if (current - checked > MORTGAGE_RATE_TTL_HOURS * 60 * 60 * 1000) continue;
+    if (version.terms.rate.kind !== "fixed") continue;
+    if (version.terms.downPaymentMinPercent.state !== "value") continue;
+    if (version.terms.termMonthsMax.state !== "value") continue;
+    if (version.terms.rateConditions.length === 0) continue;
     published.push({
       bankId: version.bankId,
       programId: version.programId,
       programName: version.programName,
       sourceUrl: version.sourceUrl,
       checkedAt: version.checkedAt,
-      ratePercent,
-      downPaymentPercent,
-      termYearsMax,
+      ratePercent: version.terms.rate.percent,
+      downPaymentPercent: version.terms.downPaymentMinPercent.value,
+      termYearsMax: version.terms.termMonthsMax.value / 12,
       propertyKinds: version.propertyKinds,
-      regionScope: version.regionScope,
-      conditions: version.conditions,
+      regionScope: version.terms.regionalLimits.join("; ") || "не указан",
+      conditions: version.terms.rateConditions,
     });
   }
-    return published;
+  return published;
 }
 
 export function filterPublicSnapshot(
@@ -339,19 +463,9 @@ export function filterPublicSnapshot(
   return items.filter((item) => {
     if (query.bankId && item.bankId !== query.bankId) return false;
     if (query.programId && item.programId !== query.programId) return false;
-    if (query.regionScope && item.regionScope !== query.regionScope) return false;
-    if (
-      query.propertyKind &&
-      !item.propertyKinds.includes(query.propertyKind)
-    ) {
-      return false;
-    }
-    if (
-      query.maxRatePercent !== undefined &&
-      item.ratePercent > query.maxRatePercent
-    ) {
-      return false;
-    }
+    if (query.regionScope && !item.regionScope.includes(query.regionScope)) return false;
+    if (query.propertyKind && !item.propertyKinds.includes(query.propertyKind)) return false;
+    if (query.maxRatePercent !== undefined && item.ratePercent > query.maxRatePercent) return false;
     if (
       query.maxDownPaymentPercent !== undefined &&
       item.downPaymentPercent > query.maxDownPaymentPercent

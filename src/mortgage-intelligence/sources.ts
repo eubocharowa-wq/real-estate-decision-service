@@ -21,7 +21,7 @@ const sourceSchema = z
   .strictObject({
     id: entityIdSchema,
     name: z.string().min(1),
-    queue: z.enum(["first", "extended", "reference"]),
+    queue: z.enum(["first", "extended", "reference", "fixture"]),
     officialUrl: urlSchema,
     pages: z.array(
       z.strictObject({
@@ -101,6 +101,10 @@ export const MORTGAGE_SOURCES = sourceSchema.parse([
       },
       {
         url: "https://www.vtb.ru/personal/ipoteka/stavki-po-ipoteke/",
+        kind: "program_page",
+      },
+      {
+        url: "https://www.vtb.ru/personal/ipoteka/dlya-semej-s-detmi/",
         kind: "program_page",
       },
     ],
@@ -302,10 +306,44 @@ export const MORTGAGE_SOURCES = sourceSchema.parse([
     ...manualSource,
     restrictions: sharedRestriction,
   },
+  {
+    id: "test_bank_manual",
+    name: "Тестовый банк",
+    queue: "fixture",
+    officialUrl: "https://example.test/mortgage",
+    pages: [{ url: "https://example.test/mortgage", kind: "program_page" }],
+    dataTypes: ["program_page"],
+    ...manualSource,
+    restrictions:
+      "Фикстура для автоматических тестов. Это не банк и не источник ставок.",
+  },
 ]);
 
-export type MortgageSource = (typeof MORTGAGE_SOURCES)[number];
+export type MortgageSource = (typeof MORTGAGE_SOURCES)[number] & {
+  readonly bankId: string;
+};
+
+const BANK_IDS: Record<string, string> = {
+  test_bank_manual: "test_bank",
+};
+
+export const MORTGAGE_SOURCE_CATALOG: readonly MortgageSource[] =
+  MORTGAGE_SOURCES.map((source) => ({
+    ...source,
+    bankId: BANK_IDS[source.id] ?? source.id,
+  }));
 
 export function mortgageSource(id: string): MortgageSource | null {
-  return MORTGAGE_SOURCES.find((source) => source.id === id) ?? null;
+  return MORTGAGE_SOURCE_CATALOG.find((source) => source.id === id) ?? null;
+}
+
+export function sourceAllowsUrl(sourceId: string, url: string): boolean {
+  const source = mortgageSource(sourceId);
+  if (!source) return false;
+  const expected = normalizeSourceUrl(url);
+  return source.pages.some((page) => normalizeSourceUrl(page.url) === expected);
+}
+
+export function normalizeSourceUrl(url: string): string {
+  return url.trim().replace(/\/$/, "");
 }

@@ -1,85 +1,87 @@
-import {
-  MortgageConditionStore,
-  observedValue,
-  publicSnapshot,
-  type ObservedNumber,
-} from "./store";
-
-const SYNTHETIC_RATE = 9.9;
-const UPDATED_RATE = 8.5;
-
-function isNumericValue(value: ObservedNumber): boolean {
-  return value.state === "value";
-}
+import { MortgageConditionStore, observedValue, publicSnapshot } from "./store";
 
 /**
- * Demonstration on invented figures.
- * The bank name and rates are fixtures, not a market offer.
+ * Synthetic walk-through of versioning. These figures are not bank terms.
  */
 export function runSyntheticDemonstration() {
   const store = new MortgageConditionStore();
-  const base = {
+  const now = "2026-12-11T12:00:00+03:00";
+  const terms = {
+    rate: { kind: "fixed" as const, percent: 9.9 },
+    rateConditions: ["Фикстура, не публиковать."],
+    psk: { state: "unknown" as const },
+    loanAmountMin: { state: "unknown" as const },
+    loanAmountMax: { state: "unknown" as const },
+    downPaymentMinPercent: observedValue(20),
+    downPaymentMaxPercent: { state: "unknown" as const },
+    termMonthsMin: { state: "unknown" as const },
+    termMonthsMax: observedValue(240),
+    borrowerRequirements: [],
+    propertyRequirements: [],
+    regionalLimits: [],
+    insurance: [],
+    effectiveFrom: null,
+    effectiveUntil: null,
+    programStatus: "listed" as const,
+    fieldSources: {
+      rate: "https://example.test/mortgage",
+    },
+  };
+  const first = store.observe({
+    importKey: "fixture-v1",
     programId: "test_program_new_build",
     bankId: "test_bank",
     programName: "Тестовая программа, не предложение банка",
-    dataset: "synthetic" as const,
+    dataset: "synthetic",
     sourceId: "test_bank_manual",
     sourceUrl: "https://example.test/mortgage",
-    propertyKinds: ["new_build"],
-    regionScope: "example",
-    conditions: ["Только для автоматической проверки. Не публиковать."],
-    oneTimeExpenses: { state: "unknown" as const },
-    annualInsurance: { state: "absent" as const },
-    downPaymentPercent: observedValue(20),
-    termYearsMax: observedValue(20),
-  };
-  const first = store.observe({
-    ...base,
-    actor: "agent",
-    requestedStatus: "needs_review",
     observedAt: "2026-12-01T08:00:00+03:00",
-    ratePercent: observedValue(SYNTHETIC_RATE),
-  });
-  const agentPublish = store.observe({
-    ...base,
-    actor: "agent",
-    requestedStatus: "publication_approved",
-    observedAt: "2026-12-02T08:00:00+03:00",
-    ratePercent: observedValue(SYNTHETIC_RATE),
-  });
-  const unavailable = store.recordUnavailable({
-    programId: base.programId,
-    sourceId: base.sourceId,
-    at: "2026-12-03T08:00:00+03:00",
+    now,
+    propertyKinds: ["new_build"],
+    terms,
+    evidenceIds: ["evidence:fixture"],
   });
   const second = store.observe({
-    ...base,
-    actor: "agent",
-    requestedStatus: "extracted",
+    importKey: "fixture-v2",
+    programId: "test_program_new_build",
+    bankId: "test_bank",
+    programName: "Тестовая программа, не предложение банка",
+    dataset: "synthetic",
+    sourceId: "test_bank_manual",
+    sourceUrl: "https://example.test/mortgage",
     observedAt: "2026-12-04T08:00:00+03:00",
-    ratePercent: observedValue(UPDATED_RATE),
+    now,
+    propertyKinds: ["new_build"],
+    terms: { ...terms, rate: { kind: "fixed", percent: 8.5 } },
+    evidenceIds: ["evidence:fixture"],
+  });
+  const unavailable = store.recordUnavailable({
+    programId: "test_program_new_build",
+    bankId: "test_bank",
+    sourceId: "test_bank_manual",
+    at: "2026-12-03T08:00:00+03:00",
   });
   const conflict = store.markConflict({
-    programId: base.programId,
+    programId: "test_program_new_build",
     at: "2026-12-05T08:00:00+03:00",
-    field: "ratePercent",
-    other: observedValue(7),
+    field: "rate",
+    other: { kind: "fixed", percent: 7 },
   });
-const zeroDown = observedValue(0);
-  const unknownDown: ObservedNumber = { state: "unknown" };
-  const absentDown: ObservedNumber = { state: "absent" };
+  const publishAttempt = store.approvePublication({
+    programId: "test_program_new_build",
+    versionNumber: 1,
+    grant: { reviewerId: "agent" },
+    approvedAt: now,
+    now,
+  });
   return {
     store,
     first,
-    agentPublish,
-    unavailable,
     second,
+    unavailable,
     conflict,
-    checkedAtAfterOutage: store.history(base.programId)[0]?.checkedAt ?? null,
-    versions: store.history(base.programId).map((version) => version.versionNumber),
-    snapshot: publicSnapshot(store, [base.programId]),
-    zeroIsValue: isNumericValue(zeroDown) && zeroDown.state === "value" && zeroDown.value === 0,
-    unknownIsNotZero: !isNumericValue(unknownDown),
-    absentIsNotZero: !isNumericValue(absentDown),
+    publishAttempt,
+    checkedAtAfterOutage: store.history("test_program_new_build")[0]?.checkedAt ?? null,
+    snapshot: publicSnapshot(store, ["test_program_new_build"], now),
   };
 }
