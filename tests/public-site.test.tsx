@@ -600,6 +600,65 @@ describe("public content pages", () => {
     expect(secondaryMetadata.title).toBe("Вторичное жильё — Основание");
   });
 
+  it("explains a country house without a catalogue or a building survey", () => {
+    const { container } = render(<HousesPage />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Загородный дом. Важно понимать, что стоит за красивым фасадом.",
+      }),
+    ).toBeDefined();
+    expect(
+      screen.getByText(
+        /Визуальный осмотр не заменяет профессионального строительного обследования/,
+      ),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Технический надзор и инженерные расчёты выполняет профильный специалист/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Решение об одобрении принимает банк/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Первый регион работы — Тула и Тульская область/),
+    ).toBeDefined();
+    expect(
+      screen.getAllByText(/не фотография конкретного объекта/).length,
+    ).toBe(2);
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+    expect(container.innerHTML).not.toContain('href="/selection"');
+    expect(container.innerHTML).not.toContain('href="/land"');
+    for (const name of [
+      "Помогите мне выбрать дом",
+      "Обсудить строительство дома",
+      "Обсудить выбранный дом",
+    ]) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+        "/about#contacts",
+      );
+    }
+    expect(
+      screen.getByRole("link", { name: "Я уже нашёл дом" }).getAttribute("href"),
+    ).toBe("#chosen");
+    expect(
+      screen.getByRole("link", { name: "Подробнее об ипотеке" }).getAttribute("href"),
+    ).toBe("/mortgage");
+    expect(
+      container.querySelector('img[src="/brand/property/houses.webp"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector(
+        'img[src="/brand/property/house-construction.webp"]',
+      ),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
+    ).toBe("/brand/elena-portrait.webp");
+    expect(housesMetadata.robots).toEqual({ index: false, follow: false });
+    expect(housesMetadata.title).toBe("Дома — Основание");
+  });
+
   it("uses Elena's approved portraits for each expert direction", () => {
     const cases = [
       [MortgagePage, "/brand/experts/mortgage.webp"],
@@ -627,7 +686,11 @@ describe("public content pages", () => {
         secondaryMetadata,
         "Вторичное жильё. Важно знать, что именно вы покупаете.",
       ],
-      [HousesPage, housesMetadata, "Дома"],
+      [
+        HousesPage,
+        housesMetadata,
+        "Загородный дом. Важно понимать, что стоит за красивым фасадом.",
+      ],
       [LandPage, landMetadata, "Земельные участки"],
       [MortgagePage, mortgageMetadata, "Ипотека"],
       [InvestmentsPage, investmentsMetadata, "Инвестиции"],
