@@ -10,6 +10,7 @@ import { publicProfile } from "../../../src/site-content/public-profile";
 import { BrandImage } from "../brand-media";
 import { CommunitySubscribe } from "../community-subscribe";
 import { commercialRobots, DirectionContacts } from "../direction-page";
+import { MortgageCalculator } from "./mortgage-calculator";
 
 export const metadata: Metadata = {
   title: "Ипотека — Основание",
@@ -293,6 +294,11 @@ export default function MortgagePage() {
               Ипотека — долгосрочное финансовое обязательство. Важно заранее
               понимать условия кредитования и собственные возможности.
             </p>
+            <p>
+              <a className="mortgage-calc-link" href="#calculator">
+                Рассчитать ипотеку
+              </a>
+            </p>
           </div>
         </div>
         <div className="mortgage-hero-action">
@@ -371,6 +377,8 @@ export default function MortgagePage() {
           </p>
         </div>
       </section>
+
+      <MortgageCalculator />
 
       <section
         className="mortgage-band mortgage-band-light"

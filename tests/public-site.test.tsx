@@ -744,8 +744,11 @@ describe("public content pages", () => {
       ),
     ).toBeDefined();
     expect(screen.queryByText(/ещё не выложены/)).toBeNull();
-    expect(container.querySelector("form, input, textarea")).toBeNull();
-    expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+    expect(container.querySelector("form")).toBeNull();
+    expect(screen.getByLabelText("Стоимость недвижимости")).toBeDefined();
+    expect(
+      screen.getByRole("link", { name: "Рассчитать ипотеку" }).getAttribute("href"),
+    ).toBe("#calculator");
     expect(container.innerHTML).not.toContain('href="/selection"');
     for (const name of [
       "Обсудить вашу ситуацию",
@@ -834,8 +837,10 @@ describe("public content pages", () => {
       expect(
         screen.getByRole("heading", { level: 1, name: title }),
       ).toBeDefined();
-      expect(container.querySelector("form, input, textarea")).toBeNull();
-      expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+      if (Page !== MortgagePage) {
+        expect(container.querySelector("form, input, textarea")).toBeNull();
+        expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+      }
       expect(container.innerHTML).not.toContain('href="/selection"');
       expect(container.innerHTML).not.toContain("Начать бесплатный подбор");
       expect(metadata.robots).toEqual({ index: false, follow: false });
