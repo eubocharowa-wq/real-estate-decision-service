@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { brandAssets } from "../../../src/site-content/brand-assets";
 import { publicProfile } from "../../../src/site-content/public-profile";
+import { BrandCover } from "../brand-media";
 import { PublicPageHero } from "../public-page-components";
 
 export const metadata: Metadata = {
@@ -15,6 +17,13 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div data-contour="invest" className="expert-profile-page">
+      <BrandCover
+        src={brandAssets.aboutCover}
+        alt="Елена Бочарова и знак центра «Основание»"
+        width={1754}
+        height={897}
+        bleed
+      />
       <PublicPageHero
         eyebrow="Об эксперте"
         title={publicProfile.name}

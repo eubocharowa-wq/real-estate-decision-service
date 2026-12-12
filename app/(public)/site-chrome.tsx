@@ -1,55 +1,11 @@
 import Link from "next/link";
 
 import { resolvePilotRuntimeConfig } from "../../src/pilot-hardening/config";
-import {
-  entryScenarioHref,
-  entryScenarios,
-  isDigitalIntakeAvailable,
-} from "../../src/site-content/entry-scenarios";
+import { brandAssets } from "../../src/site-content/brand-assets";
+import { commercialNavigation } from "../../src/site-content/commercial-navigation";
 import { publicProfile } from "../../src/site-content/public-profile";
-
-type NavigationItem = Readonly<{
-  href: string;
-  label: string;
-}>;
-
-/**
- * scripts/prepare-github-pages-preview.mjs deletes app/comparison (and other
- * server-only routes) before the static export builds. Without this filter,
- * "Сравнение" would render as a nav link to a page that does not exist in
- * that build — scripts/check-pages-preview-links.mjs would then fail the
- * build on that dead link, which is the backstop if this list and the
- * script's own route list ever drift apart.
- */
-const isPagesPreview = process.env.GITHUB_PAGES_STATIC_PREVIEW === "1";
-const PAGES_PREVIEW_EXCLUDED_HREFS: ReadonlySet<string> = new Set([
-  "/comparison",
-]);
-
-const navigation: readonly NavigationItem[] = [
-  { href: "/selection", label: "Подбор" },
-  { href: "/how-it-works", label: "Как это работает" },
-  { href: "/comparison", label: "Сравнение" },
-  { href: "/expert-review", label: "Экспертная проверка" },
-  { href: "/methodology", label: "Как проверяем" },
-  { href: "/materials", label: "Материалы" },
-].filter(
-  (item) => !isPagesPreview || !PAGES_PREVIEW_EXCLUDED_HREFS.has(item.href),
-);
-
-function ScenarioLinks() {
-  return entryScenarios.map((scenario) => (
-    <Link key={scenario.id} href={entryScenarioHref(scenario)}>
-      {scenario.title}
-    </Link>
-  ));
-}
-
-const aboutLink: NavigationItem = { href: "/about", label: "Об эксперте" };
-const contactsLink: NavigationItem = {
-  href: publicProfile.contactsHref,
-  label: "Контакты",
-};
+import { BrandImage } from "./brand-media";
+import { CommunitySubscribeCards } from "./community-subscribe";
 
 /**
  * A pilot/demo deployment must say so, visibly, on every public page — not
@@ -66,45 +22,54 @@ export function PilotModeBanner() {
 }
 
 export function SiteHeader() {
-  const intakeAvailable = isDigitalIntakeAvailable();
   return (
     <header className="site-header">
       <div className="site-header-inner">
         <Link className="site-identity" href="/" aria-label="На главную">
-          <span className="site-identity-descriptor">
-            {publicProfile.brandDescriptor}
+          <BrandImage
+            className="site-logo"
+            src={brandAssets.logo}
+            alt=""
+            width={1254}
+            height={1254}
+          />
+          <span className="site-identity-text">
+            <span className="site-identity-descriptor">
+              {publicProfile.brandDescriptor}
+            </span>
+            <span className="brand-mark">{publicProfile.shortBrand}</span>
           </span>
-          <span className="brand-mark">{publicProfile.shortBrand}</span>
         </Link>
 
         <nav className="site-nav" aria-label="Основная навигация">
-          {navigation.map((item) => (
+          <details className="site-nav-group">
+            <summary>Недвижимость</summary>
+            <div>
+              {commercialNavigation.slice(0, 4).map((item) => (
+                <Link key={item.href} href={item.href}>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </details>
+          {commercialNavigation.slice(4).map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <nav className="site-scenarios" aria-label="Сценарии">
-          <ScenarioLinks />
-        </nav>
-
-        <Link className="site-header-contact" href={contactsLink.href}>
-          {contactsLink.label}
-        </Link>
-
         <Link
           className="button button-primary button-small site-header-cta"
-          href={intakeAvailable ? "/selection" : publicProfile.contactsHref}
+          href={publicProfile.contactsHref}
         >
-          {intakeAvailable ? "Начать подбор" : "Обсудить с Еленой"}
+          Обсудить задачу
         </Link>
 
         <details className="site-menu">
           <summary>Меню</summary>
           <nav aria-label="Меню разделов">
-            <ScenarioLinks />
-            {[...navigation, aboutLink, contactsLink].map((item) => (
+            {commercialNavigation.map((item) => (
               <Link key={item.href} href={item.href}>
                 {item.label}
               </Link>
@@ -121,47 +86,26 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <section
-          className="site-footer-column site-footer-scenarios"
-          aria-label="Сценарии"
+          className="site-footer-column site-footer-sections"
+          aria-label="Разделы"
         >
-          <h2>Сценарии</h2>
-          <ul>
-            {entryScenarios.map((scenario) => (
-              <li key={scenario.id}>
-                <Link href={entryScenarioHref(scenario)}>{scenario.title}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="site-footer-column" aria-label="Продукт">
-          <h2>Продукт</h2>
-          <ul>
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="site-footer-column" aria-label="О сервисе">
-          <h2>О сервисе</h2>
-          <ul>
-            <li>
-              <Link href={aboutLink.href}>{aboutLink.label}</Link>
-            </li>
-            <li>
-              <Link href="/methodology">Как проверяем</Link>
-            </li>
-          </ul>
+          <h2>Разделы</h2>
+          <nav aria-label="Разделы сайта">
+            <ul>
+              {commercialNavigation.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </section>
 
         <section className="site-footer-column" aria-label="Связь и сообщества">
           <h2>Связь и сообщества</h2>
           <ul>
             <li>
-              <Link href={contactsLink.href}>{contactsLink.label}</Link>
+              <Link href={publicProfile.contactsHref}>Контакты</Link>
             </li>
             <li>
               <a href={publicProfile.phone.href}>{publicProfile.phone.label}</a>
@@ -171,12 +115,11 @@ export function SiteFooter() {
                 {publicProfile.telegram.label}
               </a>
             </li>
-            {publicProfile.communities.map((community) => (
-              <li key={community.href}>
-                <a href={community.href}>{community.label}</a>
-              </li>
-            ))}
           </ul>
+          <p className="site-footer-subscribe-lead">
+            Подписывайтесь на сообщества
+          </p>
+          <CommunitySubscribeCards />
         </section>
 
         <section className="site-footer-column" aria-label="Правовое">

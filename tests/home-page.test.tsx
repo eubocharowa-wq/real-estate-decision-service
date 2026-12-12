@@ -8,19 +8,51 @@ describe("HomePage", () => {
     const html = renderToStaticMarkup(<HomePage />);
 
     expect(html).toContain(
-      "Помогаем выбрать недвижимость, а не листать объявления",
+      "Помогаю выбрать недвижимость и грамотно организовать сделку",
     );
-    expect(html).toContain("Чем это отличается от каталога объявлений");
-    expect(html).toContain('href="/selection"');
-    expect(html).toContain('href="/how-it-works"');
-    expect(html).toContain('href="/expert-review"');
+    expect(html).toContain("Новостройки");
+    expect(html).toContain("Вторичное жильё");
+    expect(html).toContain("Дома");
+    expect(html).toContain("Земельные участки");
+    expect(html).toContain("Ипотека");
+    expect(html).toContain("Проверка недвижимости");
+    expect(html).toContain("Инвестиции");
+    expect(html).toContain("Услуги");
+    expect(html).toContain('href="/new-buildings"');
+    expect(html).toContain('href="/secondary"');
+    expect(html).toContain('href="/houses"');
+    expect(html).toContain('href="/land"');
+    expect(html).toContain('href="/mortgage"');
+    expect(html).toContain('href="/investments"');
+    expect(html).toContain('href="/services"');
+    expect(html).toContain("/brand/elena-portrait.webp");
+    expect(html).toContain("/brand/home/new-buildings.webp");
+    expect(html).toContain("/brand/home/houses.webp");
+    expect(html).toContain("/brand/home/land.webp");
+    expect(html).toContain("/brand/home/secondary.webp");
+    expect(html).toContain("/brand/home/mortgage.webp");
+    expect(html).toContain("/brand/home/investments.webp");
+    expect(html).toContain("/brand/home/services.webp");
+    expect(html).not.toContain("/brand/new-buildings.webp");
+    expect(html).not.toContain("/brand/property/houses.webp");
+    expect(html).not.toContain("/brand/property/land.webp");
+    expect(html).not.toContain("/brand/property/secondary-interior.webp");
+    expect(html).not.toContain("/brand/mortgage.webp");
+    expect(html).not.toContain('"/brand/investment.webp"');
+    expect(html).not.toContain("/brand/home-cover.webp");
+    expect(html).not.toContain("/brand/experts/");
+    expect(html).not.toContain("Гид по новостройкам");
+    expect(html).toContain('href="/property-check"');
+    expect(html).not.toContain('href="/selection"');
+    expect(html).not.toContain('href="/#mortgage"');
+    expect(html).not.toContain("не принимает новые запросы");
   });
 
   it("offers a way in for buyers who already have a listing, next to the main CTA", () => {
     const html = renderToStaticMarkup(<HomePage />);
 
     expect(html).toContain('href="/property-check"');
-    expect(html).toContain("У меня уже есть вариант");
+    expect(html).toContain("Объект уже выбран");
   });
 
   it("does not duplicate the request entry that lives on /selection", () => {

@@ -2,172 +2,278 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import {
-  entryScenarioHref,
-  entryScenarioText,
-  entryScenarios,
-  isDigitalIntakeAvailable,
-} from "../../src/site-content/entry-scenarios";
+  brandAssets,
+  illustrationCaption,
+} from "../../src/site-content/brand-assets";
 import { publicProfile } from "../../src/site-content/public-profile";
-import { PublicCta, PublicPageHero } from "./public-page-components";
+import { BrandImage } from "./brand-media";
 
 export const metadata: Metadata = {
-  title: "Основание — выбор под ваши условия",
+  title: "Основание — выбор недвижимости и условия покупки",
   description:
-    "Сервис помогает выбрать недвижимость под вашу жизненную задачу: подбирает варианты по вашим условиям, объясняет соответствие и отдельно показывает, каким данным можно верить.",
+    "Елена Бочарова помогает выбрать недвижимость и организовать сделку: новостройки, вторичное жильё, дома, участки, ипотека, инвестиции и услуги.",
+  robots: { index: false, follow: false },
 };
 
-const differences = [
-  {
-    title: "Соответствие и надёжность данных считаются отдельно",
-    text: "Вы видите не один общий балл, а две величины: насколько объект подходит именно вам и насколько надёжны данные, на которых это посчитано. Высокое соответствие не означает, что всё подтверждено.",
-  },
-  {
-    title: "«Неизвестно» так и называется",
-    text: "Если про объект чего-то не известно, сервис не подставляет вместо пропуска удобное значение и не выдаёт незнание за отказ. Непроверенное условие помечается как то, что стоит выяснить до решения.",
-  },
-  {
-    title: "Заявленное отделено от подтверждённого",
-    text: "Текст в объявлении — это заявление продавца, а не факт. У критичных значений есть источник и статус проверки, а расхождения между источниками показываются, а не сглаживаются.",
-  },
-];
+const scene = {
+  width: 1152,
+  height: 864,
+} as const;
 
-const steps = [
-  "Вы описываете задачу обычными словами — без анкеты на тридцать полей.",
-  "Сервис разбирает её в условия и показывает, как он вас понял, чтобы вы могли исправить.",
-  "Вы получаете несколько вариантов с оценкой соответствия, причинами и компромиссами.",
-  "Видно, что осталось неподтверждённым и что имеет смысл проверить до решения.",
-];
+const tiles = [
+  {
+    id: "secondary",
+    image: brandAssets.home.secondary,
+    photo: "Тематическая иллюстрация кухни в квартире. Это не конкретный объект",
+    kicker: "Квартиры",
+    title: "Вторичное жильё",
+    text: "Разбираем квартиру до задатка: цену, состав покупки и то, что ещё не подтверждено.",
+    href: "/secondary",
+    width: scene.width,
+    height: scene.height,
+  },
+  {
+    id: "houses",
+    image: brandAssets.home.houses,
+    photo: "Тематическая иллюстрация деревянного дома среди сосен. Это не конкретный объект",
+    kicker: "Строение и земля под ним",
+    title: "Дома",
+    text: "Дом разбираем отдельно: строение, участок под ним, документы и состав цены.",
+    href: "/houses",
+    width: scene.width,
+    height: scene.height,
+  },
+  {
+    id: "land",
+    image: brandAssets.home.land,
+    photo: "Тематическая иллюстрация участка со съездом с дороги. Это не конкретный объект",
+    kicker: "Земля",
+    title: "Земельные участки",
+    text: "Участок — отдельная покупка. Смотрим назначение и то, что ещё нельзя считать решённым.",
+    href: "/land",
+    width: scene.width,
+    height: scene.height,
+  },
+  {
+    id: "mortgage",
+    image: brandAssets.home.mortgage,
+    photo: "Тематическая иллюстрация подготовки расчёта. Это не предложение банка",
+    kicker: "Условия кредита",
+    title: "Ипотека",
+    text: "Разбираем условия кредитования до заявки. Это не одобрение банка и не обещание ставки.",
+    href: "/mortgage",
+    width: 1152,
+    height: 864,
+  },
+] as const;
+
+function ThemePhoto({
+  src,
+  alt,
+  width,
+  height,
+  stage = false,
+}: Readonly<{
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  stage?: boolean;
+}>) {
+  return (
+    <figure className={stage ? "home-photo home-photo-stage" : "home-photo"}>
+      <BrandImage src={src} alt={alt} width={width} height={height} />
+      <figcaption>{illustrationCaption}</figcaption>
+    </figure>
+  );
+}
 
 export default function HomePage() {
-  const intakeAvailable = isDigitalIntakeAvailable();
   return (
-    <>
-      <div className="home-intro">
-        <PublicPageHero
-          eyebrow="Выбор недвижимости"
-          title="Помогаем выбрать недвижимость, а не листать объявления"
-          lead={
-            intakeAvailable
-              ? "Расскажите, какую задачу вы решаете покупкой. Сервис подберёт подходящие варианты, объяснит, почему каждый из них вам подходит, где придётся пойти на компромисс и что ещё стоит проверить перед решением."
-              : "Цифровой подбор сейчас не принимает новые запросы. Задачу можно обсудить с Еленой: что вы ищете, какой объект уже выбран или что в сделке осталось неясным."
-          }
-        />
-        <section
-          className="entry-scenarios"
-          aria-labelledby="entry-scenarios-title"
-        >
-          <h2 id="entry-scenarios-title">С чего начать</h2>
-          <ul className="entry-scenario-list">
-            {entryScenarios.map((scenario) => (
-              <li key={scenario.id}>
-                <Link
-                  href={entryScenarioHref(scenario)}
-                  aria-describedby={`scenario-${scenario.id}-text`}
-                  aria-labelledby={`scenario-${scenario.id}-title`}
-                >
-                  <h3 id={`scenario-${scenario.id}-title`}>{scenario.title}</h3>
-                  <p id={`scenario-${scenario.id}-text`}>
-                    {entryScenarioText(scenario)}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      <section
-        className="public-section"
-        aria-label="Чем это отличается от каталога объявлений"
-      >
-        <h2>Чем это отличается от каталога объявлений</h2>
-        <p>
-          Классифайд показывает больше вариантов. Мы решаем другую задачу —
-          помочь понять, что из этого действительно подходит вам и насколько
-          можно доверять тому, что написано.
-        </p>
-        <div className="public-cards">
-          {differences.map((difference) => (
-            <article key={difference.title}>
-              <h3>{difference.title}</h3>
-              <p>{difference.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="public-section" aria-label="Как проходит подбор">
-        <h2>Как проходит подбор</h2>
-        {intakeAvailable ? null : (
-          <p>
-            Так подбор устроен, когда приём запросов на сайте открыт. Сейчас
-            новый запрос через сайт не отправить.
+    <div className="home-concept">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="home-hero-copy">
+          <p className="public-kicker">
+            Елена Бочарова — эксперт по недвижимости
           </p>
-        )}
-        <ol className="public-list">
-          {steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-        <p>
-          <Link href="/how-it-works">Подробно о том, как работает подбор</Link>
-        </p>
-      </section>
-
-      <section className="public-section" aria-label="Экспертная проверка">
-        <h2>Когда цифрового контура недостаточно</h2>
-        <p>
-          Часть условий невозможно подтвердить по открытым данным: нужно
-          разобрать документы, уточнить условия сделки у продавца или посмотреть
-          объект вживую. В этих точках подключается экспертная проверка — она не
-          заменяет подбор, а закрывает именно те места, где данных не хватает.
-        </p>
-        <p>
-          <Link href="/expert-review">Что такое экспертная проверка</Link>
-        </p>
-      </section>
-
-      <section className="expert-summary" aria-labelledby="home-expert-title">
-        <div>
-          <p className="public-kicker">Лично о вашей задаче</p>
-          <h2 id="home-expert-title">{publicProfile.name}</h2>
-          <ul className="expert-facts">
-            <li>{publicProfile.experience}</li>
-            <li>{publicProfile.education}</li>
-          </ul>
-          <p>
-            Если объект уже выбран или ситуация требует отдельного разбора,
-            можно обратиться напрямую. Обсудим вопросы и согласуем, что нужно
-            проверить.
+          <h1 id="home-title">
+            Помогаю выбрать недвижимость и грамотно организовать сделку
+          </h1>
+          <p className="public-lead">
+            Выбор объекта, ипотека, проверка документов и сопровождение покупки
           </p>
-        </div>
-        <div className="expert-summary-actions">
           <Link
-            className="button button-primary"
+            className="button button-primary home-hero-cta"
             href={publicProfile.contactsHref}
           >
-            Обсудить задачу с Еленой
+            Обсудить покупку недвижимости
           </Link>
-          <Link href="/about">Об эксперте и подходе</Link>
+        </div>
+        <figure className="home-hero-portrait">
+          <BrandImage
+            src={brandAssets.portrait}
+            alt="Елена Бочарова"
+            width={1200}
+            height={1500}
+            priority
+          />
+        </figure>
+        <div className="home-hero-facts">
+          <p>
+            <strong>15 лет</strong>
+            <span>опыта работы в недвижимости</span>
+          </p>
+          <p>
+            <strong>Высшее юридическое образование</strong>
+            <span>Помогает читать документы сделки</span>
+          </p>
         </div>
       </section>
 
-      <PublicCta
-        title={
-          intakeAvailable
-            ? "Начните с описания задачи"
-            : "Обсудите задачу с Еленой"
-        }
-        text={
-          intakeAvailable
-            ? "Подбор бесплатный. Достаточно нескольких предложений о том, что для вас важно."
-            : "Подбор на сайте сейчас не принимает новые запросы. Достаточно коротко описать ситуацию в сообщении или по телефону."
-        }
-        href={intakeAvailable ? "/selection" : publicProfile.contactsHref}
-        action={
-          intakeAvailable ? "Начать бесплатный подбор" : "Перейти к контактам"
-        }
-      />
-    </>
+      <section className="home-band home-band-light" aria-label="Направления">
+        <article className="home-stage">
+          <ThemePhoto
+            stage
+            src={brandAssets.home.newBuildings}
+            alt="Тематическая иллюстрация жилого квартала с детской площадкой. Это не конкретный объект"
+            width={1152}
+            height={864}
+          />
+          <p className="public-kicker">Приоритетное направление</p>
+          <h2>
+            <Link href="/new-buildings">Новостройки</Link>
+          </h2>
+          <p>
+            Помогаем выбрать жилой комплекс и сравнить застройщиков, планировки
+            и условия покупки до брони.
+          </p>
+          <Link className="home-text-link" href="/new-buildings">
+            Открыть раздел
+          </Link>
+        </article>
+
+        <ul className="home-tiles">
+          {tiles.map((direction) => (
+            <li key={direction.id} id={direction.id}>
+              <article>
+                <ThemePhoto
+                  src={direction.image}
+                  alt={direction.photo}
+                  width={direction.width}
+                  height={direction.height}
+                />
+                <p className="public-kicker">{direction.kicker}</p>
+                <h3>
+                  <Link href={direction.href}>{direction.title}</Link>
+                </h3>
+                <p>{direction.text}</p>
+                <Link className="home-text-link" href={direction.href}>
+                  Открыть раздел
+                </Link>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section
+        className="home-band home-band-dark"
+        aria-label="Инвестиции и услуги"
+      >
+        <div className="home-pair">
+          <article className="home-pair-card">
+            <ThemePhoto
+              src={brandAssets.home.investments}
+              alt="Тематическая иллюстрация площадки будущего проекта. Это не конкретный объект"
+              width={1152}
+              height={864}
+            />
+            <div>
+              <p className="public-kicker">До вложения денег</p>
+              <h2>
+                <Link href="/investments">Инвестиции</Link>
+              </h2>
+              <p>
+                Разбираем объект или проект до вложения капитала. Доходность не
+                обещаем.
+              </p>
+              <Link className="home-text-link" href="/investments">
+                Открыть раздел
+              </Link>
+            </div>
+          </article>
+          <article className="home-pair-card" id="services">
+            <ThemePhoto
+              src={brandAssets.home.services}
+              alt="Тематическая иллюстрация проверки фасада и документов. Это не конкретный объект"
+              width={1600}
+              height={1200}
+            />
+            <div>
+              <p className="public-kicker">Объект уже выбран</p>
+              <h2>
+                <Link href="/services">Услуги</Link>
+              </h2>
+              <p>
+                Проверка недвижимости, выездной осмотр, юридическое
+                сопровождение и помощь в сложных сделках.
+              </p>
+              <Link className="home-text-link" href="/services">
+                Открыть раздел
+              </Link>
+              <Link className="home-text-link" href="/property-check">
+                Проверка недвижимости
+              </Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section
+        className="home-band home-band-light"
+        aria-labelledby="home-expert-title"
+      >
+        <div className="home-prose">
+          <p className="public-kicker">Ваш эксперт</p>
+          <h2 id="home-expert-title">{publicProfile.name}</h2>
+          <p>
+            {publicProfile.experience}. {publicProfile.education}.
+          </p>
+          <Link className="home-text-link" href="/about">
+            Подробнее об эксперте
+          </Link>
+        </div>
+      </section>
+
+      <section
+        className="home-band home-band-deep"
+        aria-label="Как проходит работа"
+      >
+        <div className="home-prose home-prose-center">
+          <h2>Обсудим вашу задачу</h2>
+          <p>
+            До начала согласуем объём, срок и стоимость. После этого приступаем
+            к работе.
+          </p>
+          <div className="public-hero-actions">
+            <a
+              className="button button-primary"
+              href={publicProfile.telegram.href}
+            >
+              {publicProfile.telegram.label}
+            </a>
+            <a
+              className="button button-secondary"
+              href={publicProfile.phone.href}
+            >
+              {publicProfile.phone.label}
+            </a>
+          </div>
+          <p>
+            <Link href="/services">Посмотреть услуги</Link>
+          </p>
+        </div>
+      </section>
+    </div>
   );
 }
