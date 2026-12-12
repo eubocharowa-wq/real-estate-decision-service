@@ -359,10 +359,10 @@ export default function ExpertReviewPage() {
         <div className="houses-wrap houses-split">
           <figure className="houses-photo">
             <BrandImage
-              src={brandAssets.property.secondaryInterior}
-              alt="Тематическая иллюстрация квартиры. Это не конкретная сделка"
-              width={1200}
-              height={900}
+              src={brandAssets.deals.alternative}
+              alt="Тематическая иллюстрация двух жилых домов, связанных двором. Это не конкретная сделка"
+              width={1600}
+              height={1200}
             />
             <figcaption>{illustrationCaption}</figcaption>
           </figure>
@@ -437,8 +437,8 @@ export default function ExpertReviewPage() {
           </div>
           <figure className="houses-photo">
             <BrandImage
-              src={brandAssets.propertyCheck}
-              alt="Тематическая иллюстрация фасада и документов. Это не конкретная сделка"
+              src={brandAssets.deals.documents}
+              alt="Тематическая иллюстрация рабочего стола с документами и планом квартиры. Это не конкретная сделка"
               width={1600}
               height={1200}
             />

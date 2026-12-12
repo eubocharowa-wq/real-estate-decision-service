@@ -27,6 +27,10 @@ export const brandAssets = {
     secondaryInterior: "/brand/property/secondary-interior.webp",
     commercial: "/brand/property/commercial.webp",
   },
+  deals: {
+    alternative: "/brand/deals/alternative-deal.webp",
+    documents: "/brand/deals/document-review.webp",
+  },
 } as const;
 
 /** Next does not prefix unoptimized image URLs with the Pages base path. */

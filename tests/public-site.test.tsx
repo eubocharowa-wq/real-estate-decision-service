@@ -273,6 +273,16 @@ describe("public content pages", () => {
       document.querySelector('img[src="/brand/experts/legal.webp"]'),
     ).not.toBeNull();
     expect(
+      container.querySelector('img[src="/brand/deals/alternative-deal.webp"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('img[src="/brand/deals/document-review.webp"]'),
+    ).not.toBeNull();
+    expect(container.innerHTML).not.toContain(
+      "/brand/property/secondary-interior.webp",
+    );
+    expect(container.innerHTML).not.toContain("/brand/property-check.webp");
+    expect(
       screen.getByRole("link", { name: "Проверка недвижимости" }).getAttribute("href"),
     ).toBe("/property-check");
     expect(screen.queryByText(/ТРЕБУЕТСЯ ТЕКСТ/)).toBeNull();
