@@ -385,7 +385,7 @@ export default function LandPage() {
           <figure className="land-photo">
             <BrandImage
               src={brandAssets.property.land}
-              alt="Тематическая иллюстрация загородного участка. Это не конкретный объект продажи"
+              alt="На солнечной поляне кольями и шнуром размечен контур. Это не конкретный объект продажи"
               width={1200}
               height={900}
               loading="eager"

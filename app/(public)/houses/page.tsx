@@ -370,7 +370,7 @@ export default function HousesPage() {
           <figure className="houses-photo">
             <BrandImage
               src={brandAssets.property.houses}
-              alt="Тематическая иллюстрация готового загородного дома. Это не конкретный объект продажи"
+              alt="Загородный кирпичный дом с крытой террасой и садом. Это не конкретный объект продажи"
               width={1200}
               height={900}
               loading="eager"
@@ -408,7 +408,7 @@ export default function HousesPage() {
           <figure className="houses-photo">
             <BrandImage
               src={brandAssets.property.houseConstruction}
-              alt="Тематическая иллюстрация строящегося дома. Это не конкретный объект продажи"
+              alt="Кирпичный дом на этапе монтажа стропильной системы. Это не конкретный объект продажи"
               width={1200}
               height={900}
               loading="eager"

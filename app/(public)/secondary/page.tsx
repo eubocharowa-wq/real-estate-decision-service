@@ -343,7 +343,7 @@ export default function SecondaryHousingPage() {
           <figure className="secondary-photo">
             <BrandImage
               src={brandAssets.property.secondaryInterior}
-              alt="Тематическая иллюстрация жилого интерьера. Это не объявление конкретной квартиры"
+              alt="Светлая обжитая гостиная с книжной полкой и креслом. Это не объявление конкретной квартиры"
               width={1200}
               height={900}
               loading="eager"

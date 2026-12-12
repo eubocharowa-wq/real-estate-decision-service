@@ -360,7 +360,7 @@ export default function ExpertReviewPage() {
           <figure className="houses-photo">
             <BrandImage
               src={brandAssets.deals.alternative}
-              alt="Тематическая иллюстрация двух жилых домов, связанных двором. Это не конкретная сделка"
+              alt="Дорожка через двор соединяет входы в старый и современный дома. Это не конкретная сделка"
               width={1600}
               height={1200}
             />
@@ -438,7 +438,7 @@ export default function ExpertReviewPage() {
           <figure className="houses-photo">
             <BrandImage
               src={brandAssets.deals.documents}
-              alt="Тематическая иллюстрация рабочего стола с документами и планом квартиры. Это не конкретная сделка"
+              alt="На одном фасаде видны остеклённый и открытые балконы. Это не конкретная сделка"
               width={1600}
               height={1200}
             />

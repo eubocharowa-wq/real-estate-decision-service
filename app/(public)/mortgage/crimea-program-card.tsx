@@ -4,7 +4,12 @@ import {
   CRIMEA_SBER_PROGRAM,
   crimeaSubsidyOpen,
 } from "../../../src/mortgage-calculator/calculate";
+import {
+  brandAssets,
+  illustrationCaption,
+} from "../../../src/site-content/brand-assets";
 import { publicProfile } from "../../../src/site-content/public-profile";
+import { BrandImage } from "../brand-media";
 
 const sources = [
   {
@@ -30,6 +35,15 @@ export function CrimeaProgramCard({ today }: { today?: Date }) {
   return (
     <article className="mortgage-program-card">
       <h3>{CRIMEA_SBER_PROGRAM.title}</h3>
+      <figure className="mortgage-program-photo">
+        <BrandImage
+          src={brandAssets.mortgageCrimea}
+          alt="Светлый жилой дом с балконами среди сосен на склоне у моря. Это не конкретный объект"
+          width={1200}
+          height={900}
+        />
+        <figcaption>{illustrationCaption}</figcaption>
+      </figure>
       <dl>
         <div>
           <dt>Ставка на льготный период</dt>

@@ -276,10 +276,10 @@ describe("public content pages", () => {
       document.querySelector('img[src="/brand/experts/legal.webp"]'),
     ).not.toBeNull();
     expect(
-      container.querySelector('img[src="/brand/deals/alternative-deal.webp"]'),
+      container.querySelector('img[src="/brand/mkt-11c/expert-review-linked-homes.webp"]'),
     ).not.toBeNull();
     expect(
-      container.querySelector('img[src="/brand/deals/document-review.webp"]'),
+      container.querySelector('img[src="/brand/mkt-11c/expert-review-document-review.webp"]'),
     ).not.toBeNull();
     expect(container.innerHTML).not.toContain(
       "/brand/property/secondary-interior.webp",
@@ -551,7 +551,7 @@ describe("public content pages", () => {
         .getAttribute("href"),
     ).toBe("/mortgage");
     expect(
-      container.querySelector('img[src="/brand/new-buildings.webp"]'),
+      container.querySelector('img[src="/brand/mkt-11c/newbuild-life.webp"]'),
     ).not.toBeNull();
     expect(screen.getByText(/не фотография конкретного объекта/)).toBeDefined();
     expect(newBuildingsMetadata.robots).toEqual({
@@ -618,7 +618,7 @@ describe("public content pages", () => {
     ).toBe("/mortgage");
     expect(
       container.querySelector(
-        'img[src="/brand/property/secondary-interior.webp"]',
+        'img[src="/brand/mkt-11c/secondary-life.webp"]',
       ),
     ).not.toBeNull();
     expect(
@@ -679,11 +679,11 @@ describe("public content pages", () => {
         .getAttribute("href"),
     ).toBe("/mortgage");
     expect(
-      container.querySelector('img[src="/brand/property/houses.webp"]'),
+      container.querySelector('img[src="/brand/mkt-11c/houses-life.webp"]'),
     ).not.toBeNull();
     expect(
       container.querySelector(
-        'img[src="/brand/property/house-construction.webp"]',
+        'img[src="/brand/mkt-11c/houses-construction.webp"]',
       ),
     ).not.toBeNull();
     expect(
@@ -750,7 +750,7 @@ describe("public content pages", () => {
         .getAttribute("href"),
     ).toBe("/mortgage");
     expect(
-      container.querySelector('img[src="/brand/property/land.webp"]'),
+      container.querySelector('img[src="/brand/mkt-11c/land-house-site.webp"]'),
     ).not.toBeNull();
     expect(
       container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
@@ -813,7 +813,7 @@ describe("public content pages", () => {
       );
     }
     expect(
-      container.querySelector('img[src="/brand/mortgage.webp"]'),
+      container.querySelector('img[src="/brand/mkt-11c/mortgage-household-budget.webp"]'),
     ).not.toBeNull();
     expect(
       container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
@@ -990,18 +990,22 @@ describe("public content pages", () => {
       ),
     ).not.toBeNull();
     expect(container.innerHTML).toContain(
-      "/brand/property-check/new-building.webp",
+      "/brand/mkt-11c/property-check-new-build.webp",
     );
     expect(container.innerHTML).toContain(
-      "/brand/property-check/secondary.webp",
-    );
-    expect(container.innerHTML).toContain("/brand/property-check/house.webp");
-    expect(container.innerHTML).toContain("/brand/property-check/land.webp");
-    expect(container.innerHTML).toContain(
-      "/brand/property-check/commercial.webp",
+      "/brand/mkt-11c/property-check-resale.webp",
     );
     expect(container.innerHTML).toContain(
-      "/brand/property-check/investment.webp",
+      "/brand/mkt-11c/property-check-roof.webp",
+    );
+    expect(container.innerHTML).toContain(
+      "/brand/mkt-11c/property-check-boundary.webp",
+    );
+    expect(container.innerHTML).toContain(
+      "/brand/mkt-11c/property-check-commercial.webp",
+    );
+    expect(container.innerHTML).toContain(
+      "/brand/mkt-11c/property-check-site-progress.webp",
     );
     for (const sale of [
       "/brand/new-buildings.webp",

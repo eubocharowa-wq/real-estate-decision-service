@@ -337,7 +337,7 @@ export default function NewBuildingsGuidePage() {
           <figure className="buildings-photo">
             <BrandImage
               src={brandAssets.newBuildings}
-              alt="Тематическая иллюстрация двора жилого комплекса. Это не конкретный объект продажи"
+              alt="Пешеходная дорожка в зелёном дворе возле входа в жилой дом. Это не конкретный объект продажи"
               width={1600}
               height={1200}
               loading="eager"

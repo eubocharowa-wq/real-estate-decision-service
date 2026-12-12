@@ -411,7 +411,7 @@ export default function MortgagePage() {
           <figure className="mortgage-photo">
             <BrandImage
               src={brandAssets.mortgage}
-              alt="Тематическая иллюстрация документов по покупке жилья. Это не расчёт конкретного кредита"
+              alt="Ланч-боксы и зелень на подоконнике кухни с видом на соседний дом. Это не расчёт конкретного кредита"
               width={1600}
               height={1200}
               loading="eager"

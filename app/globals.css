@@ -7167,6 +7167,22 @@ fieldset {
   color: #17263b;
 }
 
+.mortgage-program-photo {
+  margin: 0;
+}
+
+.mortgage-program-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+}
+
+.mortgage-program-photo figcaption {
+  margin-top: 0.35rem;
+  color: rgb(23 38 59 / 68%);
+  font-size: 0.78rem;
+}
+
 .mortgage-program-card dl {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
