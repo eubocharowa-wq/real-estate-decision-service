@@ -5,7 +5,7 @@ export const brandAssets = {
   portrait: "/brand/elena-portrait.webp",
   newBuildings: "/brand/mkt-11c/newbuild-life.webp",
   secondary: "/brand/secondary.webp",
-  mortgage: "/brand/mkt-11c/mortgage-household-budget.webp",
+  mortgage: "/brand/mkt-11c/mortgage-result.webp",
   mortgageCrimea: "/brand/mkt-11c/mortgage-crimea.webp",
   investment: "/brand/mkt-11c/investments-development-site.webp",
   newBuildingsCover: "/brand/new-buildings-cover.webp",

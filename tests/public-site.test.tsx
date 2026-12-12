@@ -3,7 +3,13 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({
@@ -276,10 +282,14 @@ describe("public content pages", () => {
       document.querySelector('img[src="/brand/experts/legal.webp"]'),
     ).not.toBeNull();
     expect(
-      container.querySelector('img[src="/brand/mkt-11c/expert-review-linked-homes.webp"]'),
+      container.querySelector(
+        'img[src="/brand/mkt-11c/expert-review-linked-homes.webp"]',
+      ),
     ).not.toBeNull();
     expect(
-      container.querySelector('img[src="/brand/mkt-11c/expert-review-document-review.webp"]'),
+      container.querySelector(
+        'img[src="/brand/mkt-11c/expert-review-document-review.webp"]',
+      ),
     ).not.toBeNull();
     expect(container.innerHTML).not.toContain(
       "/brand/property/secondary-interior.webp",
@@ -617,9 +627,7 @@ describe("public content pages", () => {
         .getAttribute("href"),
     ).toBe("/mortgage");
     expect(
-      container.querySelector(
-        'img[src="/brand/mkt-11c/secondary-life.webp"]',
-      ),
+      container.querySelector('img[src="/brand/mkt-11c/secondary-life.webp"]'),
     ).not.toBeNull();
     expect(
       container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
@@ -813,13 +821,38 @@ describe("public content pages", () => {
       );
     }
     expect(
-      container.querySelector('img[src="/brand/mkt-11c/mortgage-household-budget.webp"]'),
+      container.querySelector('img[src="/brand/mkt-11c/mortgage-result.webp"]'),
     ).not.toBeNull();
     expect(
       container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
     ).toBe("/brand/experts/mortgage.webp");
     expect(mortgageMetadata.robots).toEqual({ index: false, follow: false });
     expect(mortgageMetadata.title).toBe("Ипотека — Основание");
+  });
+
+  it("opens national mortgage guidance and keeps the regional offer secondary", () => {
+    const { container } = render(<MortgagePage />);
+    const programs = container.querySelector("#programs");
+    const disclosures = programs?.querySelectorAll("details");
+    expect(disclosures).toHaveLength(4);
+    expect(disclosures?.[0].open).toBe(true);
+    expect(disclosures?.[1].open).toBe(false);
+    expect(disclosures?.[3].open).toBe(false);
+
+    fireEvent.click(
+      within(programs as HTMLElement).getByText("Рыночная ипотека"),
+    );
+    expect(disclosures?.[1].open).toBe(true);
+    fireEvent.click(
+      within(programs as HTMLElement).getByText(
+        "Другие программы и способы финансирования",
+      ),
+    );
+    expect(disclosures?.[2].open).toBe(true);
+    expect(
+      within(disclosures?.[2] as HTMLElement).getByText("ИТ-ипотека"),
+    ).toBeDefined();
+    expect(disclosures?.[3].open).toBe(false);
   });
 
   it("uses Elena's approved portraits for each expert direction", () => {
