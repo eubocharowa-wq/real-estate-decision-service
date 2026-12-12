@@ -517,18 +517,33 @@ describe("public content pages", () => {
     expect(screen.queryByRole("textbox")).toBeNull();
   });
 
-  it("describes new buildings without a catalogue or a geographic limit", () => {
+  it("starts new-building choice with buyer goals and keeps a direct expert path", () => {
     const { container } = render(<NewBuildingsGuidePage />);
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Новостройки. Выбор начинается не с квартиры.",
+        name: "Сначала цель покупки. Потом — новостройка.",
       }),
     ).toBeDefined();
     expect(screen.queryByText(/Гид по новостройкам/)).toBeNull();
     expect(screen.queryByText(/Публичный каталог/)).toBeNull();
-    expect(screen.getByText(/в Туле и Тульской области/)).toBeDefined();
-    expect(screen.getByText(/покупку в другом регионе/)).toBeDefined();
+    expect(
+      screen.getByText(/Тула и Тульская область — первый регион/),
+    ).toBeDefined();
+    expect(screen.getByText(/Другой город тоже обсудим/)).toBeDefined();
+    expect(
+      screen.getByRole("heading", { name: "Для чего вы покупаете?" }),
+    ).toBeDefined();
+    expect(
+      screen.getByRole("heading", { name: "Теперь — рамки выбора" }),
+    ).toBeDefined();
+    expect(
+      screen.getByRole("heading", { name: "Сдавать в аренду" }),
+    ).toBeDefined();
+    expect(screen.getByRole("heading", { name: "Перепродать" })).toBeDefined();
+    expect(container.innerHTML.indexOf('id="goals"')).toBeLessThan(
+      container.innerHTML.indexOf('id="criteria"'),
+    );
     expect(
       screen.getByText(/Объём, срок и стоимость согласуем до начала/),
     ).toBeDefined();
@@ -547,7 +562,7 @@ describe("public content pages", () => {
     expect(container.innerHTML).not.toContain('href="/selection"');
     expect(
       screen
-        .getByRole("link", { name: "Помогите мне выбрать новостройку" })
+        .getByRole("link", { name: "Обсудить мою задачу" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
     expect(
@@ -563,7 +578,10 @@ describe("public content pages", () => {
     expect(
       container.querySelector('img[src="/brand/mkt-11c/newbuild-life.webp"]'),
     ).not.toBeNull();
-    expect(screen.getByText(/не фотография конкретного объекта/)).toBeDefined();
+    expect(
+      container.querySelector('img[src="/brand/mkt-11c/newbuild-checks.webp"]'),
+    ).not.toBeNull();
+    expect(screen.getAllByText(/не фотография конкретного объекта/)).toHaveLength(2);
     expect(newBuildingsMetadata.robots).toEqual({
       index: false,
       follow: false,

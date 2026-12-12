@@ -5229,6 +5229,11 @@ fieldset {
   color: #d4b576;
 }
 
+.commercial-shell .buildings-facts .buildings-hero-scope {
+  margin-top: 0.85rem;
+  color: #d4b576;
+}
+
 .buildings-band {
   padding: 2.75rem 0;
   scroll-margin-top: 1rem;
@@ -5298,7 +5303,9 @@ fieldset {
 }
 
 .buildings-situation-grid,
-.buildings-check-grid {
+.buildings-check-grid,
+.buildings-criteria-grid,
+.buildings-detail-grid {
   display: grid;
   gap: 0.85rem;
   margin: 0;
@@ -5313,6 +5320,34 @@ fieldset {
 .buildings-check-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 1.2rem;
+}
+
+.buildings-criteria-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.2rem;
+}
+
+.buildings-detail-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.2rem;
+}
+
+.buildings-check-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(17rem, 0.75fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.buildings-goal-note,
+.buildings-limit {
+  max-width: 45rem;
+  margin: 1rem 0 0;
+  line-height: 1.5;
+}
+
+.buildings-limit {
+  font-size: 0.88rem;
 }
 
 .buildings-situation,
@@ -5509,6 +5544,14 @@ fieldset {
   align-items: start;
 }
 
+.buildings-mortgage-note {
+  max-width: 30rem;
+  margin: 0;
+  border-left: 2px solid #d4b576;
+  padding: 0.2rem 0 0.2rem 1rem;
+  line-height: 1.55;
+}
+
 .buildings-region,
 .buildings-region p {
   max-width: 52rem;
@@ -5525,10 +5568,17 @@ fieldset {
   text-underline-offset: 0.18rem;
 }
 
+.commercial-shell .buildings-band-deep a.buildings-card-link {
+  color: #d4b576;
+}
+
 @media (max-width: 800px) {
   .buildings-hero,
   .buildings-situation-grid,
   .buildings-check-grid,
+  .buildings-criteria-grid,
+  .buildings-detail-grid,
+  .buildings-check-layout,
   .buildings-split {
     grid-template-columns: 1fr;
   }
@@ -5626,14 +5676,17 @@ fieldset {
   }
 
   .buildings-situation-grid,
-  .buildings-check-grid {
+  .buildings-check-grid,
+  .buildings-criteria-grid,
+  .buildings-detail-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (min-width: 801px) and (max-width: 1099px) {
   .buildings-situation-grid,
-  .buildings-check-grid {
+  .buildings-check-grid,
+  .buildings-criteria-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
