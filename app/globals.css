@@ -7248,6 +7248,40 @@ fieldset {
   font-size: 0.85rem;
 }
 
+.mortgage-family-table {
+  width: min(100%, 40rem);
+  margin: 0.85rem 0 1.1rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.mortgage-family-table caption {
+  margin-bottom: 0.45rem;
+  font-weight: 750;
+  text-align: left;
+}
+
+.mortgage-family-table th,
+.mortgage-family-table td {
+  padding: 0.45rem 0.55rem;
+  border-bottom: 1px solid rgb(16 35 55 / 15%);
+}
+
+.mortgage-family-table thead th {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  .mortgage-family-table {
+    font-size: 0.88rem;
+  }
+
+  .mortgage-family-table th,
+  .mortgage-family-table td {
+    padding: 0.4rem 0.25rem;
+  }
+}
+
 .mortgage-program-options section + section {
   margin-top: 1rem;
 }

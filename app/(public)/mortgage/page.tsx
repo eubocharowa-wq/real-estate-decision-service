@@ -71,6 +71,14 @@ const situations = [
   },
 ] as const;
 
+const familyMortgageTula = [
+  { children: "1 ребёнок", rate: "10%", limit: "6 млн ₽" },
+  { children: "2 ребёнка", rate: "8%", limit: "8 млн ₽" },
+  { children: "3 ребёнка", rate: "6%", limit: "10 млн ₽" },
+  { children: "4 ребёнка", rate: "4%", limit: "10 млн ₽" },
+  { children: "5 и более", rate: "2%", limit: "10 млн ₽" },
+] as const;
+
 const checks = [
   {
     title: "Первоначальный взнос",
@@ -336,28 +344,58 @@ export default function MortgagePage() {
               </summary>
               <div className="mortgage-program-content">
                 <p>
-                  Сначала выясняем, подходит ли семья под условия программы.
-                  Проверяем возраст и число детей, прежние льготные кредиты и
-                  регион покупки.
+                  Для семей с ребёнком младше 7 лет условия зависят от числа
+                  детей и региона покупки. Возраст проверяют на дату заключения
+                  договора.
+                </p>
+                <table className="mortgage-family-table">
+                  <caption>
+                    Покупка жилья в Тульской области. Новые договоры с 1 октября
+                    2026 года.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Дети в семье</th>
+                      <th scope="col">Ставка</th>
+                      <th scope="col">Лимит кредита</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {familyMortgageTula.map((row) => (
+                      <tr key={row.children}>
+                        <th scope="row">{row.children}</th>
+                        <td>{row.rate}</td>
+                        <td>{row.limit}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p>
+                  Для семьи с ребёнком с инвалидностью действуют отдельные
+                  условия. При строительстве дома ставка составляет 6% при
+                  соблюдении требований программы.
                 </p>
                 <p>
-                  Затем смотрим выбранный объект: новостройку, готовое жильё у
-                  застройщика или строительство дома. Для каждого варианта свои
-                  требования к документам и сделке.
-                </p>
-                <p>
-                  С 1 октября 2026 года ставка и лимит кредита при покупке жилья
-                  зависят от числа детей и региона. У строительства дома свои
-                  условия. Одобрение и окончательные параметры определяет банк.
+                  Льготная ставка субсидируется до 15 лет. Срок кредита может
+                  быть больше. Проверяем объект, предыдущие льготные кредиты и
+                  условия банка перед заявкой.
                 </p>
                 <p className="mortgage-program-note">
                   Сверено 12.12.2026 по{" "}
+                  <a
+                    href="https://epp.genproc.gov.ru/ru/proc_urfo/activity/legal-education/explain/e8667667/"
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    разъяснению ставок и лимитов
+                  </a>
+                  {" и "}
                   <a
                     href="https://xn--90aivcdt6dxbc.xn--p1ai/articles/questions/social-protection/sotsialnye_vyplaty/kak-s-1-oktyabrya-rabotaet-programma-semeynaya-ipoteka-/"
                     rel="noreferrer"
                     target="_blank"
                   >
-                    разъяснению условий семейной ипотеки
+                    ответам о семейной ипотеке
                   </a>
                   . Перед заявкой сверяем правила и предложение банка повторно.
                 </p>

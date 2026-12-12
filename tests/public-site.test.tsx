@@ -838,6 +838,9 @@ describe("public content pages", () => {
     expect(disclosures?.[0].open).toBe(true);
     expect(disclosures?.[1].open).toBe(false);
     expect(disclosures?.[3].open).toBe(false);
+    expect(
+      within(disclosures?.[0] as HTMLElement).getAllByRole("row"),
+    ).toHaveLength(6);
 
     fireEvent.click(
       within(programs as HTMLElement).getByText("Рыночная ипотека"),
