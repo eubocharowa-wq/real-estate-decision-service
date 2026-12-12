@@ -95,7 +95,7 @@ const propertyDirections = [
     image: brandAssets.serviceScenes.houses,
     width: 1152,
     height: 864,
-    alt: "Тематическая иллюстрация осмотра загородного дома перед покупкой. Это не конкретный объект продажи",
+    alt: "Тематическая иллюстрация загородного дома с подъездом. Это не конкретный объект продажи",
   },
   {
     title: "Земельные участки",
@@ -339,7 +339,10 @@ export default function ServicesPage() {
                       <p key={paragraph}>{paragraph}</p>
                     ))}
                     <p className="services-card-action">
-                      <Link className="services-card-link" href={direction.href}>
+                      <Link
+                        className="services-card-link"
+                        href={direction.href}
+                      >
                         {direction.action}
                       </Link>
                     </p>

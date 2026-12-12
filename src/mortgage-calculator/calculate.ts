@@ -49,8 +49,7 @@ export type MortgageScenario = {
 };
 
 export type MortgageCalculation =
-  | { ok: true; scenario: MortgageScenario }
-  | { ok: false; message: string };
+  { ok: true; scenario: MortgageScenario } | { ok: false; message: string };
 
 export type ScenarioDifference = {
   downPaymentAmount: number;
@@ -154,7 +153,10 @@ export function calculateMortgage(
       additionalExpenses,
     ].every((value) => finite(value) && value >= 0)
   ) {
-    return { ok: false, message: "Расчёт не может быть выполнен для этих значений." };
+    return {
+      ok: false,
+      message: "Расчёт не может быть выполнен для этих значений.",
+    };
   }
 
   return {
@@ -181,6 +183,116 @@ export function calculateMortgage(
   };
 }
 
+/**
+ * Sber regional mortgage for Crimea and Sevastopol, checked 12.12.2026.
+ * The 8% figure is the subsidised rate for up to 15 years, not a 30-year rate.
+ */
+export const CRIMEA_SBER_PROGRAM = {
+  title: "Региональная ипотека Сбера · Крым и Севастополь",
+  annualRatePercent: 8,
+  loanAmount: { min: 300_000, max: 8_000_000 },
+  downPaymentMinPercent: 20.1,
+  subsidyYears: 15,
+  checkedOn: "2026-12-12",
+  contractDeadline: "2027-04-30",
+  pricePerSquareMeterMax: 350_000,
+  examplePropertyPrice: 6_000_000,
+} as const;
+
+const crimeaDeadline = Date.parse("2027-04-30T23:59:59+03:00");
+
+/** The subsidised offer stays available through the published contract deadline. */
+export function crimeaSubsidyOpen(today: Date = new Date()): boolean {
+  return today.getTime() <= crimeaDeadline;
+}
+
+export function crimeaExampleInput(): MortgageScenarioInput {
+  const propertyPrice = CRIMEA_SBER_PROGRAM.examplePropertyPrice;
+  return {
+    propertyPrice,
+    downPaymentAmount: roundRubles(
+      downPaymentAmountFromPercent(
+        propertyPrice,
+        CRIMEA_SBER_PROGRAM.downPaymentMinPercent,
+      ),
+    ),
+    annualRatePercent: CRIMEA_SBER_PROGRAM.annualRatePercent,
+    termYears: CRIMEA_SBER_PROGRAM.subsidyYears,
+    oneTimeExpenses: 0,
+    annualInsurance: 0,
+  };
+}
+
+function rubles(value: number): string {
+  return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(
+    roundRubles(value),
+  );
+}
+
+/** Program annuity. A failed check returns no scenario, so a previous result is not reused. */
+export function calculateCrimeaProgram(
+  input: MortgageScenarioInput,
+): MortgageCalculation {
+  const {
+    propertyPrice,
+    downPaymentAmount,
+    termYears,
+    oneTimeExpenses,
+    annualInsurance,
+  } = input;
+
+  if (
+    !finite(propertyPrice) ||
+    !finite(downPaymentAmount) ||
+    !finite(termYears) ||
+    !finite(oneTimeExpenses) ||
+    !finite(annualInsurance)
+  ) {
+    return { ok: false, message: "Введите числа в допустимых пределах." };
+  }
+
+  if (termYears > CRIMEA_SBER_PROGRAM.subsidyYears) {
+    return {
+      ok: false,
+      message:
+        "Льготную ставку 8% можно рассчитать только на срок до 15 лет. Государственное субсидирование действует до 15 лет с даты договора. Ставка после этого срока определяется договором, поэтому платёж на больший срок под 8% здесь не показывается.",
+    };
+  }
+
+  const priced = calculateMortgage({
+    ...input,
+    annualRatePercent: CRIMEA_SBER_PROGRAM.annualRatePercent,
+  });
+  if (!priced.ok) return priced;
+
+  const percent = downPaymentPercentFromAmount(
+    propertyPrice,
+    downPaymentAmount,
+  );
+  if (!(percent >= CRIMEA_SBER_PROGRAM.downPaymentMinPercent - 1e-6)) {
+    return {
+      ok: false,
+      message: `Первоначальный взнос ${percent.toFixed(4).replace(".", ",")}% ниже минимума программы 20,1%. Доля проверяется до округления на экране.`,
+    };
+  }
+
+  const loanAmount = priced.scenario.loanAmount;
+  if (loanAmount < CRIMEA_SBER_PROGRAM.loanAmount.min) {
+    return {
+      ok: false,
+      message: `Сумма кредита ${rubles(loanAmount)} ₽ ниже минимума программы 300 000 ₽.`,
+    };
+  }
+  if (loanAmount > CRIMEA_SBER_PROGRAM.loanAmount.max) {
+    return {
+      ok: false,
+      message: `Сумма кредита ${rubles(loanAmount)} ₽ выше предела программы 8 000 000 ₽.`,
+    };
+  }
+
+  return priced;
+}
+
 /** Numeric difference of the second scenario minus the first. Neither is preferred. */
 export function compareMortgageScenarios(
   first: MortgageScenario,
@@ -190,8 +302,7 @@ export function compareMortgageScenarios(
     downPaymentAmount: second.downPaymentAmount - first.downPaymentAmount,
     loanAmount: second.loanAmount - first.loanAmount,
     months: second.months - first.months,
-    annualRatePercent:
-      (second.monthlyRate - first.monthlyRate) * 12 * 100,
+    annualRatePercent: (second.monthlyRate - first.monthlyRate) * 12 * 100,
     monthlyPayment: second.monthlyPayment - first.monthlyPayment,
     totalInterest: second.totalInterest - first.totalInterest,
     totalAcquisitionCost:

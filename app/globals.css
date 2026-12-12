@@ -3102,12 +3102,12 @@ fieldset {
   order: 2;
   display: flex;
   flex: 1 1 auto;
-  flex-wrap: wrap;
-  gap: 0.45rem 0.9rem;
+  flex-wrap: nowrap;
+  gap: 0.35rem 0.7rem;
   align-items: center;
   justify-content: flex-end;
   margin-left: auto;
-  font-size: 0.92rem;
+  font-size: 0.84rem;
 }
 
 .site-nav a {
@@ -3116,8 +3116,34 @@ fieldset {
   text-decoration: none;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-menu a:hover,
+.site-nav-group summary:hover {
   color: #d4b576;
+  text-decoration: none;
+}
+
+.site-nav a:focus-visible,
+.site-menu a:focus-visible,
+.site-nav-group summary:focus-visible,
+.site-menu summary:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  text-decoration: none;
+}
+
+.site-nav a[aria-current="page"],
+.site-menu a[aria-current="page"],
+.site-nav-group summary.is-current {
+  color: #d4b576;
+  text-decoration: underline;
+  text-underline-offset: 0.22rem;
+}
+
+.site-nav a[aria-current="page"]:focus-visible,
+.site-menu a[aria-current="page"]:focus-visible,
+.site-nav-group summary.is-current:focus-visible {
+  outline-color: #d4b576;
 }
 
 .site-nav-group {
@@ -3398,6 +3424,7 @@ fieldset {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+  min-width: 0;
   border-top: 1px solid var(--line);
   padding: 0.7rem 0;
 }
@@ -3418,8 +3445,33 @@ fieldset {
 
 .contact-details dd {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   text-align: right;
   font-weight: 750;
+}
+
+@media (min-width: 1181px) {
+  .site-header-inner {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (min-width: 1181px) and (max-width: 1500px) {
+  .site-identity-descriptor {
+    display: none;
+  }
+
+  .site-nav {
+    gap: 0.25rem 0.42rem;
+    font-size: 0.76rem;
+  }
+
+  .site-header-cta {
+    margin-left: 0.4rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.8rem;
+  }
 }
 
 @media (max-width: 1180px) {
@@ -7102,6 +7154,51 @@ fieldset {
 .mortgage-check-grid {
   grid-template-columns: 1fr 1fr;
   margin-top: 1.2rem;
+}
+
+.mortgage-program-card {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+  border: 1px solid rgb(212 181 118 / 55%);
+  border-radius: 0.9rem;
+  background: #ffffff;
+  padding: 1.1rem 1.15rem 1.2rem;
+  color: #17263b;
+}
+
+.mortgage-program-card dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.mortgage-program-card dt {
+  color: rgb(23 38 59 / 68%);
+  font-size: 0.78rem;
+}
+
+.mortgage-program-card dd {
+  margin: 0.2rem 0 0;
+  font-weight: 750;
+}
+
+.mortgage-program-card p,
+.mortgage-program-card li,
+.mortgage-program-card a {
+  color: #17263b;
+}
+
+.mortgage-program-sources {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 800px) {
+  .mortgage-program-card dl {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .mortgage-situation,

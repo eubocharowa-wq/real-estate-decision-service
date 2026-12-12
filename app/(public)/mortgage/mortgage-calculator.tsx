@@ -1,16 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import {
+  CRIMEA_SBER_PROGRAM,
   EXAMPLE_MORTGAGE_INPUT,
   MORTGAGE_LIMITS,
+  calculateCrimeaProgram,
   calculateMortgage,
   compareMortgageScenarios,
+  crimeaExampleInput,
   downPaymentAmountFromPercent,
   downPaymentPercentFromAmount,
   roundRubles,
+  type MortgageCalculation,
   type MortgageScenario,
   type MortgageScenarioInput,
 } from "../../../src/mortgage-calculator/calculate";
@@ -24,6 +28,19 @@ type Draft = {
   termYears: string;
   oneTimeExpenses: string;
   annualInsurance: string;
+};
+
+const programDraft = (): Draft => {
+  const input = crimeaExampleInput();
+  return {
+    propertyPrice: String(input.propertyPrice),
+    downPaymentAmount: String(roundRubles(input.downPaymentAmount)),
+    downPaymentPercent: String(CRIMEA_SBER_PROGRAM.downPaymentMinPercent),
+    annualRatePercent: String(CRIMEA_SBER_PROGRAM.annualRatePercent),
+    termYears: String(CRIMEA_SBER_PROGRAM.subsidyYears),
+    oneTimeExpenses: "0",
+    annualInsurance: "0",
+  };
 };
 
 const exampleDraft = (): Draft => ({
@@ -123,10 +140,14 @@ function Field({
 function ScenarioFields({
   draft,
   idPrefix,
+  lockRate = false,
+  downPaymentStep = 1,
   onChange,
 }: {
   draft: Draft;
   idPrefix: string;
+  lockRate?: boolean;
+  downPaymentStep?: number;
   onChange: (draft: Draft) => void;
 }) {
   const price = readNumber(draft.propertyPrice);
@@ -148,7 +169,9 @@ function ScenarioFields({
           const percent = readNumber(draft.downPaymentPercent);
           const nextAmount =
             Number.isFinite(nextPrice) && Number.isFinite(percent)
-              ? String(Math.round(downPaymentAmountFromPercent(nextPrice, percent)))
+              ? String(
+                  Math.round(downPaymentAmountFromPercent(nextPrice, percent)),
+                )
               : draft.downPaymentAmount;
           set({ propertyPrice, downPaymentAmount: nextAmount });
         }}
@@ -176,7 +199,7 @@ function ScenarioFields({
         max={100}
         min={0}
         slider
-        step={1}
+        step={downPaymentStep}
         suffix="%"
         value={draft.downPaymentPercent}
         onChange={(downPaymentPercent) => {
@@ -197,8 +220,17 @@ function ScenarioFields({
         step={0.1}
         suffix="%"
         value={draft.annualRatePercent}
-        onChange={(annualRatePercent) => set({ annualRatePercent })}
+        onChange={(annualRatePercent) => {
+          if (!lockRate) set({ annualRatePercent });
+        }}
       />
+      {lockRate ? (
+        <p className="mortgage-calc-note">
+          Ставка программы зафиксирована:{" "}
+          {CRIMEA_SBER_PROGRAM.annualRatePercent}% на срок до{" "}
+          {CRIMEA_SBER_PROGRAM.subsidyYears} лет.
+        </p>
+      ) : null}
       <Field
         id={`${idPrefix}-term`}
         label="Срок кредитования"
@@ -240,7 +272,10 @@ function ResultList({ scenario }: { scenario: MortgageScenario }) {
     ["Первоначальный взнос", formatRubles(scenario.downPaymentAmount)],
     ["Сумма кредита", formatRubles(scenario.loanAmount)],
     ["Сумма процентов за весь срок", formatRubles(scenario.totalInterest)],
-    ["Сумма всех платежей по кредиту", formatRubles(scenario.totalLoanPayments)],
+    [
+      "Сумма всех платежей по кредиту",
+      formatRubles(scenario.totalLoanPayments),
+    ],
     ["Дополнительные расходы", formatRubles(scenario.additionalExpenses)],
     [
       "Общие расчётные расходы на приобретение",
@@ -304,20 +339,38 @@ function ScenarioPanel({
   draft,
   idPrefix,
   split,
+  lockRate = false,
+  downPaymentStep = 1,
+  calculate = calculateMortgage,
   onChange,
 }: {
   title: string;
   draft: Draft;
   idPrefix: string;
   split: boolean;
+  lockRate?: boolean;
+  downPaymentStep?: number;
+  calculate?: (input: MortgageScenarioInput) => MortgageCalculation;
   onChange: (draft: Draft) => void;
 }) {
-  const calculation = calculateMortgage(toInput(draft));
+  const calculation = calculate(toInput(draft));
   return (
-    <article className={split ? "mortgage-calc-panel mortgage-calc-split" : "mortgage-calc-panel"}>
+    <article
+      className={
+        split
+          ? "mortgage-calc-panel mortgage-calc-split"
+          : "mortgage-calc-panel"
+      }
+    >
       <div>
         <h3>{title}</h3>
-        <ScenarioFields draft={draft} idPrefix={idPrefix} onChange={onChange} />
+        <ScenarioFields
+          downPaymentStep={downPaymentStep}
+          draft={draft}
+          idPrefix={idPrefix}
+          lockRate={lockRate}
+          onChange={onChange}
+        />
       </div>
       <div>
         {calculation.ok ? (
@@ -336,9 +389,24 @@ function ScenarioPanel({
 }
 
 export function MortgageCalculator() {
+  const [programMode, setProgramMode] = useState(false);
   const [current, setCurrent] = useState<Draft>(exampleDraft);
   const [alternative, setAlternative] = useState<Draft | null>(null);
-  const currentCalculation = calculateMortgage(toInput(current));
+
+  useEffect(() => {
+    const openProgram = () => {
+      setProgramMode(true);
+      setCurrent(programDraft());
+      setAlternative(null);
+    };
+    window.addEventListener("osnovanie-crimea-program", openProgram);
+    return () =>
+      window.removeEventListener("osnovanie-crimea-program", openProgram);
+  }, []);
+
+  const currentCalculation = (
+    programMode ? calculateCrimeaProgram : calculateMortgage
+  )(toInput(current));
   const alternativeCalculation = alternative
     ? calculateMortgage(toInput(alternative))
     : null;
@@ -365,15 +433,25 @@ export function MortgageCalculator() {
           покупкой недвижимости.
         </p>
         <p className="mortgage-calc-note">
-          Начальные значения — условный пример, а не актуальная банковская
-          программа: 6 млн ₽, взнос 30%, 20 лет, ставка 12%.
+          {programMode
+            ? "Режим программы «Региональная ипотека Сбера · Крым и Севастополь»: ставка 8% считается только на срок до 15 лет. Это предварительный локальный расчёт, не решение банка и не проверка объекта."
+            : "Начальные значения — условный пример, а не актуальная банковская программа: 6 млн ₽, взнос 30%, 20 лет, ставка 12%."}
         </p>
         <div className={alternative ? "mortgage-calc-compare" : undefined}>
           <ScenarioPanel
+            calculate={programMode ? calculateCrimeaProgram : calculateMortgage}
+            downPaymentStep={programMode ? 0.1 : 1}
             draft={current}
             idPrefix="current"
+            lockRate={programMode}
             split={!alternative}
-            title={alternative ? "Первый сценарий" : "Параметры"}
+            title={
+              programMode
+                ? "Программа: льготные 15 лет"
+                : alternative
+                  ? "Первый сценарий"
+                  : "Параметры"
+            }
             onChange={setCurrent}
           />
           {alternative ? (
@@ -381,7 +459,7 @@ export function MortgageCalculator() {
               draft={alternative}
               idPrefix="alternative"
               split={false}
-              title="Второй сценарий"
+              title={programMode ? "Обычный расчёт" : "Второй сценарий"}
               onChange={setAlternative}
             />
           ) : null}
@@ -391,7 +469,9 @@ export function MortgageCalculator() {
             <h3>Разница второго сценария относительно первого</h3>
             <ul>
               <li>Взнос: {formatSignedRubles(difference.downPaymentAmount)}</li>
-              <li>Сумма кредита: {formatSignedRubles(difference.loanAmount)}</li>
+              <li>
+                Сумма кредита: {formatSignedRubles(difference.loanAmount)}
+              </li>
               <li>
                 Срок:{" "}
                 {difference.months === 0
@@ -407,7 +487,8 @@ export function MortgageCalculator() {
               <li>Платёж: {formatSignedRubles(difference.monthlyPayment)}</li>
               <li>Проценты: {formatSignedRubles(difference.totalInterest)}</li>
               <li>
-                Общие расходы: {formatSignedRubles(difference.totalAcquisitionCost)}
+                Общие расходы:{" "}
+                {formatSignedRubles(difference.totalAcquisitionCost)}
               </li>
             </ul>
             <p>
@@ -417,8 +498,8 @@ export function MortgageCalculator() {
           </div>
         ) : null}
         <p className="mortgage-calc-included">
-          В расчёт входят взнос, платежи по кредиту, указанные разовые расходы
-          и страхование за весь срок. Ежемесячный платёж включает только долг и
+          В расчёт входят взнос, платежи по кредиту, указанные разовые расходы и
+          страхование за весь срок. Ежемесячный платёж включает только долг и
           проценты. Это не официальная полная стоимость кредита.
         </p>
         <p>
@@ -430,11 +511,35 @@ export function MortgageCalculator() {
           <button
             className="button button-secondary"
             type="button"
-            onClick={() => setAlternative(alternative ? null : { ...current })}
+            onClick={() =>
+              setAlternative(
+                alternative
+                  ? null
+                  : programMode
+                    ? exampleDraft()
+                    : { ...current },
+              )
+            }
           >
             {alternative ? "Закрыть сравнение" : "Сравнить условия"}
           </button>
-          <Link className="button button-primary" href={publicProfile.contactsHref}>
+          {programMode ? (
+            <button
+              className="button button-secondary"
+              type="button"
+              onClick={() => {
+                setProgramMode(false);
+                setCurrent(exampleDraft());
+                setAlternative(null);
+              }}
+            >
+              Вернуться к обычному расчёту
+            </button>
+          ) : null}
+          <Link
+            className="button button-primary"
+            href={publicProfile.contactsHref}
+          >
             Обсудить условия ипотеки
           </Link>
         </div>

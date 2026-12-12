@@ -10,6 +10,7 @@ import { publicProfile } from "../../../src/site-content/public-profile";
 import { BrandImage } from "../brand-media";
 import { CommunitySubscribe } from "../community-subscribe";
 import { commercialRobots, DirectionContacts } from "../direction-page";
+import { CrimeaProgramCard } from "./crimea-program-card";
 import { MortgageCalculator } from "./mortgage-calculator";
 
 export const metadata: Metadata = {
@@ -361,6 +362,7 @@ export default function MortgagePage() {
             Доступность программ и требования к заёмщикам могут меняться.
             Актуальные условия необходимо проверять перед обращением в банк.
           </p>
+          <CrimeaProgramCard />
           <ul className="mortgage-check-grid">
             {programs.map((item) => (
               <li key={item.title}>
@@ -467,8 +469,8 @@ export default function MortgagePage() {
             ))}
           </ul>
           <p className="mortgage-lead">
-            Одобрение, исправление кредитной истории и обход требований банка
-            не обещаются. Недостоверное подтверждение дохода не используется.
+            Одобрение, исправление кредитной истории и обход требований банка не
+            обещаются. Недостоверное подтверждение дохода не используется.
           </p>
           <Link
             className="button button-primary"

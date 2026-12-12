@@ -6,7 +6,10 @@ import { join } from "node:path";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() }),
+  usePathname: () => "/",
+}));
 vi.mock("next/server", () => ({ connection: vi.fn(async () => undefined) }));
 
 import robots from "../app/robots";
@@ -283,7 +286,9 @@ describe("public content pages", () => {
     );
     expect(container.innerHTML).not.toContain("/brand/property-check.webp");
     expect(
-      screen.getByRole("link", { name: "Проверка недвижимости" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Проверка недвижимости" })
+        .getAttribute("href"),
     ).toBe("/property-check");
     expect(screen.queryByText(/ТРЕБУЕТСЯ ТЕКСТ/)).toBeNull();
     expect(screen.queryByText(/Центр Бизнес|скрининг/)).toBeNull();
@@ -512,12 +517,8 @@ describe("public content pages", () => {
     ).toBeDefined();
     expect(screen.queryByText(/Гид по новостройкам/)).toBeNull();
     expect(screen.queryByText(/Публичный каталог/)).toBeNull();
-    expect(
-      screen.getByText(/в Туле и Тульской области/),
-    ).toBeDefined();
-    expect(
-      screen.getByText(/покупку в другом регионе/),
-    ).toBeDefined();
+    expect(screen.getByText(/в Туле и Тульской области/)).toBeDefined();
+    expect(screen.getByText(/покупку в другом регионе/)).toBeDefined();
     expect(
       screen.getByText(/Объём, срок и стоимость согласуем до начала/),
     ).toBeDefined();
@@ -575,12 +576,18 @@ describe("public content pages", () => {
       }),
     ).toBeDefined();
     expect(
-      screen.getByText(/не является гарантией абсолютной юридической безопасности/),
+      screen.getByText(
+        /не является гарантией абсолютной юридической безопасности/,
+      ),
     ).toBeDefined();
     expect(
-      screen.getByText(/Визуальный осмотр не заменяет техническое обследование/),
+      screen.getByText(
+        /Визуальный осмотр не заменяет техническое обследование/,
+      ),
     ).toBeDefined();
-    expect(screen.getByText(/Срок продажи и цена не гарантируются/)).toBeDefined();
+    expect(
+      screen.getByText(/Срок продажи и цена не гарантируются/),
+    ).toBeDefined();
     expect(
       screen.getByText(/Решение об одобрении принимает банк/),
     ).toBeDefined();
@@ -600,10 +607,14 @@ describe("public content pages", () => {
       );
     }
     expect(
-      screen.getByRole("link", { name: "Я уже нашёл квартиру" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Я уже нашёл квартиру" })
+        .getAttribute("href"),
     ).toBe("#chosen");
     expect(
-      screen.getByRole("link", { name: "Подробнее об ипотеке" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Подробнее об ипотеке" })
+        .getAttribute("href"),
     ).toBe("/mortgage");
     expect(
       container.querySelector(
@@ -631,7 +642,9 @@ describe("public content pages", () => {
       ),
     ).toBeDefined();
     expect(
-      screen.getByText(/Технический надзор и инженерные расчёты выполняет профильный специалист/),
+      screen.getByText(
+        /Технический надзор и инженерные расчёты выполняет профильный специалист/,
+      ),
     ).toBeDefined();
     expect(
       screen.getByText(/Решение об одобрении принимает банк/),
@@ -656,10 +669,14 @@ describe("public content pages", () => {
       );
     }
     expect(
-      screen.getByRole("link", { name: "Я уже нашёл дом" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Я уже нашёл дом" })
+        .getAttribute("href"),
     ).toBe("#chosen");
     expect(
-      screen.getByRole("link", { name: "Подробнее об ипотеке" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Подробнее об ипотеке" })
+        .getAttribute("href"),
     ).toBe("/mortgage");
     expect(
       container.querySelector('img[src="/brand/property/houses.webp"]'),
@@ -692,18 +709,14 @@ describe("public content pages", () => {
     expect(
       screen.getByText(/Возможность строительства подтверждают документы/),
     ).toBeDefined();
-    expect(
-      screen.getByText(/доходность не гарантируются/),
-    ).toBeDefined();
+    expect(screen.getByText(/доходность не гарантируются/)).toBeDefined();
     expect(
       screen.getByText(/Окончательное решение об одобрении принимает банк/),
     ).toBeDefined();
     expect(
       screen.getByText(/Первый регион работы — Тула и Тульская область/),
     ).toBeDefined();
-    expect(
-      screen.getByText(/не фотография конкретного объекта/),
-    ).toBeDefined();
+    expect(screen.getByText(/не фотография конкретного объекта/)).toBeDefined();
     expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
     expect(container.innerHTML).not.toContain('href="/selection"');
@@ -717,16 +730,24 @@ describe("public content pages", () => {
       );
     }
     expect(
-      screen.getByRole("link", { name: "Я уже нашёл участок" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Я уже нашёл участок" })
+        .getAttribute("href"),
     ).toBe("#chosen");
     expect(
-      screen.getByRole("link", { name: "Подробнее о домах" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Подробнее о домах" })
+        .getAttribute("href"),
     ).toBe("/houses");
     expect(
-      screen.getByRole("link", { name: "Подробнее об инвестициях" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Подробнее об инвестициях" })
+        .getAttribute("href"),
     ).toBe("/investments");
     expect(
-      screen.getByRole("link", { name: "Подробнее об ипотеке" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Подробнее об ипотеке" })
+        .getAttribute("href"),
     ).toBe("/mortgage");
     expect(
       container.querySelector('img[src="/brand/property/land.webp"]'),
@@ -746,9 +767,7 @@ describe("public content pages", () => {
         name: "Ипотека. Важно не просто получить одобрение, а выбрать подходящие условия.",
       }),
     ).toBeDefined();
-    expect(
-      screen.getByText(/не отдельная ипотечная программа/),
-    ).toBeDefined();
+    expect(screen.getByText(/не отдельная ипотечная программа/)).toBeDefined();
     expect(
       screen.getByText(/Недостоверное подтверждение дохода не используется/),
     ).toBeDefined();
@@ -764,7 +783,9 @@ describe("public content pages", () => {
     expect(container.querySelector("form")).toBeNull();
     expect(screen.getByLabelText("Стоимость недвижимости")).toBeDefined();
     expect(
-      screen.getByRole("link", { name: "Рассчитать ипотеку" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Рассчитать ипотеку" })
+        .getAttribute("href"),
     ).toBe("#calculator");
     expect(container.innerHTML).not.toContain('href="/selection"');
     for (const name of [
@@ -787,7 +808,9 @@ describe("public content pages", () => {
       [/^Дома и строительство/, "/houses"],
       [/^Земельные участки/, "/land"],
     ] as const) {
-      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(href);
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+        href,
+      );
     }
     expect(
       container.querySelector('img[src="/brand/mortgage.webp"]'),
@@ -842,11 +865,7 @@ describe("public content pages", () => {
         "Ипотека. Важно не просто получить одобрение, а выбрать подходящие условия.",
       ],
       [InvestmentsPage, investmentsMetadata, "Инвестиции"],
-      [
-        ServicesPage,
-        servicesMetadata,
-        "Недвижимость. Ипотека. Сделки.",
-      ],
+      [ServicesPage, servicesMetadata, "Недвижимость. Ипотека. Сделки."],
     ] as const;
 
     for (const [Page, metadata, title] of pages) {
@@ -937,7 +956,9 @@ describe("public content pages", () => {
     ).toBe("https://t.me/ELENA_BOCHAROWA");
     render(<MortgagePage />);
     expect(
-      screen.getByText(/Решение о предоставлении кредита, его размере и условиях принимает банк/),
+      screen.getByText(
+        /Решение о предоставлении кредита, его размере и условиях принимает банк/,
+      ),
     ).toBeDefined();
     expect(screen.queryByText(/ещё не выложены/)).toBeNull();
   });
@@ -955,7 +976,9 @@ describe("public content pages", () => {
     expect(screen.getByText("Выездная проверка")).toBeDefined();
     expect(screen.getByText(/не полная проверка/)).toBeDefined();
     expect(screen.getByText(/не разбор чьей-то квартиры/)).toBeDefined();
-    expect(screen.getAllByText(/На этой странице нет тарифа/).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(/На этой странице нет тарифа/).length,
+    ).toBeGreaterThan(0);
     expect(
       screen.getByText("Можно проверить объект без моего присутствия?"),
     ).toBeDefined();
@@ -969,7 +992,9 @@ describe("public content pages", () => {
     expect(container.innerHTML).toContain(
       "/brand/property-check/new-building.webp",
     );
-    expect(container.innerHTML).toContain("/brand/property-check/secondary.webp");
+    expect(container.innerHTML).toContain(
+      "/brand/property-check/secondary.webp",
+    );
     expect(container.innerHTML).toContain("/brand/property-check/house.webp");
     expect(container.innerHTML).toContain("/brand/property-check/land.webp");
     expect(container.innerHTML).toContain(
@@ -1018,7 +1043,9 @@ describe("public content pages", () => {
     vi.stubEnv("REDS_PUBLIC_DATA_WRITE_MODE", "disabled");
     render(<ExpertReviewPage />);
     expect(
-      screen.getByRole("link", { name: "Обсудить сделку" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Обсудить сделку" })
+        .getAttribute("href"),
     ).toBe("/about#contacts");
     expect(
       screen.queryByRole("link", { name: "Начать бесплатный подбор" }),

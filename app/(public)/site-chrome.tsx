@@ -6,6 +6,7 @@ import { commercialNavigation } from "../../src/site-content/commercial-navigati
 import { publicProfile } from "../../src/site-content/public-profile";
 import { BrandImage } from "./brand-media";
 import { CommunitySubscribeCards } from "./community-subscribe";
+import { SiteNavigation } from "./site-navigation";
 
 /**
  * A pilot/demo deployment must say so, visibly, on every public page — not
@@ -41,23 +42,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="site-nav" aria-label="Основная навигация">
-          <details className="site-nav-group">
-            <summary>Недвижимость</summary>
-            <div>
-              {commercialNavigation.slice(0, 4).map((item) => (
-                <Link key={item.href} href={item.href}>
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </details>
-          {commercialNavigation.slice(4).map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <SiteNavigation />
 
         <Link
           className="button button-primary button-small site-header-cta"
@@ -65,17 +50,6 @@ export function SiteHeader() {
         >
           Обсудить задачу
         </Link>
-
-        <details className="site-menu">
-          <summary>Меню</summary>
-          <nav aria-label="Меню разделов">
-            {commercialNavigation.map((item) => (
-              <Link key={item.href} href={item.href}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </details>
       </div>
     </header>
   );

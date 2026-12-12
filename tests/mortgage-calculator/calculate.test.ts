@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  CRIMEA_SBER_PROGRAM,
   EXAMPLE_MORTGAGE_INPUT,
   annuityPayment,
+  calculateCrimeaProgram,
   calculateMortgage,
   compareMortgageScenarios,
+  crimeaExampleInput,
+  crimeaSubsidyOpen,
   downPaymentAmountFromPercent,
   downPaymentPercentFromAmount,
   roundRubles,
@@ -58,7 +62,10 @@ describe("mortgage annuity", () => {
   });
 
   it("changes the payment when the term changes", () => {
-    const shorter = calculateMortgage({ ...EXAMPLE_MORTGAGE_INPUT, termYears: 10 });
+    const shorter = calculateMortgage({
+      ...EXAMPLE_MORTGAGE_INPUT,
+      termYears: 10,
+    });
     const longer = example();
     expect(shorter.ok && longer.ok).toBe(true);
     if (!shorter.ok || !longer.ok) return;
@@ -91,13 +98,17 @@ describe("mortgage annuity", () => {
 
   it("rejects a negative loan, a bad term, and non-finite values", () => {
     expect(
-      calculateMortgage({ ...EXAMPLE_MORTGAGE_INPUT, downPaymentAmount: 7_000_000 }).ok,
+      calculateMortgage({
+        ...EXAMPLE_MORTGAGE_INPUT,
+        downPaymentAmount: 7_000_000,
+      }).ok,
     ).toBe(false);
     expect(
       calculateMortgage({ ...EXAMPLE_MORTGAGE_INPUT, termYears: 0 }).ok,
     ).toBe(false);
     expect(
-      calculateMortgage({ ...EXAMPLE_MORTGAGE_INPUT, annualRatePercent: -1 }).ok,
+      calculateMortgage({ ...EXAMPLE_MORTGAGE_INPUT, annualRatePercent: -1 })
+        .ok,
     ).toBe(false);
     expect(
       calculateMortgage({
@@ -122,7 +133,9 @@ describe("mortgage annuity", () => {
     });
     expect(base.ok && withExtras.ok).toBe(true);
     if (!base.ok || !withExtras.ok) return;
-    expect(withExtras.scenario.monthlyPayment).toBe(base.scenario.monthlyPayment);
+    expect(withExtras.scenario.monthlyPayment).toBe(
+      base.scenario.monthlyPayment,
+    );
     expect(withExtras.scenario.insuranceTotal).toBe(12_000 * 20);
     expect(withExtras.scenario.additionalExpenses).toBe(100_000 + 240_000);
     expect(withExtras.scenario.totalAcquisitionCost).toBe(
@@ -146,6 +159,65 @@ describe("mortgage annuity", () => {
     expect(difference.monthlyPayment).toBeLessThan(0);
     expect(difference.months).toBe(-60);
     expect(difference).not.toHaveProperty("winner");
+  });
+
+  it("calculates the checked Crimea example only inside the subsidy term", () => {
+    const input = crimeaExampleInput();
+    const result = calculateCrimeaProgram(input);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.scenario.downPaymentAmount).toBe(1_206_000);
+    expect(result.scenario.loanAmount).toBe(4_794_000);
+    expect(roundRubles(result.scenario.monthlyPayment)).toBe(45_814);
+    expect(result.scenario.monthlyRate * 12 * 100).toBeCloseTo(8, 6);
+
+    const longer = calculateCrimeaProgram({ ...input, termYears: 16 });
+    expect(longer.ok).toBe(false);
+    if (!longer.ok) expect(longer.message).toContain("15 лет");
+
+    const overLimit = calculateCrimeaProgram({
+      ...input,
+      propertyPrice: 12_000_000,
+      downPaymentAmount: 2_412_000,
+    });
+    expect(overLimit.ok).toBe(false);
+    if (!overLimit.ok) expect(overLimit.message).toContain("8 000 000");
+
+    const exactLimit = calculateCrimeaProgram({
+      propertyPrice: 10_012_516,
+      downPaymentAmount: 2_012_516,
+      annualRatePercent: 8,
+      termYears: 15,
+      oneTimeExpenses: 0,
+      annualInsurance: 0,
+    });
+    expect(exactLimit.ok).toBe(true);
+    if (exactLimit.ok) expect(exactLimit.scenario.loanAmount).toBe(8_000_000);
+
+    const oneRubleOver = calculateCrimeaProgram({
+      propertyPrice: 10_012_517,
+      downPaymentAmount: 2_012_516,
+      annualRatePercent: 8,
+      termYears: 15,
+      oneTimeExpenses: 0,
+      annualInsurance: 0,
+    });
+    expect(oneRubleOver.ok).toBe(false);
+
+    const displayedAsMinimum = calculateCrimeaProgram({
+      ...input,
+      downPaymentAmount: 1_205_999,
+    });
+    expect(displayedAsMinimum.ok).toBe(false);
+    if (!displayedAsMinimum.ok) {
+      expect(displayedAsMinimum.message).toContain("20,1%");
+    }
+
+    expect(crimeaSubsidyOpen(new Date("2026-12-12T12:00:00+03:00"))).toBe(true);
+    expect(crimeaSubsidyOpen(new Date("2027-05-01T00:00:00+03:00"))).toBe(
+      false,
+    );
+    expect(CRIMEA_SBER_PROGRAM.checkedOn).toBe("2026-12-12");
   });
 
   it("rounds displayed money to the nearest ruble only at the end", () => {
