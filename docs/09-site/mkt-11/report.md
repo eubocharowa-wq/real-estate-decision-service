@@ -19,3 +19,5 @@
 Скриншоты: `docs/09-site/mkt-11/screenshots/expert-review-320.png`, `expert-review-390.png`, `expert-review-1440.png`.
 
 Тесты: 1133 пройдено, 44 пропущено. Типизация в серверной сборке прошла. ESLint по изменённым файлам без ошибок. Серверная сборка собрала `/expert-review`. Статический экспорт в копии собрал `out/expert-review/index.html` с `noindex` и без формы. В исходном `next.config.ts` режима `output: export` нет.
+
+Публикация SHA `2af882eae7542bf4b28a47d869307cdcffbe89e6`: CI и GitHub Pages завершились успешно. Preview: https://real-estate-decision-service-11qaj4mew-eubocharowa-wq.vercel.app. Production не публиковался. Страница https://eubocharowa-wq.github.io/real-estate-decision-service/expert-review/ отвечает 200, содержит новый заголовок, `noindex` и не содержит формы. PR № 38 остаётся Draft.
