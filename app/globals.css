@@ -6464,6 +6464,20 @@ fieldset {
   color: rgb(255 255 255 / 72%);
 }
 
+.check-object {
+  background: #ffffff;
+}
+
+.commercial-shell .check-object h3,
+.commercial-shell .check-object p,
+.commercial-shell .check-object figcaption {
+  color: #17263b;
+}
+
+.check-object figcaption {
+  color: rgb(23 38 59 / 68%);
+}
+
 .land-page {
   background: #0a1929;
 }

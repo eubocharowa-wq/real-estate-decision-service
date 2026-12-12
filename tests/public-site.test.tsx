@@ -931,16 +931,24 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Проверьте объект до аванса и сделки",
+        name: "Проверяю недвижимость перед покупкой.",
       }),
     ).toBeDefined();
     expect(screen.getByText("Дистанционная проверка")).toBeDefined();
     expect(screen.getByText("Выездная проверка")).toBeDefined();
     expect(screen.getByText(/не полная проверка/)).toBeDefined();
     expect(screen.getByText(/не разбор чьей-то квартиры/)).toBeDefined();
+    expect(screen.getAllByText(/На этой странице нет тарифа/).length).toBeGreaterThan(0);
     expect(
-      screen.getByText(/Стоимость на этой странице не указана/),
+      screen.getByText("Можно проверить объект без моего присутствия?"),
     ).toBeDefined();
+    expect(screen.getByText("Что будет в отчёте?")).toBeDefined();
+    expect(screen.getByText("Нужно ли передавать документы?")).toBeDefined();
+    expect(
+      document.querySelector(
+        'img[src="/brand/experts/property-inspection.webp"]',
+      ),
+    ).not.toBeNull();
     expect(screen.getByText("Елена Бочарова")).toBeDefined();
     expect(screen.getByText("15 лет в недвижимости")).toBeDefined();
     expect(screen.getByText("Высшее юридическое образование")).toBeDefined();
