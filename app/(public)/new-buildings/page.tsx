@@ -368,20 +368,24 @@ export default function NewBuildingsGuidePage() {
         aria-labelledby="buildings-invest"
       >
         <div className="buildings-wrap">
-          <h2 id="buildings-invest">Если планируете аренду или перепродажу</h2>
           <div className="buildings-invest-layout">
-            <div className="buildings-invest-panel">
-              <p>
-                Для аренды оцениваю возможный спрос и расходы. Для перепродажи —
-                цену входа, ликвидность и сроки выхода.
-              </p>
-              <p className="buildings-invest-note">
-                Сравниваю сценарии и риски. Расчёты не являются гарантией
-                будущей доходности.
-              </p>
-              <Link className="buildings-card-link" href="/investments">
-                Подробнее об инвестициях
-              </Link>
+            <div>
+              <h2 id="buildings-invest">
+                Если планируете аренду или перепродажу
+              </h2>
+              <div className="buildings-invest-panel">
+                <p>
+                  Для аренды оцениваю возможный спрос и расходы. Для перепродажи
+                  — цену входа, ликвидность и сроки выхода.
+                </p>
+                <p className="buildings-invest-note">
+                  Сравниваю сценарии и риски. Расчёты не являются гарантией
+                  будущей доходности.
+                </p>
+                <Link className="buildings-card-link" href="/investments">
+                  Подробнее об инвестициях
+                </Link>
+              </div>
             </div>
             <figure className="buildings-photo buildings-invest-photo">
               <BrandImage

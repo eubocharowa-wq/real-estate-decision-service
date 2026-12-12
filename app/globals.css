@@ -5507,7 +5507,7 @@ fieldset {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
   gap: 2rem;
-  align-items: center;
+  align-items: start;
 }
 
 .buildings-invest-photo figcaption {
