@@ -1,6 +1,6 @@
 # TASK-MKT-11C. Меню, сложные сделки, крымская ипотека и кадры
 
-12.12.2026. Ветка `codex/site-concept-home`, черновик PR №38. Проверенная исходная версия — `bb1e238e574439cd66fec4c6c4ea83440adda8d0`. SHA этой сдачи и адрес предпросмотра дописываются после отправки коммита. Объединение с main и Production не выполнялись.
+12.12.2026. Ветка `codex/site-concept-home`, черновик PR №38: https://github.com/eubocharowa-wq/real-estate-decision-service/pull/38. Проверенная исходная версия — `bb1e238e574439cd66fec4c6c4ea83440adda8d0`. Код, снимки и этот отчёт — `14897354062cb5c7c1fba3faf5b9ad3e5f73ee5c`. Объединение с main и Production не выполнялись.
 
 ## 1. Меню закрывается
 
