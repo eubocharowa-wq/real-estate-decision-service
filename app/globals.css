@@ -5503,6 +5503,17 @@ fieldset {
   border-radius: 1rem;
 }
 
+.buildings-invest-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.buildings-invest-photo figcaption {
+  color: #d4b576;
+}
+
 .buildings-invest-panel p {
   max-width: none;
 }
@@ -5579,6 +5590,7 @@ fieldset {
   .buildings-criteria-grid,
   .buildings-detail-grid,
   .buildings-check-layout,
+  .buildings-invest-layout,
   .buildings-split {
     grid-template-columns: 1fr;
   }

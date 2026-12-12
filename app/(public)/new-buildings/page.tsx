@@ -83,10 +83,10 @@ const checks = [
 ] as const;
 
 const outcomes = [
-  "Сравнение вариантов по вашей цели, а не по рекламным обещаниям.",
-  "Понятную картину расходов, преимуществ и ограничений.",
+  "Сравнение вариантов по вашей цели и подтверждённым сведениям.",
+  "Картина расходов, преимуществ и ограничений.",
   "Список вопросов и документов, которые нужно уточнить до решения.",
-  "Следующий шаг: продолжать выбор, проверить детали или отказаться от варианта.",
+  "Понятный следующий шаг: продолжать выбор, проверить детали или отказаться от варианта.",
 ] as const;
 
 function LineIcon({ name }: { name: string }) {
@@ -220,7 +220,7 @@ export default function NewBuildingsGuidePage() {
             Обсудить мою задачу
           </Link>
           <a className="button button-secondary" href="#chosen">
-            Я уже выбрал квартиру
+            Квартира уже выбрана
           </a>
         </div>
         <figure className="buildings-hero-portrait">
@@ -357,9 +357,7 @@ export default function NewBuildingsGuidePage() {
               Планировка и район должны выдерживать вашу повседневную жизнь.
               Проверяю маршруты, свет, двор и будущие расходы.
             </p>
-            <p>
-              Выбираем под ваш состав семьи и планы, а не под красивый рендер.
-            </p>
+            <p>Учитываю состав семьи и ваши планы на несколько лет.</p>
           </div>
         </div>
       </section>
@@ -371,17 +369,29 @@ export default function NewBuildingsGuidePage() {
       >
         <div className="buildings-wrap">
           <h2 id="buildings-invest">Если планируете аренду или перепродажу</h2>
-          <div className="buildings-invest-panel">
-            <p>
-              Смотрю цену входа, возможный спрос, конкуренцию и расходы.
-              Сравниваю несколько сценариев выхода.
-            </p>
-            <p className="buildings-invest-note">
-              Расчёты не являются гарантией будущей доходности.
-            </p>
-            <Link className="buildings-card-link" href="/investments">
-              Подробнее об инвестициях
-            </Link>
+          <div className="buildings-invest-layout">
+            <div className="buildings-invest-panel">
+              <p>
+                Для аренды оцениваю возможный спрос и расходы. Для перепродажи —
+                цену входа, ликвидность и сроки выхода.
+              </p>
+              <p className="buildings-invest-note">
+                Сравниваю сценарии и риски. Расчёты не являются гарантией
+                будущей доходности.
+              </p>
+              <Link className="buildings-card-link" href="/investments">
+                Подробнее об инвестициях
+              </Link>
+            </div>
+            <figure className="buildings-photo buildings-invest-photo">
+              <BrandImage
+                src="/brand/mkt-11c/materials-newbuild-investment.webp"
+                alt="Фасад современного жилого дома с озеленением. Это не конкретный объект продажи"
+                width={1200}
+                height={900}
+              />
+              <figcaption>{illustrationCaption}</figcaption>
+            </figure>
           </div>
         </div>
       </section>

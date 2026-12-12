@@ -581,7 +581,14 @@ describe("public content pages", () => {
     expect(
       container.querySelector('img[src="/brand/mkt-11c/newbuild-checks.webp"]'),
     ).not.toBeNull();
-    expect(screen.getAllByText(/не фотография конкретного объекта/)).toHaveLength(2);
+    expect(
+      container.querySelector(
+        'img[src="/brand/mkt-11c/materials-newbuild-investment.webp"]',
+      ),
+    ).not.toBeNull();
+    expect(
+      screen.getAllByText(/не фотография конкретного объекта/),
+    ).toHaveLength(3);
     expect(newBuildingsMetadata.robots).toEqual({
       index: false,
       follow: false,
