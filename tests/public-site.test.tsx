@@ -263,11 +263,18 @@ describe("public content pages", () => {
     const { container } = render(<ExpertReviewPage />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Экспертная проверка" }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Сложные сделки с недвижимостью требуют особого внимания.",
+      }),
     ).toBeDefined();
+    expect(screen.getByText(/На этой странице нет тарифа/)).toBeDefined();
     expect(
-      screen.getByText(/Стоимость и срок зависят от вопроса/),
-    ).toBeDefined();
+      document.querySelector('img[src="/brand/experts/legal.webp"]'),
+    ).not.toBeNull();
+    expect(
+      screen.getByRole("link", { name: "Проверка недвижимости" }).getAttribute("href"),
+    ).toBe("/property-check");
     expect(screen.queryByText(/ТРЕБУЕТСЯ ТЕКСТ/)).toBeNull();
     expect(screen.queryByText(/Центр Бизнес|скрининг/)).toBeNull();
     expect(container.querySelector("form, input, textarea")).toBeNull();
@@ -979,7 +986,7 @@ describe("public content pages", () => {
     vi.stubEnv("REDS_PUBLIC_DATA_WRITE_MODE", "disabled");
     render(<ExpertReviewPage />);
     expect(
-      screen.getByRole("link", { name: "Написать Елене" }).getAttribute("href"),
+      screen.getByRole("link", { name: "Обсудить сделку" }).getAttribute("href"),
     ).toBe("/about#contacts");
     expect(
       screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
