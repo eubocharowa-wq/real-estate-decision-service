@@ -6,9 +6,34 @@ export const brandAssets = {
   newBuildings: "/brand/new-buildings.webp",
   secondary: "/brand/secondary.webp",
   mortgage: "/brand/mortgage.webp",
-  propertyCheck: "/brand/property-check.webp",
   investment: "/brand/investment.webp",
   newBuildingsCover: "/brand/new-buildings-cover.webp",
+  /** Direction scenes used only on the homepage. */
+  home: {
+    newBuildings: "/brand/home/new-buildings.webp",
+    secondary: "/brand/home/secondary.webp",
+    houses: "/brand/home/houses.webp",
+    land: "/brand/home/land.webp",
+    mortgage: "/brand/home/mortgage.webp",
+    investments: "/brand/home/investments.webp",
+    services: "/brand/home/services.webp",
+  },
+  /** Professional-work scenes used only on the services page. */
+  serviceScenes: {
+    newBuildings: "/brand/services/new-buildings.webp",
+    secondary: "/brand/services/secondary.webp",
+    houses: "/brand/services/houses.webp",
+    land: "/brand/services/land.webp",
+  },
+  /** Inspection scenes used only on the property-check page. */
+  inspection: {
+    newBuildings: "/brand/property-check/new-building.webp",
+    secondary: "/brand/property-check/secondary.webp",
+    houses: "/brand/property-check/house.webp",
+    land: "/brand/property-check/land.webp",
+    commercial: "/brand/property-check/commercial.webp",
+    investment: "/brand/property-check/investment.webp",
+  },
   experts: {
     mortgage: "/brand/experts/mortgage.webp",
     legal: "/brand/experts/legal.webp",

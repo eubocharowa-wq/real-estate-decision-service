@@ -966,6 +966,28 @@ describe("public content pages", () => {
         'img[src="/brand/experts/property-inspection.webp"]',
       ),
     ).not.toBeNull();
+    expect(container.innerHTML).toContain(
+      "/brand/property-check/new-building.webp",
+    );
+    expect(container.innerHTML).toContain("/brand/property-check/secondary.webp");
+    expect(container.innerHTML).toContain("/brand/property-check/house.webp");
+    expect(container.innerHTML).toContain("/brand/property-check/land.webp");
+    expect(container.innerHTML).toContain(
+      "/brand/property-check/commercial.webp",
+    );
+    expect(container.innerHTML).toContain(
+      "/brand/property-check/investment.webp",
+    );
+    for (const sale of [
+      "/brand/new-buildings.webp",
+      "/brand/property/secondary-interior.webp",
+      "/brand/property/houses.webp",
+      "/brand/property/land.webp",
+      "/brand/property/commercial.webp",
+      'src="/brand/investment.webp"',
+    ]) {
+      expect(container.innerHTML).not.toContain(sale);
+    }
     expect(screen.getByText("Елена Бочарова")).toBeDefined();
     expect(screen.getByText("15 лет в недвижимости")).toBeDefined();
     expect(screen.getByText("Высшее юридическое образование")).toBeDefined();

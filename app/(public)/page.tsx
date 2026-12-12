@@ -16,15 +16,15 @@ export const metadata: Metadata = {
 };
 
 const scene = {
-  width: 1200,
-  height: 900,
+  width: 1152,
+  height: 864,
 } as const;
 
 const tiles = [
   {
     id: "secondary",
-    image: brandAssets.property.secondaryInterior,
-    photo: "Тематическая иллюстрация жилого интерьера квартиры",
+    image: brandAssets.home.secondary,
+    photo: "Тематическая иллюстрация кухни в квартире. Это не конкретный объект",
     kicker: "Квартиры",
     title: "Вторичное жильё",
     text: "Разбираем квартиру до задатка: цену, состав покупки и то, что ещё не подтверждено.",
@@ -34,8 +34,8 @@ const tiles = [
   },
   {
     id: "houses",
-    image: brandAssets.property.houses,
-    photo: "Тематическая иллюстрация готового загородного дома",
+    image: brandAssets.home.houses,
+    photo: "Тематическая иллюстрация деревянного дома среди сосен. Это не конкретный объект",
     kicker: "Строение и земля под ним",
     title: "Дома",
     text: "Дом разбираем отдельно: строение, участок под ним, документы и состав цены.",
@@ -45,8 +45,8 @@ const tiles = [
   },
   {
     id: "land",
-    image: brandAssets.property.land,
-    photo: "Тематическая иллюстрация загородного участка",
+    image: brandAssets.home.land,
+    photo: "Тематическая иллюстрация участка со съездом с дороги. Это не конкретный объект",
     kicker: "Земля",
     title: "Земельные участки",
     text: "Участок — отдельная покупка. Смотрим назначение и то, что ещё нельзя считать решённым.",
@@ -56,14 +56,14 @@ const tiles = [
   },
   {
     id: "mortgage",
-    image: brandAssets.mortgage,
-    photo: "Иллюстрация документов по покупке жилья",
+    image: brandAssets.home.mortgage,
+    photo: "Тематическая иллюстрация подготовки расчёта. Это не предложение банка",
     kicker: "Условия кредита",
     title: "Ипотека",
     text: "Разбираем условия кредитования до заявки. Это не одобрение банка и не обещание ставки.",
     href: "/mortgage",
-    width: 1600,
-    height: 1200,
+    width: 1152,
+    height: 864,
   },
 ] as const;
 
@@ -134,10 +134,10 @@ export default function HomePage() {
         <article className="home-stage">
           <ThemePhoto
             stage
-            src={brandAssets.newBuildings}
-            alt="Тематическая иллюстрация двора жилого комплекса"
-            width={1600}
-            height={1200}
+            src={brandAssets.home.newBuildings}
+            alt="Тематическая иллюстрация жилого квартала с детской площадкой. Это не конкретный объект"
+            width={1152}
+            height={864}
           />
           <p className="public-kicker">Приоритетное направление</p>
           <h2>
@@ -183,10 +183,10 @@ export default function HomePage() {
         <div className="home-pair">
           <article className="home-pair-card">
             <ThemePhoto
-              src={brandAssets.investment}
-              alt="Тематическая иллюстрация здания и площадки проекта"
-              width={1600}
-              height={1200}
+              src={brandAssets.home.investments}
+              alt="Тематическая иллюстрация площадки будущего проекта. Это не конкретный объект"
+              width={1152}
+              height={864}
             />
             <div>
               <p className="public-kicker">До вложения денег</p>
@@ -204,8 +204,8 @@ export default function HomePage() {
           </article>
           <article className="home-pair-card" id="services">
             <ThemePhoto
-              src={brandAssets.propertyCheck}
-              alt="Тематическая иллюстрация проверки фасада и документов"
+              src={brandAssets.home.services}
+              alt="Тематическая иллюстрация проверки фасада и документов. Это не конкретный объект"
               width={1600}
               height={1200}
             />
