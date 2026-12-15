@@ -6142,6 +6142,29 @@ fieldset {
   color: #ffffff;
 }
 
+.secondary-result .secondary-outcomes {
+  grid-template-columns: 1fr;
+}
+
+.secondary-contact .secondary-photo {
+  order: 2;
+}
+
+.secondary-contact .secondary-contact-copy {
+  order: 1;
+}
+
+.secondary-contact .public-hero-actions {
+  justify-content: flex-start;
+}
+
+@media (max-width: 800px) {
+  .secondary-contact .secondary-photo,
+  .secondary-contact .secondary-contact-copy {
+    order: 0;
+  }
+}
+
 @media (max-width: 800px) {
   .secondary-hero,
   .secondary-situation-grid,

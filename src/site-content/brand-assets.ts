@@ -53,11 +53,13 @@ export const brandAssets = {
     secondaryInterior: "/brand/mkt-11c/secondary-life.webp",
     commercial: "/brand/mkt-11c/investments-shopfront.webp",
   },
-  /** Resale scenes used only on /secondary. */
+  /** Approved resale scenes used only on /secondary. */
   secondaryScenes: {
-    entrance: "/brand/mkt-11c/secondary-tasks.webp",
-    emptyRoom: "/brand/mkt-11c/secondary-selling.webp",
-    move: "/brand/mkt-11c/secondary-linked.webp",
+    purpose: "/brand/secondary/night-river.webp",
+    sale: "/brand/secondary/blue-kitchen.webp",
+    move: "/brand/secondary/family-breakfast.webp",
+    buyerResult: "/brand/secondary/sunny-bedroom.webp",
+    contact: "/brand/secondary/city-dusk.webp",
   },
   deals: {
     alternative: "/brand/mkt-11c/expert-review-linked-homes.webp",

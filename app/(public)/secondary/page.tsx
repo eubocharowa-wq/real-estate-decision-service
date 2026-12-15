@@ -147,10 +147,10 @@ export default function SecondaryHousingPage() {
           <div className="secondary-split">
             <figure className="secondary-photo">
               <BrandImage
-                src={brandAssets.secondaryScenes.entrance}
-                alt="Вход в квартиру с лестничной площадки: дверь, перила и вид в прихожую. Это не объявление конкретной квартиры"
-                width={1200}
-                height={900}
+                src={brandAssets.secondaryScenes.purpose}
+                alt="Ночной город у реки: огни домов, набережная и теплоход"
+                width={1024}
+                height={768}
               />
               <figcaption>{illustrationCaption}</figcaption>
             </figure>
@@ -183,12 +183,25 @@ export default function SecondaryHousingPage() {
               </li>
             ))}
           </ul>
-          <h2>Что получает покупатель</h2>
-          <ol className="secondary-outcomes">
-            {buyerResults.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ol>
+          <div className="secondary-split secondary-result">
+            <div>
+              <h2>Что получает покупатель</h2>
+              <ol className="secondary-outcomes">
+                {buyerResults.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ol>
+            </div>
+            <figure className="secondary-photo">
+              <BrandImage
+                src={brandAssets.secondaryScenes.buyerResult}
+                alt="Светлая спальня с синим покрывалом и панорамным окном"
+                width={1024}
+                height={768}
+              />
+              <figcaption>{illustrationCaption}</figcaption>
+            </figure>
+          </div>
           <p>
             Квартира уже выбрана — пришлите ссылку на объявление или адрес.
             Условия кредита зависят от программы банка и самой квартиры. Решение
@@ -258,10 +271,10 @@ export default function SecondaryHousingPage() {
           </div>
           <figure className="secondary-photo">
             <BrandImage
-              src={brandAssets.secondaryScenes.emptyRoom}
-              alt="Пустая комната с окном и батареей перед продажей. Это не объявление конкретной квартиры"
-              width={1200}
-              height={900}
+              src={brandAssets.secondaryScenes.sale}
+              alt="Солнечная кухня с синими фасадами, деревянным столом и тюльпанами"
+              width={1024}
+              height={768}
             />
             <figcaption>{illustrationCaption}</figcaption>
           </figure>
@@ -277,9 +290,9 @@ export default function SecondaryHousingPage() {
           <figure className="secondary-photo">
             <BrandImage
               src={brandAssets.secondaryScenes.move}
-              alt="Машина с вещами у жилого дома: одна квартира уже позади, другая ещё впереди. Это не конкретный адрес"
-              width={1200}
-              height={900}
+              alt="Семья с дочерью за завтраком у окна"
+              width={1024}
+              height={768}
             />
             <figcaption>{illustrationCaption}</figcaption>
           </figure>
@@ -321,9 +334,20 @@ export default function SecondaryHousingPage() {
         className="secondary-band secondary-band-light"
         aria-label="Как связаться"
       >
-        <div className="secondary-wrap">
-          <p>Объём, срок и стоимость работы согласуем до начала.</p>
-          <DirectionContacts />
+        <div className="secondary-wrap secondary-split secondary-contact">
+          <figure className="secondary-photo">
+            <BrandImage
+              src={brandAssets.secondaryScenes.contact}
+              alt="Вечерний город: небоскрёбы на фоне заката, вид из окна"
+              width={1024}
+              height={768}
+            />
+            <figcaption>{illustrationCaption}</figcaption>
+          </figure>
+          <div className="secondary-contact-copy">
+            <p>Объём, срок и стоимость работы согласуем до начала.</p>
+            <DirectionContacts />
+          </div>
         </div>
       </section>
 

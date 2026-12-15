@@ -661,9 +661,18 @@ describe("public content pages", () => {
         .getByRole("link", { name: "Подробнее об ипотеке" })
         .getAttribute("href"),
     ).toBe("/mortgage");
+    for (const src of [
+      "/brand/secondary/night-river.webp",
+      "/brand/secondary/blue-kitchen.webp",
+      "/brand/secondary/family-breakfast.webp",
+      "/brand/secondary/sunny-bedroom.webp",
+      "/brand/secondary/city-dusk.webp",
+    ]) {
+      expect(container.querySelector(`img[src="${src}"]`)).not.toBeNull();
+    }
     expect(
       container.querySelector('img[src="/brand/mkt-11c/secondary-tasks.webp"]'),
-    ).not.toBeNull();
+    ).toBeNull();
     expect(
       container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
     ).toBe("/brand/elena-portrait.webp");
