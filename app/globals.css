@@ -5939,6 +5939,9 @@ fieldset {
 .commercial-shell .secondary-band-navy a.secondary-card-link,
 .commercial-shell .secondary-band-deep a.secondary-card-link {
   color: #d4b576;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.18rem;
 }
 
 .secondary-situation,
@@ -6103,11 +6106,40 @@ fieldset {
   align-content: start;
 }
 
-.commercial-shell .secondary-band a.secondary-card-link {
-  color: #8a6a32;
+.commercial-shell .secondary-band-light a.secondary-card-link {
+  color: #102337;
   font-weight: 750;
   text-decoration: underline;
+  text-decoration-color: #d4b576;
   text-underline-offset: 0.18rem;
+}
+
+.secondary-page .button-primary:hover:not(:disabled),
+.secondary-page .button-primary:focus-visible {
+  border-color: #c4a35e;
+  background: #c4a35e;
+  color: #102337;
+}
+
+.secondary-page .button-secondary:hover:not(:disabled),
+.secondary-page .button-secondary:focus-visible {
+  border-color: #d4b576;
+  background: rgb(212 181 118 / 16%);
+  color: #f3e6c8;
+}
+
+.secondary-page .secondary-band-light .button-secondary,
+.secondary-page .secondary-band-light .button-secondary:hover:not(:disabled),
+.secondary-page .secondary-band-light .button-secondary:focus-visible {
+  border-color: #102337;
+  background: transparent;
+  color: #102337;
+}
+
+.secondary-page .secondary-band-light .button-secondary:hover:not(:disabled),
+.secondary-page .secondary-band-light .button-secondary:focus-visible {
+  background: #102337;
+  color: #ffffff;
 }
 
 @media (max-width: 800px) {

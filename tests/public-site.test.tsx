@@ -614,7 +614,7 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Вторичное жильё. Купить, продать или сменить одну квартиру на другую.",
+        name: "Покупка и продажа квартир на вторичном рынке",
       }),
     ).toBeDefined();
     expect(
@@ -645,9 +645,9 @@ describe("public content pages", () => {
         .getAttribute("href"),
     ).toBe("/expert-review");
     for (const [name, href] of [
-      ["Покупаю квартиру", "#buy"],
-      ["Продаю квартиру", "#sell"],
-      ["Продаю и покупаю", "#linked"],
+      ["Купить квартиру", "/secondary#buy"],
+      ["Продать квартиру", "/secondary#sell"],
+      ["Продать и купить другую", "/secondary#linked"],
       ["Обсудить покупку", "/about#contacts"],
       ["Обсудить продажу", "/about#contacts"],
       ["Обсудить две сделки", "/about#contacts"],
@@ -920,7 +920,7 @@ describe("public content pages", () => {
       [
         SecondaryHousingPage,
         secondaryMetadata,
-        "Вторичное жильё. Купить, продать или сменить одну квартиру на другую.",
+        "Покупка и продажа квартир на вторичном рынке",
       ],
       [
         HousesPage,
