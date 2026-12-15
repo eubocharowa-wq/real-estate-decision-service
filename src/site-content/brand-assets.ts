@@ -53,6 +53,12 @@ export const brandAssets = {
     secondaryInterior: "/brand/mkt-11c/secondary-life.webp",
     commercial: "/brand/mkt-11c/investments-shopfront.webp",
   },
+  /** Resale scenes used only on /secondary. */
+  secondaryScenes: {
+    entrance: "/brand/mkt-11c/secondary-tasks.webp",
+    emptyRoom: "/brand/mkt-11c/secondary-selling.webp",
+    move: "/brand/mkt-11c/secondary-linked.webp",
+  },
   deals: {
     alternative: "/brand/mkt-11c/expert-review-linked-homes.webp",
     documents: "/brand/mkt-11c/expert-review-document-review.webp",
@@ -67,4 +73,4 @@ export function brandAssetSrc(src: string): string {
 }
 
 export const illustrationCaption =
-  "Иллюстрация, не фотография конкретного объекта и не точная панорама города.";
+  "Иллюстрация: не конкретный объект и не панорама города.";

@@ -860,12 +860,13 @@ fieldset {
 
 .pilot-mode-banner {
   margin: 0;
-  border-bottom: 1px solid var(--line);
-  background: var(--amber-soft);
-  padding: 0.5rem 1rem;
-  color: var(--ink);
-  font-size: 0.82rem;
-  font-weight: 750;
+  border-bottom: 1px solid rgb(212 181 118 / 45%);
+  background: #102337;
+  padding: 0.28rem 1rem;
+  color: #d4b576;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
   text-align: center;
 }
 
@@ -3453,24 +3454,32 @@ fieldset {
 
 @media (min-width: 1181px) {
   .site-header-inner {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
   }
-}
 
-@media (min-width: 1181px) and (max-width: 1500px) {
   .site-identity-descriptor {
-    display: none;
+    display: block;
+    max-width: 16rem;
   }
 
   .site-nav {
-    gap: 0.25rem 0.42rem;
-    font-size: 0.76rem;
+    flex: 1 1 100%;
+    order: 3;
+    justify-content: flex-start;
+    margin-left: 0;
+    gap: 0.45rem 1.1rem;
+    font-size: 0.92rem;
+  }
+
+  .site-nav a,
+  .site-nav summary {
+    white-space: nowrap;
   }
 
   .site-header-cta {
-    margin-left: 0.4rem;
-    padding: 0.5rem 0.7rem;
-    font-size: 0.8rem;
+    order: 2;
+    margin-left: auto;
   }
 }
 
@@ -3495,10 +3504,6 @@ fieldset {
     flex-wrap: nowrap;
   }
 
-  .site-identity-descriptor {
-    display: none;
-  }
-
   .site-nav,
   .site-header-cta {
     display: none;
@@ -3517,6 +3522,12 @@ fieldset {
   .site-footer-inner {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-identity-descriptor {
+    display: none;
   }
 }
 
@@ -4377,6 +4388,31 @@ fieldset {
   line-height: 1.55;
 }
 
+.home-start-list {
+  max-width: 40rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+
+.home-start-list li {
+  padding: 0.55rem 0 0.55rem 0.9rem;
+  border-top: 1px solid rgb(23 38 59 / 12%);
+  color: #17263b;
+  line-height: 1.45;
+}
+
+.home-start-list li::before {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: 0 0.55rem 0.08rem -0.9rem;
+  border-radius: 50%;
+  background: #d4b576;
+  vertical-align: middle;
+}
+
 .home-tiles h3 {
   margin: 0.2rem 0 0.45rem;
   font-size: 1.35rem;
@@ -5001,6 +5037,14 @@ fieldset {
   margin: 1.15rem 0 0.65rem;
   color: #ffffff;
   font-weight: 750;
+}
+
+.site-footer-draft-note {
+  max-width: 28rem;
+  margin: -0.25rem 0 0.85rem;
+  color: rgb(255 255 255 / 72%);
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .site-footer .community-subscribe-list {
@@ -5880,6 +5924,23 @@ fieldset {
   margin-top: 1.2rem;
 }
 
+.secondary-purpose-list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.secondary-wrap h2:not(:first-child) {
+  margin-top: 2rem;
+}
+
+.commercial-shell .secondary-band-navy a.secondary-card-link,
+.commercial-shell .secondary-band-deep a.secondary-card-link {
+  color: #d4b576;
+}
+
 .secondary-situation,
 .secondary-check {
   display: grid;
@@ -5957,6 +6018,11 @@ fieldset {
   color: rgb(23 38 59 / 68%);
   font-size: 0.78rem;
   line-height: 1.4;
+}
+
+.secondary-band-navy .secondary-photo figcaption,
+.secondary-band-deep .secondary-photo figcaption {
+  color: rgb(255 255 255 / 72%);
 }
 
 .secondary-points,
@@ -7863,4 +7929,24 @@ fieldset {
   .mortgage-calc-actions .button {
     width: 100%;
   }
+}
+
+.commercial-shell
+  :is(
+    .home-photo,
+    .direction-page-visual,
+    .direction-visual,
+    .services-property-card,
+    .buildings-photo,
+    .secondary-photo,
+    .houses-photo,
+    .land-photo,
+    .mortgage-photo,
+    .mortgage-program-photo,
+    .check-object
+  )
+  figcaption {
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
 }

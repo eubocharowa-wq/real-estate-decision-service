@@ -98,6 +98,10 @@ export function SiteFooter() {
 
         <section className="site-footer-column" aria-label="Правовое">
           <h2>Правовое</h2>
+          <p className="site-footer-draft-note">
+            Тексты ниже — проекты от 7 декабря 2026 года, не согласованные
+            документы.
+          </p>
           <ul>
             <li>
               <Link href="/privacy">Обработка персональных данных</Link>

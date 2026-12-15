@@ -14,126 +14,87 @@ import { commercialRobots, DirectionContacts } from "../direction-page";
 export const metadata: Metadata = {
   title: "Вторичное жильё — Основание",
   description:
-    "Елена Бочарова помогает выбрать квартиру на вторичном рынке, оценить стоимость, разобраться в документах и условиях сделки до задатка. Это не каталог объявлений.",
+    "Елена Бочарова разбирает покупку, продажу и переход из одной квартиры в другую: цель, сравнение, цена, документы и расчёты до передачи денег. Это не каталог объявлений.",
   robots: commercialRobots,
 };
 
-const situations = [
+const tasks = [
   {
     title: "Покупаю квартиру",
-    text: "Хочу найти жильё, которое соответствует моим потребностям и финансовым возможностям.",
-    href: "#for-life",
+    text: "Сначала цель: жить, сдавать или продать позже.",
+    href: "#buy",
     icon: "buy",
   },
   {
-    title: "Уже нашёл квартиру",
-    text: "Хочу проверить объект, документы и условия до внесения задатка.",
-    href: "#chosen",
-    icon: "found",
-  },
-  {
-    title: "Сравниваю несколько квартир",
-    text: "Хочу понять реальные отличия и обоснованность стоимости.",
-    href: "#checks",
-    icon: "compare",
-  },
-  {
-    title: "Продаю свою квартиру",
-    text: "Хочу определить рыночную стоимость и грамотно организовать продажу.",
-    href: "#selling",
+    title: "Продаю квартиру",
+    text: "Ориентир цены, документы и порядок продажи.",
+    href: "#sell",
     icon: "sell",
   },
   {
-    title: "Продаю одну квартиру и покупаю другую",
-    text: "Необходимо согласовать сроки, расчёты и последовательность сделок.",
+    title: "Продаю и покупаю",
+    text: "Какая из двух сделок идёт первой и где они стыкуются.",
     href: "#linked",
     icon: "exchange",
   },
+] as const;
+
+const purposes = [
   {
-    title: "Покупаю квартиру в ипотеку",
-    text: "Хочу понимать финансовую нагрузку и требования банка к объекту.",
-    href: "#mortgage-terms",
-    icon: "mortgage",
+    title: "Жить",
+    text: "Планировка, свет, шум, подъезд и ежедневный маршрут важнее свежего ремонта.",
+  },
+  {
+    title: "Сдавать",
+    text: "Смотрю, кто может снять квартиру, в каком она состоянии и какие расходы останутся на собственнике.",
+  },
+  {
+    title: "Продать позже",
+    text: "Смотрю, что может помешать следующей сделке: перепланировка, цена входа и сам дом.",
   },
 ] as const;
 
 const checks = [
   {
-    title: "Рыночная стоимость",
-    text: "Сравнение с аналогичными предложениями. Оценка состояния, расположения и факторов, влияющих на цену.",
-    icon: "price",
+    title: "Квартира и дом",
+    text: "Планировка, видимое состояние, подъезд, двор и то, что можно увидеть без технического обследования.",
   },
   {
-    title: "Дом",
-    text: "Год постройки, конструктивные особенности, состояние общих помещений и доступные сведения об инженерных системах.",
-    icon: "building",
+    title: "Цена",
+    text: "Похожие предложения и расходы, которые не входят в цену и останутся после покупки.",
   },
   {
-    title: "Квартира",
-    text: "Планировка, освещённость, состояние отделки, расположение комнат и видимые недостатки.",
-    icon: "plan",
+    title: "Права и документы",
+    text: "Кто продаёт, как возникло право, обременения и совпадает ли планировка с документами.",
   },
   {
-    title: "Район и окружение",
-    text: "Транспорт, инфраструктура, парковки, состояние двора и удобство ежедневных маршрутов.",
-    icon: "district",
-  },
-  {
-    title: "История собственности",
-    text: "Основания приобретения, предыдущие переходы права и обстоятельства, требующие дополнительной проверки.",
-    icon: "history",
-  },
-  {
-    title: "Права и ограничения",
-    text: "Обременения, права третьих лиц, полномочия продавца и другие существенные обстоятельства.",
-    icon: "rights",
-  },
-  {
-    title: "Перепланировка",
-    text: "Соответствие фактической планировки имеющимся документам. Возможные ограничения при дальнейшей продаже и ипотеке.",
-    icon: "replan",
-  },
-  {
-    title: "Условия сделки",
-    text: "Порядок расчётов, сроки освобождения квартиры, передача имущества и обязательства сторон.",
-    icon: "deal",
+    title: "Расчёты и передача",
+    text: "Задаток, порядок оплаты, срок освобождения и что остаётся в квартире.",
   },
 ] as const;
 
-const lifePoints = [
-  "функциональность планировки;",
-  "естественное освещение;",
-  "расположение окон;",
-  "места для хранения;",
-  "состояние подъезда и дома;",
-  "уровень шума и окружающую инфраструктуру;",
-  "возможные расходы после покупки.",
+const buyerResults = [
+  "Цель покупки и то, какие условия из неё следуют.",
+  "Сравнение нескольких квартир по одному списку, а не по фотографиям объявлений.",
+  "Что проверить до задатка и передачи денег.",
 ] as const;
 
-const salePoints = [
-  "анализ рыночных предложений;",
-  "определение ценовой стратегии;",
-  "подготовка информации об объекте;",
-  "проверка готовности документов;",
-  "организация переговоров;",
-  "согласование условий и сроков сделки.",
+const sellerResults = [
+  "Диапазон цены для переговоров, без обещания суммы.",
+  "Какие документы нужны до показов и задатка.",
+  "Порядок продажи: показ, переговоры, расчёты, освобождение и передача.",
 ] as const;
 
-const outcomes = [
-  "Сравнение подходящих вариантов.",
-  "Понимание рыночной стоимости объекта.",
-  "Оценка преимуществ и ограничений квартиры.",
-  "Перечень существенных вопросов по документам.",
-  "Разбор условий покупки или продажи.",
-  "Понимание дальнейших действий.",
+const linkedResults = [
+  "Какая операция идёт первой и от чего это зависит.",
+  "Где стыкуются сроки, деньги и передача обеих квартир.",
+  "Что оставить в обычной продаже, а что разобрать как сложную сделку.",
 ] as const;
 
-const mortgagePoints = [
-  "Первоначальный взнос.",
-  "Ежемесячный платёж.",
-  "Стоимость кредитования.",
-  "Требования банка к недвижимости.",
-  "Дополнительные расходы.",
+const linkedSteps = [
+  "Своя квартира: кто покупатель, откуда придут деньги и когда её нужно освободить.",
+  "Следующая квартира: что можно фиксировать, пока своя ещё не продана.",
+  "Стык двух дат: задатки, ипотека, если она есть, выезд и въезд.",
 ] as const;
 
 function LineIcon({ name }: { name: string }) {
@@ -153,18 +114,6 @@ function LineIcon({ name }: { name: string }) {
         <path d="M6 9.5V20h12V9.5" />
       </>
     ),
-    found: (
-      <>
-        <circle cx="11" cy="11" r="6" />
-        <path d="m20 20-4.2-4.2" />
-      </>
-    ),
-    compare: (
-      <>
-        <path d="M8 6h11M8 12h11M8 18h11" />
-        <path d="M4 6h.01M4 12h.01M4 18h.01" />
-      </>
-    ),
     sell: (
       <>
         <path d="M4 12h10" />
@@ -176,62 +125,6 @@ function LineIcon({ name }: { name: string }) {
       <>
         <path d="M7 7h11l-3-3" />
         <path d="M17 17H6l3 3" />
-      </>
-    ),
-    mortgage: (
-      <>
-        <path d="M4 10h16" />
-        <path d="M6 10v9M10 10v9M14 10v9M18 10v9" />
-        <path d="M3 19h18M12 3 4 10h16L12 3Z" />
-      </>
-    ),
-    price: (
-      <>
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-        <path d="M8 7h8" />
-        <path d="M8 12h.01M12 12h.01M16 12h.01" />
-        <path d="M8 16h.01M12 16h.01M16 16h.01" />
-      </>
-    ),
-    building: (
-      <>
-        <path d="M4 20V9l5-3v14M9 20V6l6-3v17M15 20V8l5 2v10" />
-      </>
-    ),
-    plan: (
-      <>
-        <rect x="4" y="4" width="16" height="16" rx="1" />
-        <path d="M4 10h16M10 10v10" />
-      </>
-    ),
-    district: (
-      <>
-        <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" />
-        <circle cx="12" cy="11" r="2" />
-      </>
-    ),
-    history: (
-      <>
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 8v4l3 2" />
-      </>
-    ),
-    rights: (
-      <>
-        <path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" />
-        <path d="M14 3.5V8h4M9 13.5h6M9 17h4" />
-      </>
-    ),
-    replan: (
-      <>
-        <rect x="4" y="4" width="12" height="12" rx="1" />
-        <path d="M8 8h8v8M16 16l4 4" />
-      </>
-    ),
-    deal: (
-      <>
-        <path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" />
-        <path d="M9 13h6M9 16h4" />
       </>
     ),
   };
@@ -248,29 +141,25 @@ export default function SecondaryHousingPage() {
       <section className="secondary-hero" aria-labelledby="secondary-title">
         <div className="secondary-hero-copy">
           <h1 id="secondary-title">
-            Вторичное жильё. Важно знать, что именно вы покупаете.
+            Вторичное жильё. Купить, продать или сменить одну квартиру на
+            другую.
           </h1>
           <div className="secondary-hero-text">
             <p>
-              Помогу выбрать квартиру, оценить её стоимость, разобраться в
-              документах и условиях сделки.
-            </p>
-            <p>
-              Квартира на вторичном рынке — это не только площадь, ремонт и
-              расположение. Важно понимать состояние жилья, историю
-              собственности и обстоятельства продажи.
+              Разберу квартиру и дом, цену, права и порядок расчётов до задатка
+              и передачи денег. Каталога объявлений здесь нет.
             </p>
           </div>
         </div>
         <div className="secondary-hero-action">
-          <Link
-            className="button button-primary"
-            href={publicProfile.contactsHref}
-          >
-            Помогите мне выбрать квартиру
-          </Link>
-          <a className="button button-secondary" href="#chosen">
-            Я уже нашёл квартиру
+          <a className="button button-primary" href="#buy">
+            Покупаю квартиру
+          </a>
+          <a className="button button-secondary" href="#sell">
+            Продаю квартиру
+          </a>
+          <a className="button button-secondary" href="#linked">
+            Продаю и покупаю
           </a>
         </div>
         <figure className="secondary-hero-portrait">
@@ -294,14 +183,14 @@ export default function SecondaryHousingPage() {
         aria-labelledby="secondary-tasks"
       >
         <div className="secondary-wrap">
-          <h2 id="secondary-tasks">С какой задачей вы пришли?</h2>
+          <h2 id="secondary-tasks">Три разные задачи</h2>
           <ul className="secondary-situation-grid">
-            {situations.map((situation) => (
-              <li key={situation.title}>
-                <a className="secondary-situation" href={situation.href}>
-                  <LineIcon name={situation.icon} />
-                  <h3>{situation.title}</h3>
-                  <p>{situation.text}</p>
+            {tasks.map((task) => (
+              <li key={task.href}>
+                <a className="secondary-situation" href={task.href}>
+                  <LineIcon name={task.icon} />
+                  <h3>{task.title}</h3>
+                  <p>{task.text}</p>
                 </a>
               </li>
             ))}
@@ -311,202 +200,195 @@ export default function SecondaryHousingPage() {
 
       <section
         className="secondary-band secondary-band-navy"
-        id="checks"
-        aria-labelledby="secondary-checks"
+        id="buy"
+        aria-labelledby="secondary-buy"
       >
         <div className="secondary-wrap">
-          <h2 id="secondary-checks">Что важно проверить перед покупкой</h2>
+          <div className="secondary-split">
+            <figure className="secondary-photo">
+              <BrandImage
+                src={brandAssets.secondaryScenes.entrance}
+                alt="Вход в квартиру с лестничной площадки: дверь, перила и вид в прихожую. Это не объявление конкретной квартиры"
+                width={1200}
+                height={900}
+              />
+              <figcaption>{illustrationCaption}</figcaption>
+            </figure>
+            <div>
+              <h2 id="secondary-buy">Сначала цель покупки</h2>
+              <ul className="secondary-purpose-list">
+                {purposes.map((item) => (
+                  <li key={item.title}>
+                    <article className="secondary-check">
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <h2 id="secondary-compare">Как сравниваю варианты</h2>
           <p className="secondary-lead">
-            Разбор не является гарантией абсолютной юридической безопасности.
-            Визуальный осмотр не заменяет техническое обследование.
+            Беру несколько квартир под выбранную цель и смотрю их по одному
+            списку. Красивая фотография объявления в сравнение не входит.
           </p>
+          <h2 id="secondary-checks">До передачи денег</h2>
           <ul className="secondary-check-grid">
             {checks.map((item) => (
               <li key={item.title}>
                 <article className="secondary-check">
-                  <LineIcon name={item.icon} />
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </article>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section
-        className="secondary-band secondary-band-light"
-        id="for-life"
-        aria-labelledby="secondary-life"
-      >
-        <div className="secondary-wrap secondary-split">
-          <figure className="secondary-photo">
-            <BrandImage
-              src={brandAssets.property.secondaryInterior}
-              alt="Светлая обжитая гостиная с книжной полкой и креслом. Это не объявление конкретной квартиры"
-              width={1200}
-              height={900}
-              loading="eager"
-            />
-            <figcaption>{illustrationCaption}</figcaption>
-          </figure>
-          <div>
-            <h2 id="secondary-life">Квартира, в которой предстоит жить</h2>
-            <p>
-              Красивый ремонт может повлиять на первое впечатление. Но удобство
-              квартиры определяется гораздо большим количеством факторов.
-            </p>
-            <p>При выборе обращаю внимание на:</p>
-            <ul className="secondary-points">
-              {lifePoints.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p>
-              Важно понимать, насколько квартира подходит вашей жизни и сколько
-              потребует дополнительных вложений.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="secondary-band secondary-band-deep"
-        id="selling"
-        aria-labelledby="secondary-sale"
-      >
-        <div className="secondary-wrap">
-          <h2 id="secondary-sale">
-            Продать квартиру — значит правильно организовать весь процесс.
-          </h2>
-          <div className="secondary-panel">
-            <p>
-              Стоимость квартиры должна учитывать не только ожидания
-              собственника, но и реальные условия рынка.
-            </p>
-            <p>
-              Помогу разобраться в конкурентных предложениях, определить
-              обоснованный диапазон стоимости и подготовить квартиру к продаже.
-            </p>
-            <ul className="secondary-sale-list">
-              {salePoints.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p>
-              Срок продажи и цена не гарантируются.
-            </p>
-            <Link
-              className="button button-primary"
-              href={publicProfile.contactsHref}
-            >
-              Обсудить продажу квартиры
+          <p>
+            Разбор документов не является юридическим заключением и не является
+            гарантией абсолютной юридической безопасности. Визуальный осмотр не
+            заменяет техническое обследование.
+          </p>
+          <h2>Что получает покупатель</h2>
+          <ol className="secondary-outcomes">
+            {buyerResults.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+          <p>
+            Квартира уже выбрана — пришлите ссылку на объявление или адрес.
+            Условия кредита зависят от программы банка и самой квартиры. Решение
+            об одобрении принимает банк.
+          </p>
+          <p>
+            <Link className="secondary-card-link" href="/mortgage">
+              Подробнее об ипотеке
             </Link>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="secondary-band secondary-band-light"
-        id="linked"
-        aria-labelledby="secondary-linked"
-      >
-        <div className="secondary-wrap secondary-prose">
-          <h2 id="secondary-linked">
-            Продать одну квартиру и купить другую
-          </h2>
-          <p>
-            Когда продажа одной квартиры связана с покупкой другой, важно
-            заранее согласовать последовательность действий.
-          </p>
-          <p>
-            Необходимо учитывать сроки, доступные средства, ипотечные
-            обязательства, порядок расчётов и передачу обеих квартир.
-          </p>
-          <p>
-            Помогу выстроить последовательность сделки и разобраться в
-            обстоятельствах, которые требуют дополнительного внимания.
           </p>
           <Link
             className="button button-primary"
             href={publicProfile.contactsHref}
           >
-            Обсудить мою ситуацию
+            Обсудить покупку
           </Link>
         </div>
       </section>
 
       <section
-        className="secondary-band secondary-band-navy"
-        aria-labelledby="secondary-result"
+        className="secondary-band secondary-band-light"
+        id="sell"
+        aria-labelledby="secondary-sale"
       >
-        <div className="secondary-wrap">
-          <h2 id="secondary-result">Что вы получаете</h2>
-          <ol className="secondary-outcomes">
-            {outcomes.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ol>
+        <div className="secondary-wrap secondary-split">
+          <div>
+            <h2 id="secondary-sale">Продажа своей квартиры</h2>
+            <h3>Ценовой ориентир</h3>
+            <p>
+              Сравниваю квартиру с похожими предложениями и называю диапазон, от
+              которого можно вести переговоры. Это не банковская оценка и не
+              обещание суммы.
+            </p>
+            <h3>Документы</h3>
+            <p>
+              До показов смотрю, кто в праве, есть ли обременения и совпадает ли
+              планировка с документами.
+            </p>
+            <h3>Порядок продажи</h3>
+            <p>
+              Показы, переговоры, задаток, расчёты, срок освобождения и передача
+              квартиры. Срок продажи и цена не гарантируются.
+            </p>
+            <h3>Что получает продавец</h3>
+            <ol className="secondary-outcomes">
+              {sellerResults.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
+            <Link
+              className="button button-primary"
+              href={publicProfile.contactsHref}
+            >
+              Обсудить продажу
+            </Link>
+          </div>
+          <figure className="secondary-photo">
+            <BrandImage
+              src={brandAssets.secondaryScenes.emptyRoom}
+              alt="Пустая комната с окном и батареей перед продажей. Это не объявление конкретной квартиры"
+              width={1200}
+              height={900}
+            />
+            <figcaption>{illustrationCaption}</figcaption>
+          </figure>
         </div>
       </section>
 
       <section
         className="secondary-band secondary-band-deep"
-        id="chosen"
-        aria-labelledby="secondary-chosen"
+        id="linked"
+        aria-labelledby="secondary-linked"
       >
-        <div className="secondary-wrap secondary-split secondary-chosen">
-          <div className="secondary-prose">
-            <h2 id="secondary-chosen">
-              Прежде чем вносить задаток, проверьте свой выбор.
+        <div className="secondary-wrap secondary-split">
+          <figure className="secondary-photo">
+            <BrandImage
+              src={brandAssets.secondaryScenes.move}
+              alt="Машина с вещами у жилого дома: одна квартира уже позади, другая ещё впереди. Это не конкретный адрес"
+              width={1200}
+              height={900}
+            />
+            <figcaption>{illustrationCaption}</figcaption>
+          </figure>
+          <div>
+            <h2 id="secondary-linked">
+              Продажа одной квартиры и покупка другой
             </h2>
             <p>
-              Пришлите ссылку на объявление, адрес или основные сведения о
-              квартире.
+              Это две операции. Сначала определяю, какая идёт первой, и не
+              складываю их в одну сделку.
+            </p>
+            <ol className="secondary-outcomes">
+              {linkedSteps.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
+            <p>
+              Встречная продажа, доли, несколько собственников или материнский
+              капитал меняют порядок. Это отдельный разбор, не обычная покупка.
             </p>
             <p>
-              Помогу разобраться в стоимости, характеристиках объекта и
-              обстоятельствах сделки.
+              <Link className="secondary-card-link" href="/expert-review">
+                Перейти к сложным сделкам
+              </Link>
             </p>
-            <p>Объём, срок и стоимость работы согласуем заранее.</p>
+            <h3>Что получает человек в двух сделках</h3>
+            <ol className="secondary-outcomes">
+              {linkedResults.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
             <Link
               className="button button-primary"
               href={publicProfile.contactsHref}
             >
-              Обсудить выбранную квартиру
+              Обсудить две сделки
             </Link>
           </div>
-          <DirectionContacts />
         </div>
       </section>
 
       <section
         className="secondary-band secondary-band-light"
-        id="mortgage-terms"
-        aria-labelledby="secondary-mortgage"
+        aria-label="Как связаться"
       >
-        <div className="secondary-wrap secondary-split secondary-mortgage">
-          <div className="secondary-prose">
-            <h2 id="secondary-mortgage">Ипотека на вторичное жильё</h2>
-            <p>
-              Условия кредитования зависят от программы банка и параметров
-              покупки. Решение об одобрении принимает банк.
-            </p>
-            <Link className="secondary-card-link" href="/mortgage">
-              Подробнее об ипотеке
-            </Link>
-          </div>
-          <ul className="secondary-points">
-            {mortgagePoints.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+        <div className="secondary-wrap">
+          <p>Объём, срок и стоимость работы согласуем до начала.</p>
+          <DirectionContacts />
         </div>
       </section>
 
       <CommunitySubscribe
-        title="Разбираемся в недвижимости вместе"
-        text="Разборы квартир, особенности покупки и продажи, документы, ипотека и практические рекомендации."
+        title="Квартиры, документы и порядок сделки"
+        text="Покупка, продажа, переход из одной квартиры в другую, ипотека и практические разборы."
         titleId="secondary-subscribe"
       />
     </div>

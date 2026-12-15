@@ -170,6 +170,9 @@ describe("public site chrome", () => {
         .getByRole("link", { name: "Пользовательское соглашение" })
         .getAttribute("href"),
     ).toBe("/terms");
+    expect(legal.textContent).toContain(
+      "проекты от 7 декабря 2026 года, не согласованные документы",
+    );
   });
 
   it("shows the pilot banner outside production, and nothing in production", () => {
@@ -497,7 +500,7 @@ describe("public content pages", () => {
       screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
     ).toBeNull();
     expect(
-      screen.getByText(/До начала согласуем объём, срок и стоимость/),
+      screen.getByText(/Объём, срок и стоимость согласуем до начала/),
     ).toBeDefined();
     expect(
       screen
@@ -591,7 +594,7 @@ describe("public content pages", () => {
       ),
     ).not.toBeNull();
     expect(
-      screen.getAllByText(/не фотография конкретного объекта/),
+      screen.getAllByText(/не конкретный объект и не панорама города/),
     ).toHaveLength(3);
     expect(newBuildingsMetadata.robots).toEqual({
       index: false,
@@ -611,7 +614,7 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Вторичное жильё. Важно знать, что именно вы покупаете.",
+        name: "Вторичное жильё. Купить, продать или сменить одну квартиру на другую.",
       }),
     ).toBeDefined();
     expect(
@@ -630,33 +633,36 @@ describe("public content pages", () => {
     expect(
       screen.getByText(/Решение об одобрении принимает банк/),
     ).toBeDefined();
-    expect(screen.getByText(/не фотография конкретного объекта/)).toBeDefined();
+    expect(
+      screen.getAllByText(/не конкретный объект и не панорама города/).length,
+    ).toBeGreaterThan(0);
     expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
     expect(container.innerHTML).not.toContain('href="/selection"');
-    expect(container.innerHTML).not.toContain('href="/expert-review"');
-    for (const name of [
-      "Помогите мне выбрать квартиру",
-      "Обсудить продажу квартиры",
-      "Обсудить мою ситуацию",
-      "Обсудить выбранную квартиру",
-    ]) {
-      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
-        "/about#contacts",
-      );
-    }
     expect(
       screen
-        .getByRole("link", { name: "Я уже нашёл квартиру" })
+        .getByRole("link", { name: "Перейти к сложным сделкам" })
         .getAttribute("href"),
-    ).toBe("#chosen");
+    ).toBe("/expert-review");
+    for (const [name, href] of [
+      ["Покупаю квартиру", "#buy"],
+      ["Продаю квартиру", "#sell"],
+      ["Продаю и покупаю", "#linked"],
+      ["Обсудить покупку", "/about#contacts"],
+      ["Обсудить продажу", "/about#contacts"],
+      ["Обсудить две сделки", "/about#contacts"],
+    ] as const) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+        href,
+      );
+    }
     expect(
       screen
         .getByRole("link", { name: "Подробнее об ипотеке" })
         .getAttribute("href"),
     ).toBe("/mortgage");
     expect(
-      container.querySelector('img[src="/brand/mkt-11c/secondary-life.webp"]'),
+      container.querySelector('img[src="/brand/mkt-11c/secondary-tasks.webp"]'),
     ).not.toBeNull();
     expect(
       container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
@@ -690,7 +696,7 @@ describe("public content pages", () => {
       screen.getByText(/Первый регион работы — Тула и Тульская область/),
     ).toBeDefined();
     expect(
-      screen.getAllByText(/не фотография конкретного объекта/).length,
+      screen.getAllByText(/не конкретный объект и не панорама города/).length,
     ).toBe(2);
     expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
@@ -753,7 +759,9 @@ describe("public content pages", () => {
     expect(
       screen.getByText(/Первый регион работы — Тула и Тульская область/),
     ).toBeDefined();
-    expect(screen.getByText(/не фотография конкретного объекта/)).toBeDefined();
+    expect(
+      screen.getByText(/не конкретный объект и не панорама города/),
+    ).toBeDefined();
     expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
     expect(container.innerHTML).not.toContain('href="/selection"');
@@ -912,7 +920,7 @@ describe("public content pages", () => {
       [
         SecondaryHousingPage,
         secondaryMetadata,
-        "Вторичное жильё. Важно знать, что именно вы покупаете.",
+        "Вторичное жильё. Купить, продать или сменить одну квартиру на другую.",
       ],
       [
         HousesPage,

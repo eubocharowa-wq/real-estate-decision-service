@@ -10,6 +10,9 @@ describe("HomePage", () => {
     expect(html).toContain(
       "Помогаю выбрать недвижимость и грамотно организовать сделку",
     );
+    expect(html).toContain("Помогу выбрать жилой комплекс");
+    expect(html).toContain("С чего начинается работа");
+    expect(html).not.toContain("Помогаем");
     expect(html).toContain("Новостройки");
     expect(html).toContain("Вторичное жильё");
     expect(html).toContain("Дома");
