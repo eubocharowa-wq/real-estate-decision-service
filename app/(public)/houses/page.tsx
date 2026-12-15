@@ -1,305 +1,137 @@
-import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import {
-  brandAssets,
-  illustrationCaption,
-} from "../../../src/site-content/brand-assets";
+import { brandAssets } from "../../../src/site-content/brand-assets";
 import { publicProfile } from "../../../src/site-content/public-profile";
 import { BrandImage } from "../brand-media";
 import { CommunitySubscribe } from "../community-subscribe";
 import { commercialRobots, DirectionContacts } from "../direction-page";
+import { HouseSectionLink, RestoreHouseSection } from "./section-link";
 
 export const metadata: Metadata = {
   title: "Дома — Основание",
   description:
-    "Елена Бочарова помогает выбрать загородный дом, разобраться в характеристиках, документах и условиях покупки или строительства. Тула и Тульская область — первый регион работы. Это не каталог объявлений.",
+    "Помогу выбрать готовый дом или оценить строительство на собственном участке. Сравню расходы до переезда, сроки и стоимость содержания. Тула и Тульская область — первый регион работы.",
   robots: commercialRobots,
 };
 
-const situations = [
+const illustrationCaption = "Изображение носит иллюстративный характер";
+
+const purposes = [
   {
-    title: "Ищу дом для постоянного проживания",
-    text: "Хочу найти комфортный дом с подходящими коммуникациями и инфраструктурой.",
-    href: "#for-life",
-    icon: "live",
+    title: "Для постоянного проживания",
+    text: "Планировка и число спален, отопление и вода, ежедневные поездки, школы, медицина, интернет и то, как дорога ведёт себя зимой.",
   },
   {
-    title: "Выбираю загородный дом для отдыха",
-    text: "Важно понимать особенности расположения, обслуживания и сезонного проживания.",
-    href: "#for-life",
-    icon: "rest",
+    title: "Для загородного отдыха",
+    text: "Расстояние от города, окружение, приватность и то, как дом будет стоять, когда хозяев нет. Сезонное использование отдельно от постоянного.",
   },
   {
-    title: "Уже нашёл дом",
-    text: "Хочу разобраться в характеристиках объекта, документах и возможных рисках до задатка.",
-    href: "#chosen",
-    icon: "found",
-  },
-  {
-    title: "Сравниваю несколько домов",
-    text: "Хочу понять различия в качестве строительства, стоимости и условиях проживания.",
-    href: "#checks",
-    icon: "compare",
-  },
-  {
-    title: "Рассматриваю строительство дома",
-    text: "Хочу разобраться в предложениях строительных компаний, комплектации и составе стоимости.",
-    href: "#construction",
-    icon: "build",
-  },
-  {
-    title: "Покупаю дом в ипотеку",
-    text: "Необходимо учитывать финансовую нагрузку и требования банка к недвижимости.",
-    href: "#mortgage-terms",
-    icon: "mortgage",
+    title: "Для сдачи в аренду",
+    text: "Расположение, насколько такой формат спрашивают, сезонность и расходы на содержание. Доходность не обещаю.",
   },
 ] as const;
 
-const checks = [
+const steps = [
+  "Цель приобретения.",
+  "Бюджет с учётом дополнительных расходов.",
+  "Расположение.",
+  "Характеристики дома и участка.",
+  "Сравнение подходящих вариантов.",
+] as const;
+
+const inspections = [
   {
-    title: "Конструктивные особенности",
-    text: "Доступные сведения о фундаменте, стенах, перекрытиях и кровле.",
-    icon: "structure",
-  },
-  {
-    title: "Состояние дома",
-    text: "Видимые недостатки, следы протечек, трещины и признаки повышенной влажности.",
-    icon: "condition",
-  },
-  {
-    title: "Инженерные коммуникации",
-    text: "Электроснабжение, отопление, водоснабжение, канализация и газоснабжение.",
-    icon: "utilities",
-  },
-  {
-    title: "Теплоизоляция и вентиляция",
-    text: "Особенности утепления, воздухообмена и возможные эксплуатационные расходы.",
-    icon: "heat",
+    title: "Дом и качество строительства",
+    text: "Фундамент, стены, кровля, утепление и то, что видно без вскрытия. Визуальный осмотр не заменяет профессионального строительного обследования.",
   },
   {
     title: "Земельный участок",
-    text: "Площадь, границы, рельеф, разрешённое использование и доступные сведения об ограничениях.",
-    icon: "land",
+    text: "Границы, площадь, назначение земли, где стоят строения, как устроен подъезд и какие есть ограничения на использование.",
   },
   {
-    title: "Расположение дома",
-    text: "Транспортная доступность, дороги, инфраструктура и окружающая застройка.",
-    icon: "place",
+    title: "Коммуникации",
+    text: "Подключены ли фактически электричество, газ, вода, отопление и канализация. Какие работы ещё предстоят.",
   },
   {
     title: "Документы",
-    text: "Права на дом и участок, регистрация объектов и соответствие имеющимся документам.",
-    icon: "documents",
+    text: "Права на дом и на участок, собственники, обременения и совпадает ли бумага с тем, что построено.",
   },
   {
-    title: "Ограничения и обременения",
-    text: "Обстоятельства, которые могут повлиять на покупку и дальнейшее использование недвижимости.",
-    icon: "limits",
-  },
-  {
-    title: "Рыночная стоимость",
-    text: "Сравнение с аналогичными предложениями с учётом характеристик дома и земли.",
-    icon: "price",
-  },
-  {
-    title: "Будущие расходы",
-    text: "Содержание дома, обслуживание коммуникаций, ремонт и благоустройство территории.",
-    icon: "costs",
+    title: "Предстоящие расходы",
+    text: "Ремонт, обслуживание оборудования, отопление, благоустройство и содержание участка после покупки.",
   },
 ] as const;
 
-const lifePoints = [
-  "удобство планировки;",
-  "естественное освещение;",
-  "возможности хранения;",
-  "отопление и водоснабжение;",
-  "доступность дорог зимой;",
-  "качество мобильной связи и интернета;",
-  "расстояние до школ, магазинов и медицинских учреждений;",
-  "расходы на содержание дома и участка.",
-] as const;
-
-const constructionPoints = [
-  "характеристики земельного участка;",
-  "проект и технология строительства;",
-  "состав комплектации;",
-  "материалы;",
-  "инженерные коммуникации;",
-  "стоимость дополнительных работ;",
-  "сроки и этапы строительства;",
-  "условия договора и порядок расчётов.",
-] as const;
-
-const outcomes = [
-  "Сравнение подходящих вариантов.",
-  "Понимание характеристик дома и участка.",
-  "Оценка обоснованности стоимости.",
-  "Перечень вопросов по документам и состоянию объекта.",
-  "Понимание дополнительных расходов.",
+const buyerResults = [
+  "Сравнение стоимости аналогичных предложений.",
+  "Перечень выявленных вопросов и рисков.",
+  "Ориентир по дополнительным расходам.",
   "Рекомендации по дальнейшим действиям.",
+] as const;
+
+const readyHouse = [
+  "Стоимость дома и участка.",
+  "Состояние здания и коммуникаций.",
+  "Необходимый ремонт.",
+  "Срок возможного переезда.",
+  "Расходы на содержание.",
+] as const;
+
+const buildHouse = [
+  "Приобретение или подготовка участка.",
+  "Проектирование и комплектация.",
+  "Фундамент, стены, кровля и окна.",
+  "Инженерные системы.",
+  "Подключение коммуникаций.",
+  "Отделка и благоустройство.",
+  "Сроки и дополнительные работы.",
 ] as const;
 
 const mortgagePoints = [
   "Первоначальный взнос.",
-  "Ежемесячный платёж.",
-  "Требования банка к дому и земельному участку.",
-  "Требования к строительному подрядчику.",
-  "Дополнительные расходы.",
+  "Ежемесячная финансовая нагрузка.",
+  "Требования банка к дому и участку.",
+  "Требования к подрядчику, если дом ещё строится.",
+  "Дополнительные расходы помимо платежа.",
 ] as const;
-
-function LineIcon({ name }: { name: string }) {
-  const common = {
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.5,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  };
-  const paths: Record<string, ReactNode> = {
-    live: (
-      <>
-        <path d="M4 10.5 12 4l8 6.5" />
-        <path d="M6 9.5V20h12V9.5" />
-      </>
-    ),
-    rest: (
-      <>
-        <path d="M4 18h16" />
-        <path d="M6 18V9l6-4 6 4v9" />
-        <path d="M10 18v-4h4v4" />
-      </>
-    ),
-    found: (
-      <>
-        <circle cx="11" cy="11" r="6" />
-        <path d="m20 20-4.2-4.2" />
-      </>
-    ),
-    compare: (
-      <>
-        <path d="M8 6h11M8 12h11M8 18h11" />
-        <path d="M4 6h.01M4 12h.01M4 18h.01" />
-      </>
-    ),
-    build: (
-      <>
-        <path d="M4 20h16" />
-        <path d="M6 20V8l6-3 6 3v12" />
-        <path d="M9 20v-4h6v4" />
-      </>
-    ),
-    mortgage: (
-      <>
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-        <path d="M8 7h8" />
-        <path d="M8 12h.01M12 12h.01M16 12h.01" />
-        <path d="M8 16h.01M12 16h.01M16 16h.01" />
-      </>
-    ),
-    structure: (
-      <>
-        <path d="M4 20V9l8-5 8 5v11" />
-        <path d="M9 20v-6h6v6" />
-      </>
-    ),
-    condition: (
-      <>
-        <path d="M12 3 4 7v6c0 4.2 3.2 6.8 8 8 4.8-1.2 8-3.8 8-8V7l-8-4Z" />
-        <path d="M12 8v4" />
-        <path d="M12 16h.01" />
-      </>
-    ),
-    utilities: (
-      <>
-        <path d="M13 3 6 13h5l-1 8 8-12h-5l0-6Z" />
-      </>
-    ),
-    heat: (
-      <>
-        <path d="M12 20a5 5 0 0 0 2-9c0-3-2-5-2-8-2 3-4 5-4 8a5 5 0 0 0 4 9Z" />
-      </>
-    ),
-    land: (
-      <>
-        <path d="M3 18h18" />
-        <path d="M5 18c2-4 4-6 7-6s5 2 7 6" />
-        <path d="M12 12V6" />
-      </>
-    ),
-    place: (
-      <>
-        <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" />
-        <circle cx="12" cy="11" r="2" />
-      </>
-    ),
-    documents: (
-      <>
-        <path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" />
-        <path d="M14 3.5V8h4M9 13h6M9 17h4" />
-      </>
-    ),
-    limits: (
-      <>
-        <rect x="5" y="11" width="14" height="9" rx="1" />
-        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-      </>
-    ),
-    price: (
-      <>
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-        <path d="M8 8h8M8 12h5M8 16h6" />
-      </>
-    ),
-    costs: (
-      <>
-        <rect x="4" y="5" width="16" height="15" rx="2" />
-        <path d="M8 3v4M16 3v4M4 10h16" />
-      </>
-    ),
-  };
-  return (
-    <svg className="houses-icon" {...common}>
-      {paths[name]}
-    </svg>
-  );
-}
 
 export default function HousesPage() {
   return (
-    <div className="houses-page">
-      <section className="houses-hero" aria-labelledby="houses-title">
-        <div className="houses-hero-copy">
+    <div className="country-page">
+      <RestoreHouseSection />
+      <section className="country-hero" aria-labelledby="houses-title">
+        <div className="country-hero-copy">
           <h1 id="houses-title">
-            Загородный дом. Важно понимать, что стоит за красивым фасадом.
+            Загородные дома в Туле и Тульской области
           </h1>
-          <div className="houses-hero-text">
+          <div className="country-hero-text">
             <p>
-              Помогу выбрать дом, оценить его характеристики, разобраться в
-              документах и условиях покупки.
+              Помогу выбрать готовый дом или оценить перспективы строительства
+              на собственном участке. Сравню расходы до переезда, сроки и
+              стоимость дальнейшего содержания.
             </p>
             <p>
-              При покупке дома важно учитывать не только площадь и расположение.
-              Значение имеют качество строительства, инженерные коммуникации,
-              земельный участок и будущие расходы.
+              Если вы планируете продажу, обсудим преимущества вашего дома и
+              обоснованность его стоимости.
             </p>
           </div>
         </div>
-        <div className="houses-hero-action">
-          <Link
-            className="button button-primary"
-            href={publicProfile.contactsHref}
-          >
-            Помогите мне выбрать дом
-          </Link>
-          <a className="button button-secondary" href="#chosen">
-            Я уже нашёл дом
-          </a>
+        <div className="country-hero-action">
+          <HouseSectionLink section="buy" className="button button-primary">
+            Купить дом
+          </HouseSectionLink>
+          <HouseSectionLink section="sell" className="button button-secondary">
+            Продать дом
+          </HouseSectionLink>
+          <HouseSectionLink section="build" className="button button-secondary">
+            Построить дом
+          </HouseSectionLink>
+          <HouseSectionLink section="inspect" className="country-inline-link">
+            Уже выбрали дом? Проверить перед покупкой
+          </HouseSectionLink>
         </div>
-        <figure className="houses-hero-portrait">
+        <figure className="country-hero-portrait">
           <BrandImage
             src={brandAssets.portrait}
             alt="Елена Бочарова"
@@ -308,226 +140,312 @@ export default function HousesPage() {
             priority
           />
         </figure>
-        <div className="houses-facts">
-          <p className="houses-expert-name">{publicProfile.name}</p>
+        <div className="country-facts">
+          <p className="country-expert-name">{publicProfile.name}</p>
           <p>{publicProfile.experience}.</p>
           <p>{publicProfile.education}.</p>
         </div>
       </section>
 
       <section
-        className="houses-band houses-band-light"
-        aria-labelledby="houses-tasks"
+        className="country-band country-band-navy"
+        id="buy"
+        aria-labelledby="houses-buy"
       >
-        <div className="houses-wrap">
-          <h2 id="houses-tasks">С какой задачей вы пришли?</h2>
-          <ul className="houses-situation-grid">
-            {situations.map((situation) => (
-              <li key={situation.title}>
-                <a className="houses-situation" href={situation.href}>
-                  <LineIcon name={situation.icon} />
-                  <h3>{situation.title}</h3>
-                  <p>{situation.text}</p>
-                </a>
-              </li>
+        <div className="country-wrap">
+          <div className="country-split">
+            <figure className="country-photo">
+              <BrandImage
+                src={brandAssets.houseScenes.garden}
+                alt="Кирпичный дом с деревянной террасой и садом: дорожка, газон, женщина и девочка"
+                width={1200}
+                height={900}
+              />
+              <figcaption>{illustrationCaption}</figcaption>
+            </figure>
+            <div>
+              <h2 id="houses-buy">Каким должен быть дом для вашей семьи</h2>
+              <ul className="country-purpose-list">
+                {purposes.map((item) => (
+                  <li key={item.title}>
+                    <article className="country-check">
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <h2>Как идёт выбор</h2>
+          <ol className="country-steps">
+            {steps.map((item) => (
+              <li key={item}>{item}</li>
             ))}
-          </ul>
+          </ol>
+          <Link className="button button-primary" href={publicProfile.contactsHref}>
+            Обсудить покупку дома
+          </Link>
         </div>
       </section>
 
       <section
-        className="houses-band houses-band-navy"
-        id="checks"
-        aria-labelledby="houses-checks"
+        className="country-band country-band-light"
+        id="inspect"
+        aria-labelledby="houses-inspect"
       >
-        <div className="houses-wrap">
-          <h2 id="houses-checks">Что важно проверить перед покупкой дома</h2>
-          <p className="houses-lead">
-            Визуальный осмотр не заменяет профессионального строительного
-            обследования. При необходимости рекомендуется привлечение
-            профильного специалиста.
-          </p>
-          <ul className="houses-check-grid">
-            {checks.map((item) => (
+        <div className="country-wrap">
+          <div className="country-split">
+            <div>
+              <h2 id="houses-inspect">
+                Что необходимо выяснить до внесения задатка
+              </h2>
+              <p>
+                В объявлении указано, что газ проходит по границе участка.
+                Подключён ли сам дом? Какие работы предстоят и сколько
+                дополнительно потребуется вложить?
+              </p>
+            </div>
+            <figure className="country-photo">
+              <BrandImage
+                src={brandAssets.houseScenes.plot}
+                alt="Кирпичный дом с участком, забором, навесом и машиной на парковке, вид сверху"
+                width={1200}
+                height={900}
+              />
+              <figcaption>{illustrationCaption}</figcaption>
+            </figure>
+          </div>
+          <ul className="country-check-grid">
+            {inspections.map((item) => (
               <li key={item.title}>
-                <article className="houses-check">
-                  <LineIcon name={item.icon} />
+                <article className="country-check">
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </article>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section
-        className="houses-band houses-band-light"
-        id="for-life"
-        aria-labelledby="houses-life"
-      >
-        <div className="houses-wrap houses-split">
-          <figure className="houses-photo">
-            <BrandImage
-              src={brandAssets.property.houses}
-              alt="Загородный кирпичный дом с крытой террасой и садом. Это не конкретный объект продажи"
-              width={1200}
-              height={900}
-              loading="eager"
-            />
-            <figcaption>{illustrationCaption}</figcaption>
-          </figure>
-          <div>
-            <h2 id="houses-life">
-              Комфорт загородной жизни складывается из деталей.
-            </h2>
-            <p>
-              Дом может понравиться с первого взгляда. Однако ежедневная жизнь
-              зависит от множества обстоятельств.
-            </p>
-            <p>При выборе обращаю внимание на:</p>
-            <ul className="houses-points">
-              {lifePoints.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p>
-              Важно заранее понимать, насколько дом соответствует вашему образу
-              жизни.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="houses-band houses-band-deep"
-        id="construction"
-        aria-labelledby="houses-construction"
-      >
-        <div className="houses-wrap houses-split">
-          <figure className="houses-photo">
-            <BrandImage
-              src={brandAssets.property.houseConstruction}
-              alt="Кирпичный дом на этапе монтажа стропильной системы. Это не конкретный объект продажи"
-              width={1200}
-              height={900}
-              loading="eager"
-            />
-            <figcaption>{illustrationCaption}</figcaption>
-          </figure>
-          <div className="houses-prose">
-            <h2 id="houses-construction">
-              Строительство дома начинается с понимания полной стоимости.
-            </h2>
-            <p>
-              Предложения строительных компаний могут значительно отличаться по
-              составу работ и комплектации.
-            </p>
-            <p>
-              Помогу разобраться в условиях договора, характеристиках проекта и
-              дополнительных расходах.
-            </p>
-            <ul className="houses-sale-list">
-              {constructionPoints.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p>
-              Разбор касается условий договора и состава стоимости. Технический
-              надзор и инженерные расчёты выполняет профильный специалист.
-            </p>
-            <Link
-              className="button button-primary"
-              href={publicProfile.contactsHref}
-            >
-              Обсудить строительство дома
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="houses-band houses-band-navy"
-        aria-labelledby="houses-result"
-      >
-        <div className="houses-wrap">
-          <h2 id="houses-result">Что вы получаете</h2>
-          <ol className="houses-outcomes">
-            {outcomes.map((item) => (
+          <h2>Что получает покупатель</h2>
+          <ol className="country-outcomes">
+            {buyerResults.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ol>
-          <p className="houses-lead">
-            Результаты зависят от согласованного объёма работы.
-          </p>
-        </div>
-      </section>
-
-      <section
-        className="houses-band houses-band-deep"
-        id="chosen"
-        aria-labelledby="houses-chosen"
-      >
-        <div className="houses-wrap houses-split houses-chosen">
-          <div className="houses-prose">
-            <h2 id="houses-chosen">
-              Прежде чем вносить задаток, разберитесь в своём выборе.
-            </h2>
-            <p>
-              Пришлите ссылку на объявление, адрес или основные сведения о доме.
-            </p>
-            <p>
-              Помогу определить, какие обстоятельства необходимо проверить перед
-              покупкой.
-            </p>
-            <p>Объём, срок и стоимость работы согласуем заранее.</p>
-            <Link
-              className="button button-primary"
-              href={publicProfile.contactsHref}
-            >
-              Обсудить выбранный дом
+          <p>
+            <Link className="country-card-link" href="/property-check">
+              Перейти к выездной проверке
             </Link>
-          </div>
-          <DirectionContacts />
+          </p>
+          <Link className="button button-primary" href={publicProfile.contactsHref}>
+            Обсудить выбранный дом
+          </Link>
         </div>
       </section>
 
       <section
-        className="houses-band houses-band-light"
+        className="country-band country-band-deep"
+        id="sell"
+        aria-labelledby="houses-sale"
+      >
+        <div className="country-wrap">
+          <div className="country-split country-split-start">
+            <figure className="country-photo">
+              <BrandImage
+                src={brandAssets.houseScenes.living}
+                alt="Гостиная с камином и открытыми дверями в сад"
+                width={1200}
+                height={900}
+              />
+              <figcaption>{illustrationCaption}</figcaption>
+            </figure>
+            <div>
+              <h2 id="houses-sale">
+                Как определить стоимость дома с участком и подготовиться к
+                продаже
+              </h2>
+              <p>
+                Два дома одинаковой площади могут существенно отличаться по
+                стоимости. На цену влияют расположение, характеристики участка,
+                качество строительства, коммуникации и состояние объекта.
+              </p>
+            </div>
+          </div>
+          <h3>Конкурирующие предложения</h3>
+            <p>
+              Сравниваю дом с тем, что уже продаётся рядом: участок, дом,
+              коммуникации и то, из-за чего покупатель выбирает один вариант.
+            </p>
+            <h3>Преимущества дома и участка</h3>
+            <p>
+              Что стоит назвать сразу: подъезд, инженерные сети, состояние
+              построек и то, чем участок отличается от соседних.
+            </p>
+            <h3>Стартовая цена</h3>
+            <p>
+              Обосновываю цену выхода на рынок. Это не обещание суммы. Срок
+              продажи и цена не гарантируются.
+            </p>
+            <h3>Документы</h3>
+            <p>
+              Права на дом и участок, собственники и то, чего не хватает до
+              показов.
+            </p>
+            <h3>Подготовка к показам</h3>
+            <p>Что привести в порядок в доме и на территории до первого визита.</p>
+            <h3>Расчёты и передача</h3>
+            <p>
+              Задаток, порядок оплаты, срок освобождения и что передаётся
+              вместе с домом и участком.
+            </p>
+            <p>
+              Если после продажи нужна другая недвижимость, разберём
+              последовательность двух сделок отдельно.
+            </p>
+            <p>
+              <Link className="country-card-link" href="/expert-review">
+                Перейти к сложным сделкам
+              </Link>
+            </p>
+          <Link
+            className="button button-primary"
+            href={publicProfile.contactsHref}
+          >
+            Обсудить продажу дома
+          </Link>
+        </div>
+      </section>
+
+      <section
+        className="country-band country-band-light"
+        id="build"
+        aria-labelledby="houses-build"
+      >
+        <div className="country-wrap">
+          <div className="country-split">
+            <div>
+              <h2 id="houses-build">
+                Купить готовый дом или построить собственный?
+              </h2>
+              <p>
+                Чтобы сравнить эти варианты, необходимо понимать, сколько
+                потребуется вложить до момента переезда и какие расходы
+                возникнут впоследствии.
+              </p>
+            </div>
+            <figure className="country-photo">
+              <BrandImage
+                src={brandAssets.houseScenes.construction}
+                alt="Дом на этапе строительства: деревянные балки, блочные стены и остекление"
+                width={1200}
+                height={900}
+              />
+              <figcaption>{illustrationCaption}</figcaption>
+            </figure>
+          </div>
+          <div className="country-compare">
+            <article>
+              <h3>Готовый дом</h3>
+              <ul className="country-points">
+                {readyHouse.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+            <article>
+              <h3>Строительство</h3>
+              <ul className="country-points">
+                {buildHouse.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          </div>
+          <h2>Что входит в стоимость строительства</h2>
+          <p>
+            Предложения подрядчиков отличаются составом сметы, материалами и
+            комплектацией. Смотрю, какие этапы оплачиваются и что написано в
+            договоре, а какие работы остаются за его пределами.
+          </p>
+          <p>
+            Сопоставлю предложения строительных компаний, выделю различия в
+            комплектации и расходах. Покажу, какие работы необходимо учесть при
+            расчёте бюджета до переезда.
+          </p>
+          <p>
+            Это консультация по составу стоимости и условиям договора.
+            Технический надзор и инженерные расчёты выполняет профильный
+            специалист.
+          </p>
+          <Link className="button button-primary" href={publicProfile.contactsHref}>
+            Обсудить строительство дома
+          </Link>
+        </div>
+      </section>
+
+      <section
+        className="country-band country-band-navy"
         id="mortgage-terms"
         aria-labelledby="houses-mortgage"
       >
-        <div className="houses-wrap houses-split houses-mortgage">
-          <div className="houses-prose">
-            <h2 id="houses-mortgage">
-              Ипотека на покупку и строительство дома
-            </h2>
-            <p>
-              Условия финансирования зависят от программы банка и параметров
-              объекта. Решение об одобрении принимает банк.
-            </p>
-            <Link className="houses-card-link" href="/mortgage">
-              Подробнее об ипотеке
-            </Link>
-          </div>
-          <ul className="houses-points">
+        <div className="country-wrap country-prose">
+          <h2 id="houses-mortgage">
+            Ипотека на покупку или строительство дома
+          </h2>
+          <p>
+            Считаю нагрузку и смотрю, какие требования банк предъявляет к дому,
+            участку и, при строительстве, к подрядчику. Ставки и условия
+            программы беру только из проверенного источника. Решение об
+            одобрении принимает банк.
+          </p>
+          <ul className="country-points">
             {mortgagePoints.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
+          <p>
+            <Link className="country-card-link" href="/mortgage">
+              Подробнее об ипотеке
+            </Link>
+          </p>
         </div>
       </section>
 
       <section
-        className="houses-band houses-band-navy"
-        aria-labelledby="houses-region"
+        className="country-band country-band-light"
+        aria-labelledby="houses-close"
       >
-        <div className="houses-wrap houses-prose">
-          <h2 id="houses-region">Тула и Тульская область</h2>
-          <p>
-            Первый регион работы — Тула и Тульская область. Возможность
-            сопровождения в других регионах обсуждается индивидуально.
-          </p>
+        <div className="country-wrap country-split">
+          <figure className="country-photo">
+            <BrandImage
+              src={brandAssets.houseScenes.terrace}
+              alt="Деревянная терраса дома вечером: кресла, ступени и сад"
+              width={1200}
+              height={900}
+            />
+            <figcaption>{illustrationCaption}</figcaption>
+          </figure>
+          <div>
+            <h2 id="houses-close">Обсудим ваш будущий дом</h2>
+            <p>
+              Присматриваете дом, планируете строительство или готовитесь к
+              продаже?
+            </p>
+            <p>
+              Пришлите ссылку на объявление, предложение подрядчика или
+              расскажите о своей ситуации.
+            </p>
+            <p>
+              Определим, с чего начать и какие вопросы необходимо решить в
+              первую очередь.
+            </p>
+            <p>Объём, срок и стоимость работы согласуем заранее.</p>
+            <p>
+              Первый регион работы — Тула и Тульская область. Возможность
+              сопровождения в других регионах обсуждается индивидуально.
+            </p>
+            <DirectionContacts />
+          </div>
         </div>
       </section>
 

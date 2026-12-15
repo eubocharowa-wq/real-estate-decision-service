@@ -688,7 +688,7 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Загородный дом. Важно понимать, что стоит за красивым фасадом.",
+        name: "Загородные дома в Туле и Тульской области",
       }),
     ).toBeDefined();
     expect(
@@ -708,39 +708,50 @@ describe("public content pages", () => {
       screen.getByText(/Первый регион работы — Тула и Тульская область/),
     ).toBeDefined();
     expect(
-      screen.getAllByText(/не конкретный объект и не панорама города/).length,
-    ).toBe(2);
+      screen.getAllByText("Изображение носит иллюстративный характер"),
+    ).toHaveLength(5);
     expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
     expect(container.innerHTML).not.toContain('href="/selection"');
     expect(container.innerHTML).not.toContain('href="/land"');
-    for (const name of [
-      "Помогите мне выбрать дом",
-      "Обсудить строительство дома",
-      "Обсудить выбранный дом",
-    ]) {
+    for (const [name, href] of [
+      ["Купить дом", "/houses#buy"],
+      ["Продать дом", "/houses#sell"],
+      ["Построить дом", "/houses#build"],
+      ["Уже выбрали дом? Проверить перед покупкой", "/houses#inspect"],
+      ["Обсудить покупку дома", "/about#contacts"],
+      ["Обсудить продажу дома", "/about#contacts"],
+      ["Обсудить выбранный дом", "/about#contacts"],
+      ["Обсудить строительство дома", "/about#contacts"],
+      ["Перейти к выездной проверке", "/property-check"],
+      ["Перейти к сложным сделкам", "/expert-review"],
+    ] as const) {
       expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
-        "/about#contacts",
+        href,
       );
     }
-    expect(
-      screen
-        .getByRole("link", { name: "Я уже нашёл дом" })
-        .getAttribute("href"),
-    ).toBe("#chosen");
     expect(
       screen
         .getByRole("link", { name: "Подробнее об ипотеке" })
         .getAttribute("href"),
     ).toBe("/mortgage");
+    for (const src of [
+      "/brand/houses/01-house-garden.webp",
+      "/brand/houses/02-house-plot.webp",
+      "/brand/houses/03-living-room.webp",
+      "/brand/houses/04-construction.webp",
+      "/brand/houses/05-terrace-evening.webp",
+    ]) {
+      expect(container.querySelector(`img[src="${src}"]`)).not.toBeNull();
+    }
     expect(
       container.querySelector('img[src="/brand/mkt-11c/houses-life.webp"]'),
-    ).not.toBeNull();
+    ).toBeNull();
     expect(
       container.querySelector(
         'img[src="/brand/mkt-11c/houses-construction.webp"]',
       ),
-    ).not.toBeNull();
+    ).toBeNull();
     expect(
       container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
     ).toBe("/brand/elena-portrait.webp");
@@ -937,7 +948,7 @@ describe("public content pages", () => {
       [
         HousesPage,
         housesMetadata,
-        "Загородный дом. Важно понимать, что стоит за красивым фасадом.",
+        "Загородные дома в Туле и Тульской области",
       ],
       [
         LandPage,

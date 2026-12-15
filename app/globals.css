@@ -8005,3 +8005,422 @@ fieldset {
   font-size: 0.72rem;
   line-height: 1.35;
 }
+
+/* Country houses. Separate from .houses-*, which property-check and expert-review still use. */
+
+.country-page {
+  background: #0a1929;
+}
+
+.country-hero {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.72fr) minmax(0, 1.15fr);
+  grid-template-areas:
+    "portrait copy"
+    "portrait facts"
+    "portrait action";
+  gap: 1.15rem 3rem;
+  align-items: center;
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+  padding: 2.2rem 0 2.6rem;
+}
+
+.country-hero-copy {
+  grid-area: copy;
+}
+
+.country-hero-portrait {
+  grid-area: portrait;
+  margin: 0;
+}
+
+.country-hero-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.3rem;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.country-facts {
+  grid-area: facts;
+  margin: 0;
+  border-top: 1px solid rgb(212 181 118 / 45%);
+  padding-top: 1rem;
+}
+
+.country-hero-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  grid-area: action;
+}
+
+.country-hero-action .button {
+  width: auto;
+}
+
+.country-hero-action .country-inline-link {
+  flex-basis: 100%;
+  color: #d4b576;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.18rem;
+}
+
+.commercial-shell .country-hero h1 {
+  max-width: 16em;
+  margin: 0 0 0.85rem;
+  color: #ffffff;
+  font-family: var(--font-interface), Arial, Helvetica, sans-serif;
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.country-hero-text p {
+  max-width: 40rem;
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.country-hero-text p + p {
+  margin-top: 0.75rem;
+}
+
+.commercial-shell .country-expert-name,
+.commercial-shell .country-facts .country-expert-name {
+  margin: 0 0 0.35rem;
+  color: #d4b576;
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.commercial-shell .country-facts p {
+  margin: 0;
+  color: #ffffff;
+  line-height: 1.45;
+}
+
+.country-band {
+  padding: 2.75rem 0;
+  scroll-margin-top: 1rem;
+}
+
+.country-band-light {
+  background: #f3f5f7;
+  color: #17263b;
+}
+
+.country-band-navy {
+  background: #102337;
+  color: #ffffff;
+}
+
+.country-band-deep {
+  background: #0a1929;
+  color: #ffffff;
+}
+
+.country-wrap {
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+}
+
+.commercial-shell .country-band h2 {
+  max-width: 20em;
+  margin: 0 0 1.2rem;
+  font-family: var(--font-interface), Arial, Helvetica, sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.commercial-shell .country-band-light h2,
+.commercial-shell .country-band-light h3,
+.commercial-shell .country-band-light p,
+.commercial-shell .country-band-light li {
+  color: #17263b;
+}
+
+.commercial-shell .country-band-navy h2,
+.commercial-shell .country-band-navy h3,
+.commercial-shell .country-band-navy p,
+.commercial-shell .country-band-navy li,
+.commercial-shell .country-band-deep h2,
+.commercial-shell .country-band-deep h3,
+.commercial-shell .country-band-deep p,
+.commercial-shell .country-band-deep li {
+  color: #ffffff;
+}
+
+.country-wrap h2:not(:first-child),
+.country-wrap h3:not(:first-child) {
+  margin-top: 1.6rem;
+}
+
+.country-wrap p {
+  max-width: 46rem;
+  margin: 0 0 0.9rem;
+  line-height: 1.55;
+}
+
+.country-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+}
+
+.country-split-start {
+  align-items: start;
+}
+
+.country-photo {
+  margin: 0;
+}
+
+.country-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+
+.country-photo figcaption {
+  margin: 0.55rem 0 0;
+  color: rgb(23 38 59 / 72%);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.country-band-navy .country-photo figcaption,
+.country-band-deep .country-photo figcaption {
+  color: rgb(255 255 255 / 72%);
+}
+
+.country-purpose-list,
+.country-check-grid {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.country-check-grid {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1.5rem;
+}
+
+.country-check {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 0.95rem 1rem 1.05rem;
+  border: 1px solid rgb(16 35 55 / 10%);
+  border-radius: 0.9rem;
+  background: #ffffff;
+}
+
+.commercial-shell .country-check h3,
+.commercial-shell .country-check p {
+  margin: 0;
+  color: #17263b;
+}
+
+.commercial-shell .country-check h3 {
+  font-family: var(--font-interface), Arial, Helvetica, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.commercial-shell .country-check p {
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.country-steps,
+.country-outcomes,
+.country-points {
+  margin: 0 0 1.2rem;
+  line-height: 1.5;
+}
+
+.country-steps,
+.country-outcomes {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: country-step;
+}
+
+.country-outcomes {
+  grid-template-columns: 1fr 1fr;
+}
+
+.country-steps li,
+.country-outcomes li {
+  padding-left: 2.4rem;
+}
+
+.country-steps li {
+  counter-increment: country-step;
+}
+
+.country-outcomes {
+  counter-reset: country-result;
+}
+
+.country-outcomes li {
+  counter-increment: country-result;
+}
+
+.country-steps li::before,
+.country-outcomes li::before {
+  float: left;
+  margin-left: -2.4rem;
+  color: #d4b576;
+  font-weight: 750;
+}
+
+.country-steps li::before {
+  content: counter(country-step);
+}
+
+.country-outcomes li::before {
+  content: counter(country-result);
+}
+
+.country-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 2rem;
+  margin-top: 1.75rem;
+}
+
+.commercial-shell .country-compare h3 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-interface), Arial, Helvetica, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+
+.country-points {
+  padding-left: 1.15rem;
+}
+
+.country-points li + li {
+  margin-top: 0.35rem;
+}
+
+.commercial-shell .country-band-light a.country-card-link,
+.commercial-shell .country-band-light a.country-inline-link {
+  color: #102337;
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-color: #d4b576;
+  text-underline-offset: 0.18rem;
+}
+
+.commercial-shell .country-band-navy a.country-card-link,
+.commercial-shell .country-band-deep a.country-card-link {
+  color: #d4b576;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.18rem;
+}
+
+.country-page .button-primary:hover:not(:disabled),
+.country-page .button-primary:focus-visible {
+  border-color: #c4a35e;
+  background: #c4a35e;
+  color: #102337;
+}
+
+.country-page .button-secondary:hover:not(:disabled),
+.country-page .button-secondary:focus-visible {
+  border-color: #d4b576;
+  background: rgb(212 181 118 / 16%);
+  color: #f3e6c8;
+}
+
+.country-page .country-band-light .button-secondary,
+.country-page .country-band-light .button-secondary:hover:not(:disabled),
+.country-page .country-band-light .button-secondary:focus-visible {
+  border-color: #102337;
+  background: transparent;
+  color: #102337;
+}
+
+.country-page .country-band-light .button-secondary:hover:not(:disabled),
+.country-page .country-band-light .button-secondary:focus-visible {
+  background: #102337;
+  color: #ffffff;
+}
+
+@media (max-width: 800px) {
+  .country-hero,
+  .country-split,
+  .country-check-grid,
+  .country-outcomes,
+  .country-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .country-hero {
+    grid-template-areas:
+      "copy"
+      "action"
+      "portrait"
+      "facts";
+    gap: 1rem;
+    padding-top: 1.4rem;
+  }
+
+  .country-hero-portrait {
+    max-width: 16rem;
+  }
+
+  .country-facts {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .country-hero-action {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .country-hero-action .button {
+    width: 100%;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 800px) {
+  .country-hero {
+    grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+    grid-template-areas:
+      "copy copy"
+      "action action"
+      "portrait facts";
+    align-items: center;
+    column-gap: 1.5rem;
+  }
+
+  .country-hero-portrait {
+    max-width: none;
+  }
+}
