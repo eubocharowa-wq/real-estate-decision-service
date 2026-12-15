@@ -522,33 +522,37 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Сначала цель покупки. Потом — новостройка.",
+        name: "Покупка новостройки начинается с вашей цели",
       }),
     ).toBeDefined();
     expect(screen.queryByText(/Гид по новостройкам/)).toBeNull();
     expect(screen.queryByText(/Публичный каталог/)).toBeNull();
+    expect(screen.getByText(/В первую очередь — Тула и область/)).toBeDefined();
+    expect(screen.getByText(/Другой регион обсудим отдельно/)).toBeDefined();
     expect(
-      screen.getByText(/Тула и Тульская область — первый регион/),
-    ).toBeDefined();
-    expect(screen.getByText(/Другой город тоже обсудим/)).toBeDefined();
-    expect(
-      screen.getByRole("heading", { name: "Для чего вы покупаете?" }),
-    ).toBeDefined();
-    expect(
-      screen.getByRole("heading", { name: "Теперь — рамки выбора" }),
+      screen.getByRole("heading", {
+        name: "Цель покупки задаёт критерии выбора",
+      }),
     ).toBeDefined();
     expect(
-      screen.getByRole("heading", { name: "Сдавать в аренду" }),
+      screen.getByRole("heading", {
+        name: "Что определяет круг подходящих вариантов",
+      }),
     ).toBeDefined();
-    expect(screen.getByRole("heading", { name: "Перепродать" })).toBeDefined();
+    expect(
+      screen.getByRole("heading", { name: "Для сдачи в аренду" }),
+    ).toBeDefined();
+    expect(
+      screen.getByRole("heading", { name: "С расчётом на будущую продажу" }),
+    ).toBeDefined();
     expect(container.innerHTML.indexOf('id="goals"')).toBeLessThan(
       container.innerHTML.indexOf('id="criteria"'),
     );
     expect(
-      screen.getByText(/Объём, срок и стоимость согласуем до начала/),
+      screen.getByText(/Объём, срок и стоимость работы согласуем заранее/),
     ).toBeDefined();
     expect(
-      screen.getByText(/не являются гарантией будущей доходности/),
+      screen.getByText(/Будущую доходность они не гарантируют/),
     ).toBeDefined();
     expect(screen.queryByText(/не техническое обследование/)).toBeNull();
     expect(
@@ -562,12 +566,12 @@ describe("public content pages", () => {
     expect(container.innerHTML).not.toContain('href="/selection"');
     expect(
       screen
-        .getByRole("link", { name: "Обсудить мою задачу" })
+        .getByRole("link", { name: "Обсудить выбор новостройки" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
     expect(
       screen
-        .getByRole("link", { name: "Обсудить выбранную квартиру" })
+        .getByRole("link", { name: "Проверить выбранную квартиру" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
     expect(
