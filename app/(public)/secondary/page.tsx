@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import {
-  brandAssets,
-  illustrationCaption,
-} from "../../../src/site-content/brand-assets";
+import { brandAssets } from "../../../src/site-content/brand-assets";
 import { publicProfile } from "../../../src/site-content/public-profile";
 import { BrandImage } from "../brand-media";
 import { CommunitySubscribe } from "../community-subscribe";
@@ -20,6 +17,9 @@ export const metadata: Metadata = {
     "Помогу определить обоснованную стоимость квартиры, проверить документы и согласовать условия сделки. Если покупка зависит от продажи вашей квартиры, выстрою последовательность расчётов и переезда.",
   robots: commercialRobots,
 };
+
+const secondaryIllustrationCaption =
+  "Изображение носит иллюстративный характер";
 
 const purposes = [
   {
@@ -149,10 +149,10 @@ export default function SecondaryHousingPage() {
               <BrandImage
                 src={brandAssets.secondaryScenes.purpose}
                 alt="Ночной город у реки: огни домов, набережная и теплоход"
-                width={1024}
-                height={768}
+                width={1200}
+                height={900}
               />
-              <figcaption>{illustrationCaption}</figcaption>
+              <figcaption>{secondaryIllustrationCaption}</figcaption>
             </figure>
             <div>
               <h2 id="secondary-buy">
@@ -196,10 +196,10 @@ export default function SecondaryHousingPage() {
               <BrandImage
                 src={brandAssets.secondaryScenes.buyerResult}
                 alt="Светлая спальня с синим покрывалом и панорамным окном"
-                width={1024}
-                height={768}
+                width={1200}
+                height={900}
               />
-              <figcaption>{illustrationCaption}</figcaption>
+              <figcaption>{secondaryIllustrationCaption}</figcaption>
             </figure>
           </div>
           <p>
@@ -273,10 +273,10 @@ export default function SecondaryHousingPage() {
             <BrandImage
               src={brandAssets.secondaryScenes.sale}
               alt="Солнечная кухня с синими фасадами, деревянным столом и тюльпанами"
-              width={1024}
-              height={768}
+              width={1200}
+              height={900}
             />
-            <figcaption>{illustrationCaption}</figcaption>
+            <figcaption>{secondaryIllustrationCaption}</figcaption>
           </figure>
         </div>
       </section>
@@ -291,10 +291,10 @@ export default function SecondaryHousingPage() {
             <BrandImage
               src={brandAssets.secondaryScenes.move}
               alt="Семья с дочерью за завтраком у окна"
-              width={1024}
-              height={768}
+              width={1200}
+              height={900}
             />
-            <figcaption>{illustrationCaption}</figcaption>
+            <figcaption>{secondaryIllustrationCaption}</figcaption>
           </figure>
           <div>
             <h2 id="secondary-linked">
@@ -339,10 +339,10 @@ export default function SecondaryHousingPage() {
             <BrandImage
               src={brandAssets.secondaryScenes.contact}
               alt="Вечерний город: небоскрёбы на фоне заката, вид из окна"
-              width={1024}
-              height={768}
+              width={1200}
+              height={900}
             />
-            <figcaption>{illustrationCaption}</figcaption>
+            <figcaption>{secondaryIllustrationCaption}</figcaption>
           </figure>
           <div className="secondary-contact-copy">
             <p>Объём, срок и стоимость работы согласуем до начала.</p>

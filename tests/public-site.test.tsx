@@ -634,8 +634,11 @@ describe("public content pages", () => {
       screen.getByText(/Решение об одобрении принимает банк/),
     ).toBeDefined();
     expect(
-      screen.getAllByText(/не конкретный объект и не панорама города/).length,
-    ).toBeGreaterThan(0);
+      screen.getAllByText("Изображение носит иллюстративный характер"),
+    ).toHaveLength(5);
+    expect(
+      screen.queryByText(/не конкретный объект и не панорама города/),
+    ).toBeNull();
     expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
     expect(container.innerHTML).not.toContain('href="/selection"');
