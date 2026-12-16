@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PublicPageHero } from "../public-page-components";
+import { publicProfile } from "../../../src/site-content/public-profile";
 import { findSiteRegion, siteRegions } from "../../../src/site-content/regions";
 
 // Regional routes are generated from the registry, not written by hand, so
@@ -44,8 +45,11 @@ export default async function RegionPage({ params }: RegionPageProps) {
         title={region.headline}
         lead={region.lead}
       >
-        <Link className="button button-primary" href="/selection">
-          Начать бесплатный подбор
+        <Link
+          className="button button-primary"
+          href={publicProfile.contactsHref}
+        >
+          Обсудить задачу
         </Link>
       </PublicPageHero>
     </>

@@ -1,0 +1,650 @@
+[
+  {
+    "route": "/",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 6904,
+        "overflow": false,
+        "broken": [],
+        "images": 11
+      },
+      "390": {
+        "scroll": 390,
+        "page": 7051,
+        "overflow": false,
+        "broken": [],
+        "images": 11
+      },
+      "430": {
+        "scroll": 430,
+        "page": 7345,
+        "overflow": false,
+        "broken": [],
+        "images": 11
+      },
+      "768": {
+        "scroll": 768,
+        "page": 8436,
+        "overflow": false,
+        "broken": [],
+        "images": 11
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 6016,
+        "overflow": false,
+        "broken": [],
+        "images": 11
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 6663,
+        "overflow": false,
+        "broken": [],
+        "images": 11
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 6919,
+        "overflow": false,
+        "broken": [],
+        "images": 11
+      }
+    }
+  },
+  {
+    "route": "/about",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 3800,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "390": {
+        "scroll": 390,
+        "page": 3703,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "430": {
+        "scroll": 430,
+        "page": 3502,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "768": {
+        "scroll": 768,
+        "page": 3101,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 3226,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 3446,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 3698,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      }
+    }
+  },
+  {
+    "route": "/new-buildings",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 2763,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "390": {
+        "scroll": 390,
+        "page": 2703,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "430": {
+        "scroll": 430,
+        "page": 2654,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "768": {
+        "scroll": 768,
+        "page": 2527,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 2761,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 3018,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 3288,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      }
+    }
+  },
+  {
+    "route": "/mortgage",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 2597,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "390": {
+        "scroll": 390,
+        "page": 2595,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "430": {
+        "scroll": 430,
+        "page": 2491,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "768": {
+        "scroll": 768,
+        "page": 2454,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 2676,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 2852,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 2852,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      }
+    }
+  },
+  {
+    "route": "/investments",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 2419,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "390": {
+        "scroll": 390,
+        "page": 2416,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "430": {
+        "scroll": 430,
+        "page": 2414,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "768": {
+        "scroll": 768,
+        "page": 2359,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 2581,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 2757,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 2757,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      }
+    }
+  },
+  {
+    "route": "/services",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 3147,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "390": {
+        "scroll": 390,
+        "page": 3145,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "430": {
+        "scroll": 430,
+        "page": 3044,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "768": {
+        "scroll": 768,
+        "page": 2917,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 3025,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 3115,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 3115,
+        "overflow": false,
+        "broken": [],
+        "images": 3
+      }
+    }
+  },
+  {
+    "route": "/property-check",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 8173,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "390": {
+        "scroll": 390,
+        "page": 7919,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "430": {
+        "scroll": 430,
+        "page": 7672,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "768": {
+        "scroll": 768,
+        "page": 6344,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 6288,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 6396,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 6408,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      }
+    }
+  },
+  {
+    "route": "/expert-review",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 3365,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "390": {
+        "scroll": 390,
+        "page": 3246,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "430": {
+        "scroll": 430,
+        "page": 3124,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "768": {
+        "scroll": 768,
+        "page": 2757,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 2770,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 2798,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 2804,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      }
+    }
+  },
+  {
+    "route": "/secondary",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 2044,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "390": {
+        "scroll": 390,
+        "page": 2001,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "430": {
+        "scroll": 430,
+        "page": 1959,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "768": {
+        "scroll": 768,
+        "page": 1853,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 2076,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 2252,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 2252,
+        "overflow": false,
+        "broken": [],
+        "images": 2
+      }
+    }
+  },
+  {
+    "route": "/houses",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 1701,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "390": {
+        "scroll": 390,
+        "page": 1676,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "430": {
+        "scroll": 430,
+        "page": 1618,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "768": {
+        "scroll": 768,
+        "page": 1303,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 1333,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 1335,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 1335,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      }
+    }
+  },
+  {
+    "route": "/land",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 1690,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "390": {
+        "scroll": 390,
+        "page": 1665,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "430": {
+        "scroll": 430,
+        "page": 1592,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "768": {
+        "scroll": 768,
+        "page": 1277,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 1307,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 1309,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 1309,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      }
+    }
+  },
+  {
+    "route": "/materials",
+    "widths": {
+      "360": {
+        "scroll": 360,
+        "page": 4811,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "390": {
+        "scroll": 390,
+        "page": 4675,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "430": {
+        "scroll": 430,
+        "page": 4543,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "768": {
+        "scroll": 768,
+        "page": 4026,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1024": {
+        "scroll": 1024,
+        "page": 3374,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1440": {
+        "scroll": 1440,
+        "page": 3278,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      },
+      "1920": {
+        "scroll": 1920,
+        "page": 3284,
+        "overflow": false,
+        "broken": [],
+        "images": 1
+      }
+    }
+  }
+]

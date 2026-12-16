@@ -5,6 +5,8 @@
 /.next/
 /out/
 
+/data/mortgage-intelligence/
+
 # Test output
 /coverage/
 /playwright-report/

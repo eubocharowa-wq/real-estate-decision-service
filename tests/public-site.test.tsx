@@ -3,10 +3,19 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() }),
+  usePathname: () => "/",
+}));
 vi.mock("next/server", () => ({ connection: vi.fn(async () => undefined) }));
 
 import robots from "../app/robots";
@@ -24,6 +33,25 @@ import CaseStudyPage, {
 } from "../app/(public)/materials/[materialSlug]/page";
 import MethodologyPage from "../app/(public)/methodology/page";
 import HomePage from "../app/(public)/page";
+import HousesPage, {
+  metadata as housesMetadata,
+} from "../app/(public)/houses/page";
+import InvestmentsPage, {
+  metadata as investmentsMetadata,
+} from "../app/(public)/investments/page";
+import LandPage, { metadata as landMetadata } from "../app/(public)/land/page";
+import MortgagePage, {
+  metadata as mortgageMetadata,
+} from "../app/(public)/mortgage/page";
+import SecondaryHousingPage, {
+  metadata as secondaryMetadata,
+} from "../app/(public)/secondary/page";
+import ServicesPage, {
+  metadata as servicesMetadata,
+} from "../app/(public)/services/page";
+import NewBuildingsGuidePage, {
+  metadata as newBuildingsMetadata,
+} from "../app/(public)/new-buildings/page";
 import PropertyCheckPage, {
   metadata as propertyCheckMetadata,
 } from "../app/(public)/property-check/page";
@@ -48,6 +76,7 @@ import {
   allPublicRoutes,
 } from "../src/public-site";
 import { caseStudies } from "../src/site-content/case-studies";
+import { commercialNavigation } from "../src/site-content/commercial-navigation";
 import { cbiContacts } from "../src/site-content/contacts";
 import { siteRegions } from "../src/site-content/regions";
 
@@ -56,15 +85,6 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-const navigationLabels = [
-  "Подбор",
-  "Как это работает",
-  "Сравнение",
-  "Экспертная проверка",
-  "Как проверяем",
-  "Материалы",
-];
-
 describe("public site chrome", () => {
   it("renders the header with its identity link and primary call to action", () => {
     render(<SiteHeader />);
@@ -72,8 +92,10 @@ describe("public site chrome", () => {
     expect(screen.getByRole("banner")).toBeDefined();
     expect(screen.getByLabelText("На главную").getAttribute("href")).toBe("/");
     expect(
-      screen.getByRole("link", { name: "Начать подбор" }).getAttribute("href"),
-    ).toBe("/selection");
+      screen
+        .getByRole("link", { name: "Обсудить задачу" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
   });
 
   it("shows the site name as «Основание», not the old working brand", () => {
@@ -91,54 +113,51 @@ describe("public site chrome", () => {
       name: "Основная навигация",
     });
 
-    for (const label of navigationLabels) {
+    for (const item of commercialNavigation) {
       expect(
-        within(primaryNavigation).getByRole("link", { name: label }),
-      ).toBeDefined();
+        within(primaryNavigation)
+          .getByRole("link", { name: item.label })
+          .getAttribute("href"),
+      ).toBe(item.href);
     }
 
-    expect(
-      within(primaryNavigation)
-        .getByRole("link", { name: "Как это работает" })
-        .getAttribute("href"),
-    ).toBe("/how-it-works");
+    expect(primaryNavigation.innerHTML).not.toContain('href="/#mortgage"');
+    expect(primaryNavigation.innerHTML).not.toContain('href="/selection"');
   });
 
-  it("repeats the navigation in the mobile menu and adds the about link", () => {
+  it("repeats the same sections in the mobile menu", () => {
     render(<SiteHeader />);
 
     const menu = screen.getByRole("navigation", { name: "Меню разделов" });
 
     expect(screen.getByText("Меню")).toBeDefined();
-    for (const label of [...navigationLabels, "Об эксперте", "Контакты"]) {
-      expect(within(menu).getByRole("link", { name: label })).toBeDefined();
+    for (const item of commercialNavigation) {
+      expect(
+        within(menu)
+          .getByRole("link", { name: item.label })
+          .getAttribute("href"),
+      ).toBe(item.href);
     }
+    expect(within(menu).queryByRole("link", { name: "Подбор" })).toBeNull();
     expect(
-      within(menu).getByRole("link", { name: "Контакты" }).getAttribute("href"),
-    ).toBe("/about#contacts");
+      within(menu).queryByRole("link", { name: "Ищу недвижимость" }),
+    ).toBeNull();
   });
 
   it("renders the footer columns", () => {
     render(<SiteFooter />);
 
     expect(screen.getByRole("contentinfo")).toBeDefined();
-    expect(
-      within(screen.getByRole("region", { name: "Продукт" })).getAllByRole(
-        "link",
-      ),
-    ).toHaveLength(navigationLabels.length);
-
-    const about = screen.getByRole("region", { name: "О сервисе" });
-    expect(
-      within(about)
-        .getByRole("link", { name: "Об эксперте" })
-        .getAttribute("href"),
-    ).toBe("/about");
-    expect(
-      within(about)
-        .getByRole("link", { name: "Как проверяем" })
-        .getAttribute("href"),
-    ).toBe("/methodology");
+    const sections = screen.getByRole("region", { name: "Разделы" });
+    for (const item of commercialNavigation) {
+      expect(
+        within(sections)
+          .getByRole("link", { name: item.label })
+          .getAttribute("href"),
+      ).toBe(item.href);
+    }
+    expect(sections.innerHTML).not.toContain('href="/selection"');
+    expect(sections.innerHTML).not.toContain('href="/comparison"');
 
     const legal = screen.getByRole("region", { name: "Правовое" });
     expect(
@@ -151,6 +170,9 @@ describe("public site chrome", () => {
         .getByRole("link", { name: "Пользовательское соглашение" })
         .getAttribute("href"),
     ).toBe("/terms");
+    expect(legal.textContent).toContain(
+      "проекты от 7 декабря 2026 года, не согласованные документы",
+    );
   });
 
   it("shows the pilot banner outside production, and nothing in production", () => {
@@ -173,8 +195,11 @@ describe("public site chrome", () => {
       ["Контакты", "/about#contacts"],
       ["+7 (910) 943-44-22", "tel:+79109434422"],
       ["Написать Елене в Telegram", "https://t.me/ELENA_BOCHAROWA"],
-      ["Сообщество VK", "https://vk.ru/club231315767"],
-      ["Канал в Telegram", "https://t.me/centr_nedvegemosti_osnovanie"],
+      ["ВКонтакте Подписаться на сообщество", "https://vk.ru/club231315767"],
+      [
+        "Telegram Подписаться на канал",
+        "https://t.me/centr_nedvegemosti_osnovanie",
+      ],
     ]) {
       expect(
         within(contacts)
@@ -246,18 +271,41 @@ describe("public content pages", () => {
     ).toBeDefined();
   });
 
-  it("renders expert review with unresolved copy marked as a placeholder, in the invest contour", () => {
+  it("renders expert review without a placeholder or a digital-selection call", () => {
     const { container } = render(<ExpertReviewPage />);
 
     expect(
       screen.getByRole("heading", {
-        name: "Проверка там, где данных недостаточно",
+        level: 1,
+        name: "Сложные сделки с недвижимостью требуют особого внимания.",
       }),
     ).toBeDefined();
+    expect(screen.getByText(/На этой странице нет тарифа/)).toBeDefined();
     expect(
-      screen.getByText("{{ТРЕБУЕТСЯ ТЕКСТ: состав услуги}}"),
-    ).toBeDefined();
-    expect(screen.getByText("{{ТРЕБУЕТСЯ ТЕКСТ: цена и срок}}")).toBeDefined();
+      document.querySelector('img[src="/brand/experts/legal.webp"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector(
+        'img[src="/brand/mkt-11c/expert-review-linked-homes.webp"]',
+      ),
+    ).not.toBeNull();
+    expect(
+      container.querySelector(
+        'img[src="/brand/mkt-11c/expert-review-document-review.webp"]',
+      ),
+    ).not.toBeNull();
+    expect(container.innerHTML).not.toContain(
+      "/brand/property/secondary-interior.webp",
+    );
+    expect(container.innerHTML).not.toContain("/brand/property-check.webp");
+    expect(
+      screen
+        .getByRole("link", { name: "Проверка недвижимости" })
+        .getAttribute("href"),
+    ).toBe("/property-check");
+    expect(screen.queryByText(/ТРЕБУЕТСЯ ТЕКСТ/)).toBeNull();
+    expect(screen.queryByText(/Центр Бизнес|скрининг/)).toBeNull();
+    expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(container.querySelector('[data-contour="invest"]')).not.toBeNull();
     expect(expertReviewMetadata.robots).toEqual({
       index: false,
@@ -299,6 +347,9 @@ describe("public content pages", () => {
       screen.getByText(/Центр ипотеки и недвижимости «Основание»/),
     ).toBeDefined();
     expect(
+      container.querySelector('img[src="/brand/about-cover.webp"]'),
+    ).not.toBeNull();
+    expect(
       screen.queryByText(/Центр Бизнес|скрининг|брокерскими по смыслу/),
     ).toBeNull();
     const contacts = screen.getByRole("region", {
@@ -328,8 +379,8 @@ describe("public content pages", () => {
     expect(aboutMetadata.robots).toEqual({ index: false, follow: false });
   });
 
-  it("offers three entry scenarios with live destinations", () => {
-    render(
+  it("links each commercial direction to its own page", () => {
+    const { container } = render(
       <>
         <SiteHeader />
         <HomePage />
@@ -337,46 +388,73 @@ describe("public content pages", () => {
       </>,
     );
 
-    const scenarios = screen.getAllByRole("navigation", { name: "Сценарии" });
-    expect(scenarios.length).toBeGreaterThan(0);
-    const headerScenarios = scenarios[0];
-    expect(
-      within(headerScenarios)
-        .getByRole("link", { name: "Ищу недвижимость" })
-        .getAttribute("href"),
-    ).toBe("/selection");
-    expect(
-      within(headerScenarios)
-        .getByRole("link", { name: "Объект уже выбран" })
-        .getAttribute("href"),
-    ).toBe("/property-check");
-    expect(
-      within(headerScenarios)
-        .getByRole("link", { name: "Сложная ипотека или сделка" })
-        .getAttribute("href"),
-    ).toBe("/expert-review");
-
     const menu = screen.getByRole("navigation", { name: "Меню разделов" });
-    const footer = screen.getByRole("region", { name: "Сценарии" });
-    for (const label of [
-      "Ищу недвижимость",
-      "Объект уже выбран",
-      "Сложная ипотека или сделка",
-    ]) {
-      expect(within(menu).getByRole("link", { name: label })).toBeDefined();
-      expect(within(footer).getByRole("link", { name: label })).toBeDefined();
+    const footer = screen.getByRole("region", { name: "Разделы" });
+    for (const item of commercialNavigation) {
+      expect(
+        within(menu)
+          .getByRole("link", { name: item.label })
+          .getAttribute("href"),
+      ).toBe(item.href);
+      expect(
+        within(footer)
+          .getByRole("link", { name: item.label })
+          .getAttribute("href"),
+      ).toBe(item.href);
     }
 
-    const home = screen.getByRole("region", { name: "С чего начать" });
+    const home = container.querySelector(".home-concept");
+    expect(home).not.toBeNull();
+    const directions = home as HTMLElement;
     expect(
-      within(home)
-        .getByRole("link", { name: "Ищу недвижимость" })
+      within(directions)
+        .getByRole("link", { name: "Новостройки" })
         .getAttribute("href"),
-    ).toBe("/selection");
-    expect(home.querySelector("form, input, textarea")).toBeNull();
+    ).toBe("/new-buildings");
+    expect(
+      within(directions)
+        .getByRole("link", { name: "Вторичное жильё" })
+        .getAttribute("href"),
+    ).toBe("/secondary");
+    expect(
+      within(directions)
+        .getByRole("link", { name: "Дома" })
+        .getAttribute("href"),
+    ).toBe("/houses");
+    expect(
+      within(directions)
+        .getByRole("link", { name: "Земельные участки" })
+        .getAttribute("href"),
+    ).toBe("/land");
+    expect(
+      within(directions)
+        .getByRole("link", { name: "Ипотека" })
+        .getAttribute("href"),
+    ).toBe("/mortgage");
+    expect(
+      within(directions)
+        .getByRole("link", { name: "Инвестиции" })
+        .getAttribute("href"),
+    ).toBe("/investments");
+    expect(
+      within(directions)
+        .getByRole("link", { name: "Услуги" })
+        .getAttribute("href"),
+    ).toBe("/services");
+    expect(
+      within(directions)
+        .getByRole("link", { name: "Проверка недвижимости" })
+        .getAttribute("href"),
+    ).toBe("/property-check");
+    expect(container.querySelector(".hero-cover figcaption")).toBeNull();
+    expect(container.querySelector(".brand-cover figcaption")).toBeNull();
+    expect(directions.querySelector("form, input, textarea")).toBeNull();
+    expect(directions.innerHTML).not.toContain('href="/#mortgage"');
+    expect(directions.innerHTML).not.toContain('href="/mortgage/complex"');
+    expect(directions.innerHTML).not.toContain('href="/selection"');
     expect(
       screen
-        .getByRole("link", { name: "Обсудить задачу с Еленой" })
+        .getByRole("link", { name: "Обсудить покупку недвижимости" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
   });
@@ -392,17 +470,20 @@ describe("public content pages", () => {
     );
 
     expect(container.innerHTML).not.toContain('href="/add-url"');
+    expect(container.innerHTML).not.toContain('href="/comparison"');
     expect(container.innerHTML).not.toContain('href="/mortgage/complex"');
+    expect(container.innerHTML).not.toContain('href="/selection"');
     expect(
       screen
-        .getAllByRole("link", { name: "Объект уже выбран" })[0]
+        .getByRole("link", { name: "Проверка недвижимости" })
         .getAttribute("href"),
     ).toBe("/property-check");
-    expect(
-      screen
-        .getAllByRole("link", { name: "Сложная ипотека или сделка" })[0]
-        .getAttribute("href"),
-    ).toBe("/expert-review");
+    expect(container.innerHTML).toContain(
+      'src="/real-estate-decision-service/brand/brand-logo.webp"',
+    );
+    expect(container.innerHTML).toContain(
+      'src="/real-estate-decision-service/brand/elena-portrait.webp"',
+    );
   });
 
   it("sends closed digital intake to Elena instead of promising a new request", () => {
@@ -414,38 +495,673 @@ describe("public content pages", () => {
       </>,
     );
 
-    expect(
-      screen.getByText(/Цифровой подбор сейчас не принимает новые запросы/),
-    ).toBeDefined();
+    expect(screen.queryByText(/не принимает новые запросы/)).toBeNull();
     expect(
       screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
     ).toBeNull();
     expect(
+      screen.getByText(/Объём, срок и стоимость согласуем до начала/),
+    ).toBeDefined();
+    expect(
       screen
-        .getByRole("link", { name: "Обсудить с Еленой" })
+        .getByRole("link", { name: "Обсудить задачу" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(screen.queryByRole("link", { name: "Ищу недвижимость" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Начать подбор" })).toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "Проверка недвижимости" })
+        .getAttribute("href"),
+    ).toBe("/property-check");
+    for (const link of screen.getAllByRole("link", { name: "Ипотека" })) {
+      expect(link.getAttribute("href")).toBe("/mortgage");
+    }
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("starts new-building choice with buyer goals and keeps a direct expert path", () => {
+    const { container } = render(<NewBuildingsGuidePage />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Покупка новостройки начинается с вашей цели",
+      }),
+    ).toBeDefined();
+    expect(screen.queryByText(/Гид по новостройкам/)).toBeNull();
+    expect(screen.queryByText(/Публичный каталог/)).toBeNull();
+    expect(screen.queryByText(/Тула и область/)).toBeNull();
+    expect(newBuildingsMetadata.description).not.toMatch(/Тул/);
+    expect(
+      screen.getByRole("heading", {
+        name: "Цель покупки задаёт критерии выбора",
+      }),
+    ).toBeDefined();
+    expect(
+      screen.getByRole("heading", {
+        name: "Что определяет круг подходящих вариантов",
+      }),
+    ).toBeDefined();
+    expect(
+      screen.getByRole("heading", { name: "Для сдачи в аренду" }),
+    ).toBeDefined();
+    expect(
+      screen.getByRole("heading", { name: "С расчётом на будущую продажу" }),
+    ).toBeDefined();
+    expect(container.innerHTML.indexOf('id="goals"')).toBeLessThan(
+      container.innerHTML.indexOf('id="criteria"'),
+    );
+    expect(
+      screen.getByText(/Объём, срок и стоимость работы согласуем заранее/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Будущую доходность они не гарантируют/),
+    ).toBeDefined();
+    expect(screen.queryByText(/не техническое обследование/)).toBeNull();
+    expect(
+      screen.getByText(/не заменяет техническое обследование/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Решение об одобрении принимает банк/),
+    ).toBeDefined();
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+    expect(container.innerHTML).not.toContain('href="/selection"');
+    expect(
+      screen
+        .getByRole("link", { name: "Обсудить выбор новостройки" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
     expect(
       screen
-        .getByRole("link", { name: "Перейти к контактам" })
+        .getByRole("link", { name: "Проверить выбранную квартиру" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
     expect(
       screen
-        .getAllByRole("link", { name: "Ищу недвижимость" })[0]
+        .getByRole("link", { name: "Подробнее об ипотеке" })
         .getAttribute("href"),
-    ).toBe("/about#contacts");
+    ).toBe("/mortgage");
+    expect(
+      container.querySelector('img[src="/brand/mkt-11c/newbuild-life.webp"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('img[src="/brand/mkt-11c/newbuild-checks.webp"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector(
+        'img[src="/brand/mkt-11c/materials-newbuild-investment.webp"]',
+      ),
+    ).not.toBeNull();
+    expect(
+      screen.getAllByText(/не конкретный объект и не панорама города/),
+    ).toHaveLength(3);
+    expect(newBuildingsMetadata.robots).toEqual({
+      index: false,
+      follow: false,
+    });
+    expect(newBuildingsMetadata.title).toBe("Новостройки — Основание");
+    const portraits = [
+      ...container.querySelectorAll('img[alt="Елена Бочарова"]'),
+    ];
+    expect(portraits.map((image) => image.getAttribute("src"))).toEqual([
+      "/brand/experts/new-buildings.webp",
+    ]);
+  });
+
+  it("explains a resale apartment without a catalogue or a guaranteed sale", () => {
+    const { container } = render(<SecondaryHousingPage />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Покупка и продажа квартир на вторичном рынке",
+      }),
+    ).toBeDefined();
+    expect(
+      screen.getByText(
+        /не является гарантией абсолютной юридической безопасности/,
+      ),
+    ).toBeDefined();
+    expect(
+      screen.getByText(
+        /Визуальный осмотр не заменяет техническое обследование/,
+      ),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Срок продажи и цена не гарантируются/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Решение об одобрении принимает банк/),
+    ).toBeDefined();
+    expect(
+      screen.getAllByText("Изображение носит иллюстративный характер"),
+    ).toHaveLength(5);
+    expect(
+      screen.queryByText(/не конкретный объект и не панорама города/),
+    ).toBeNull();
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+    expect(container.innerHTML).not.toContain('href="/selection"');
     expect(
       screen
-        .getAllByRole("link", { name: "Объект уже выбран" })[0]
+        .getByRole("link", { name: "Перейти к сложным сделкам" })
+        .getAttribute("href"),
+    ).toBe("/expert-review");
+    for (const [name, href] of [
+      ["Купить квартиру", "/secondary#buy"],
+      ["Продать квартиру", "/secondary#sell"],
+      ["Продать и купить другую", "/secondary#linked"],
+      ["Обсудить покупку", "/about#contacts"],
+      ["Обсудить продажу", "/about#contacts"],
+      ["Обсудить две сделки", "/about#contacts"],
+    ] as const) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+        href,
+      );
+    }
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее об ипотеке" })
+        .getAttribute("href"),
+    ).toBe("/mortgage");
+    for (const src of [
+      "/brand/secondary/night-river.webp",
+      "/brand/secondary/blue-kitchen.webp",
+      "/brand/secondary/family-breakfast.webp",
+      "/brand/secondary/sunny-bedroom.webp",
+      "/brand/secondary/city-dusk.webp",
+    ]) {
+      expect(container.querySelector(`img[src="${src}"]`)).not.toBeNull();
+    }
+    expect(
+      container.querySelector('img[src="/brand/mkt-11c/secondary-tasks.webp"]'),
+    ).toBeNull();
+    expect(
+      container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
+    ).toBe("/brand/elena-portrait.webp");
+    expect(secondaryMetadata.robots).toEqual({ index: false, follow: false });
+    expect(secondaryMetadata.title).toBe("Вторичное жильё — Основание");
+  });
+
+  it("explains a country house without a catalogue or a building survey", () => {
+    const { container } = render(<HousesPage />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Покупка, продажа и строительство загородных домов",
+      }),
+    ).toBeDefined();
+    expect(
+      screen.getByText(
+        /Визуальный осмотр не заменяет профессионального строительного обследования/,
+      ),
+    ).toBeDefined();
+    expect(
+      screen.getByText(
+        /Технический надзор и инженерные расчёты выполняет профильный специалист/,
+      ),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Решение об одобрении принимает банк/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Работаю с загородной недвижимостью по всей России/),
+    ).toBeDefined();
+    expect(container.textContent).not.toMatch(/Тул/);
+    expect(housesMetadata.description).not.toMatch(/Тул/);
+    expect(
+      screen.getAllByText("Изображение носит иллюстративный характер"),
+    ).toHaveLength(5);
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+    expect(container.innerHTML).not.toContain('href="/selection"');
+    expect(container.innerHTML).not.toContain('href="/land"');
+    for (const [name, href] of [
+      ["Купить дом", "/houses#buy"],
+      ["Продать дом", "/houses#sell"],
+      ["Построить дом", "/houses#build"],
+      ["Уже выбрали дом? Проверить перед покупкой", "/houses#inspect"],
+      ["Обсудить покупку дома", "/about#contacts"],
+      ["Обсудить продажу дома", "/about#contacts"],
+      ["Обсудить выбранный дом", "/about#contacts"],
+      ["Обсудить строительство дома", "/about#contacts"],
+      ["Перейти к выездной проверке", "/property-check"],
+      ["Перейти к сложным сделкам", "/expert-review"],
+    ] as const) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+        href,
+      );
+    }
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее об ипотеке" })
+        .getAttribute("href"),
+    ).toBe("/mortgage");
+    for (const src of [
+      "/brand/houses/01-house-garden.webp",
+      "/brand/houses/02-house-plot.webp",
+      "/brand/houses/03-living-room.webp",
+      "/brand/houses/04-construction.webp",
+      "/brand/houses/05-terrace-evening.webp",
+    ]) {
+      expect(container.querySelector(`img[src="${src}"]`)).not.toBeNull();
+    }
+    expect(
+      container.querySelector('img[src="/brand/mkt-11c/houses-life.webp"]'),
+    ).toBeNull();
+    expect(
+      container.querySelector(
+        'img[src="/brand/mkt-11c/houses-construction.webp"]',
+      ),
+    ).toBeNull();
+    expect(
+      container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
+    ).toBe("/brand/elena-portrait.webp");
+    expect(housesMetadata.robots).toEqual({ index: false, follow: false });
+    expect(housesMetadata.title).toBe("Дома — Основание");
+  });
+
+  it("explains a plot without a catalogue or a guaranteed yield", () => {
+    const { container } = render(<LandPage />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Покупка, продажа и проверка земельных участков",
+      }),
+    ).toBeDefined();
+    expect(
+      screen.getByText(
+        /не заменяет кадастровые работы, инженерные изыскания или профильное техническое обследование/,
+      ),
+    ).toBeDefined();
+    expect(
+      screen.getByText(
+        /До покупки проверим, можно ли построить выбранный дом/,
+      ),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/позволяет ли участок разместить дом выбранной площади/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/транспортную доступность в разное время года/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/подходит ли участок для реализации вашего проекта/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Более низкая цена участка ещё не означает экономию/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Проанализирую предложения о продаже аналогичных участков/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(
+        /Определю преимущества, которые важно представить покупателю/,
+      ),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Предложу обоснованную стартовую цену/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Проверю имеющиеся документы и определю/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/отсутствие оформленного доступа к/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Рассмотрим доступные варианты финансирования/),
+    ).toBeDefined();
+    expect(screen.getByText(/доходность не гарантируются/)).toBeDefined();
+    expect(screen.getByText(/Срок продажи и цена не гарантируются/)).toBeDefined();
+    expect(
+      screen.getByText(/Окончательное решение об одобрении принимает банк/),
+    ).toBeDefined();
+    for (const retired of [
+      /Поместится ли дом нужной площади/,
+      /расстояние от города, приватность/,
+      /Совпадает ли земля с предполагаемым проектом/,
+      /Возможность строительства подтверждают документы/,
+      /Сопоставлю стоимость приобретения, расходы на подготовку территории/,
+      /какие затраты уже известны/,
+      /Сравнить мои варианты/,
+      /что уже продаётся рядом/,
+      /Что стоит назвать сразу/,
+      /Обосновываю цену выхода на рынок/,
+      /каких не хватает до показов/,
+      /неясный подъезд/,
+      /Ставки и условия программы публикую/,
+    ]) {
+      expect(container.textContent).not.toMatch(retired);
+    }
+    expect(
+      screen.getByText(/Работаю с земельными участками по всей России/),
+    ).toBeDefined();
+    expect(container.textContent).not.toMatch(/Тул/);
+    expect(landMetadata.description).not.toMatch(/Тул/);
+    expect(
+      screen.getAllByText("Изображение носит иллюстративный характер"),
+    ).toHaveLength(5);
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+    expect(container.innerHTML).not.toContain('href="/selection"');
+    for (const [name, href] of [
+      ["Купить участок", "/land#buy"],
+      ["Продать участок", "/land#sell"],
+      ["Земля для бизнеса и инвестиций", "/land#business"],
+      ["Уже выбрали участок? Проверить перед покупкой", "/land#inspect"],
+      ["Перейти к разделу о бизнесе и инвестициях", "/land#business"],
+    ] as const) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(href);
+    }
+    for (const name of [
+      "Обсудить покупку участка",
+      "Проверить выбранный участок",
+      "Обсудить сравнение участков",
+      "Обсудить продажу участка",
+      "Обсудить инвестиционную задачу",
+    ]) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+        "/about#contacts",
+      );
+    }
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее о домах" })
+        .getAttribute("href"),
+    ).toBe("/houses");
+    expect(
+      screen
+        .getByRole("link", { name: "Перейти к выездной проверке" })
         .getAttribute("href"),
     ).toBe("/property-check");
     expect(
       screen
-        .getAllByRole("link", { name: "Сложная ипотека или сделка" })[0]
+        .getByRole("link", { name: "Перейти к сложным сделкам" })
         .getAttribute("href"),
     ).toBe("/expert-review");
-    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее об инвестициях" })
+        .getAttribute("href"),
+    ).toBe("/investments");
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее об ипотеке" })
+        .getAttribute("href"),
+    ).toBe("/mortgage");
+    for (const src of [
+      "/brand/land/01-land-view.webp",
+      "/brand/land/02-road-access.webp",
+      "/brand/land/03-orchard.webp",
+      "/brand/land/04-land-business.webp",
+      "/brand/land/05-land-sunset.webp",
+    ]) {
+      expect(container.querySelector(`img[src="${src}"]`)).not.toBeNull();
+    }
+    expect(
+      container.querySelector('img[src="/brand/mkt-11c/land-house-site.webp"]'),
+    ).toBeNull();
+    expect(
+      container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
+    ).toBe("/brand/elena-portrait.webp");
+    expect(landMetadata.robots).toEqual({ index: false, follow: false });
+    expect(landMetadata.title).toBe("Земельные участки — Основание");
+  });
+
+  it("explains a mortgage without rates, a calculator, or a bank approval", () => {
+    const { container } = render(<MortgagePage />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Ипотека для покупки и строительства недвижимости",
+      }),
+    ).toBeDefined();
+    expect(screen.getByText(/не отдельная ипотечная программа/)).toBeDefined();
+    expect(
+      screen.getByText(/Недостоверное подтверждение дохода не используется/),
+    ).toBeDefined();
+    expect(container.querySelector("#refinance")?.textContent).toMatch(
+      /Снижение ставки не всегда означает экономию/,
+    );
+    expect(
+      screen.getByText(
+        /Решение о предоставлении кредита, его размере и условиях принимает банк/,
+      ),
+    ).toBeDefined();
+    expect(screen.queryByText(/ещё не выложены/)).toBeNull();
+    expect(container.querySelector("form")).toBeNull();
+    expect(screen.getByLabelText("Стоимость недвижимости")).toBeDefined();
+    expect(
+      screen
+        .getByRole("link", { name: "Рассчитать ипотеку" })
+        .getAttribute("href"),
+    ).toBe("/mortgage#calculator");
+    expect(container.innerHTML).not.toContain('href="/selection"');
+    expect(container.textContent).not.toMatch(/Тул/);
+    expect(mortgageMetadata.description).not.toMatch(/Тул/);
+    for (const name of [
+      "Получить консультацию",
+      "Проверить условия для моей семьи",
+      "Обсудить рефинансирование",
+    ]) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+        "/about#contacts",
+      );
+    }
+    expect(
+      screen
+        .getByRole("link", { name: "Выбрать ипотечную программу" })
+        .getAttribute("href"),
+    ).toBe("/mortgage#programs");
+    for (const [name, href] of [
+      [/^Подробнее о новостройках/, "/new-buildings"],
+      [/^Подробнее о вторичном жилье/, "/secondary"],
+      [/^Подробнее о домах/, "/houses"],
+      [/^Подробнее о земельных участках/, "/land"],
+    ] as const) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+        href,
+      );
+    }
+    for (const src of [
+      "/brand/mortgage-page/01-family.webp",
+      "/brand/mortgage-page/02-courtyard.webp",
+      "/brand/mortgage-page/03-kitchen.webp",
+      "/brand/mortgage-page/04-house.webp",
+      "/brand/mortgage-page/05-crimea.webp",
+      "/brand/mortgage-page/06-city.webp",
+    ]) {
+      expect(container.querySelectorAll(`img[src="${src}"]`)).toHaveLength(1);
+    }
+    expect(
+      container.querySelector('img[src="/brand/mkt-11c/mortgage-result.webp"]'),
+    ).toBeNull();
+    expect(
+      screen.getAllByText("Изображение носит иллюстративный характер"),
+    ).toHaveLength(6);
+    expect(
+      container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
+    ).toBe("/brand/experts/mortgage.webp");
+    expect(mortgageMetadata.robots).toEqual({ index: false, follow: false });
+    expect(mortgageMetadata.title).toBe("Ипотека — Основание");
+  });
+
+  it("opens national mortgage guidance and keeps the regional offer secondary", () => {
+    const { container } = render(<MortgagePage />);
+    const programs = container.querySelector("#programs");
+    const disclosures = programs?.querySelectorAll("details");
+    expect(disclosures).toHaveLength(10);
+    expect(disclosures?.[0].open).toBe(true);
+    expect(disclosures?.[1].open).toBe(false);
+    expect(disclosures?.[9].open).toBe(false);
+    expect(container.textContent).not.toMatch(/Другие программы/);
+    expect(container.textContent).not.toMatch(/Тульск/);
+    expect(
+      within(disclosures?.[0] as HTMLElement).getAllByRole("row"),
+    ).toHaveLength(12);
+
+    const family = document.getElementById("family") as HTMLDetailsElement;
+    family.open = false;
+    fireEvent.click(
+      screen.getByRole("link", { name: /Узнать условия семейной ипотеки/ }),
+    );
+    expect(family.open).toBe(true);
+
+    fireEvent.click(
+      within(programs as HTMLElement).getByText("Рыночная ипотека"),
+    );
+    expect(disclosures?.[1].open).toBe(true);
+    fireEvent.click(
+      within(programs as HTMLElement).getByText("ИТ-ипотека"),
+    );
+    expect(disclosures?.[2].open).toBe(true);
+    expect(disclosures?.[8].open).toBe(false);
+  });
+
+  it("uses Elena's approved portraits for each expert direction", () => {
+    const cases = [
+      [MortgagePage, "/brand/experts/mortgage.webp"],
+      [InvestmentsPage, "/brand/experts/investments.webp"],
+      [ServicesPage, "/brand/experts/legal.webp"],
+      [PropertyCheckPage, "/brand/experts/property-inspection.webp"],
+    ] as const;
+
+    for (const [Page, src] of cases) {
+      const { container, unmount } = render(<Page />);
+      const portraits = [
+        ...container.querySelectorAll('img[alt="Елена Бочарова"]'),
+      ];
+      expect(portraits.map((image) => image.getAttribute("src"))).toEqual([
+        src,
+      ]);
+      unmount();
+    }
+  });
+
+  it("gives each new commercial direction its own page without a form or a price", () => {
+    const pages = [
+      [
+        SecondaryHousingPage,
+        secondaryMetadata,
+        "Покупка и продажа квартир на вторичном рынке",
+      ],
+      [
+        HousesPage,
+        housesMetadata,
+        "Покупка, продажа и строительство загородных домов",
+      ],
+      [
+        LandPage,
+        landMetadata,
+        "Покупка, продажа и проверка земельных участков",
+      ],
+      [
+        MortgagePage,
+        mortgageMetadata,
+        "Ипотека для покупки и строительства недвижимости",
+      ],
+      [InvestmentsPage, investmentsMetadata, "Инвестиции"],
+      [ServicesPage, servicesMetadata, "Недвижимость. Ипотека. Сделки."],
+    ] as const;
+
+    for (const [Page, metadata, title] of pages) {
+      const { container, unmount } = render(<Page />);
+      expect(
+        screen.getByRole("heading", { level: 1, name: title }),
+      ).toBeDefined();
+      if (Page !== MortgagePage) {
+        expect(container.querySelector("form, input, textarea")).toBeNull();
+        expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
+      }
+      expect(container.innerHTML).not.toContain('href="/selection"');
+      expect(container.innerHTML).not.toContain("Начать бесплатный подбор");
+      expect(metadata.robots).toEqual({ index: false, follow: false });
+      unmount();
+    }
+
+    expect(screen.queryByRole("heading", { name: "Услуги" })).toBeNull();
+    const { container } = render(<ServicesPage />);
+    expect(screen.getByText("Выездная проверка")).toBeDefined();
+    expect(
+      screen.getByText(/не является юридическим заключением/),
+    ).toBeDefined();
+    expect(screen.getByText(/не техническое обследование/)).toBeDefined();
+    expect(
+      screen.getByText(
+        /Возможность выезда, сроки и стоимость проверки согласуем заранее/,
+      ),
+    ).toBeDefined();
+    expect(container.textContent).not.toMatch(/Тул/);
+    expect(
+      screen.getByText(/Решение об одобрении принимает банк/),
+    ).toBeDefined();
+    expect(screen.getByText(/Доходность не обещается/)).toBeDefined();
+    expect(container.innerHTML).not.toMatch(/рефинанс/i);
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее о проверке недвижимости" })
+        .getAttribute("href"),
+    ).toBe("/property-check");
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее о сложных сделках" })
+        .getAttribute("href"),
+    ).toBe("/expert-review");
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее о новостройках" })
+        .getAttribute("href"),
+    ).toBe("/new-buildings");
+    expect(
+      screen
+        .getByRole("link", { name: "Подробнее о домах" })
+        .getAttribute("href"),
+    ).toBe("/houses");
+    expect(
+      screen
+        .getByRole("link", { name: /Покупаю недвижимость дистанционно/ })
+        .getAttribute("href"),
+    ).toBe("#service-visit");
+    expect(
+      screen
+        .getByRole("link", { name: "Обсудить выездную проверку" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen
+        .getByRole("link", { name: "Обсудить юридическое сопровождение" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    const discuss = screen.getAllByRole("link", {
+      name: "Обсудить мою ситуацию",
+    });
+    expect(discuss).toHaveLength(2);
+    for (const link of discuss) {
+      expect(link.getAttribute("href")).toBe("/about#contacts");
+    }
+    expect(
+      screen
+        .getByRole("link", { name: /Подписаться на канал/ })
+        .getAttribute("href"),
+    ).toBe("https://t.me/centr_nedvegemosti_osnovanie");
+    expect(
+      screen
+        .getByRole("link", { name: /Подписаться на сообщество/ })
+        .getAttribute("href"),
+    ).toBe("https://vk.ru/club231315767");
+    expect(
+      screen
+        .getByRole("link", { name: "Написать Елене в Telegram" })
+        .getAttribute("href"),
+    ).toBe("https://t.me/ELENA_BOCHAROWA");
+    render(<MortgagePage />);
+    expect(
+      screen.getByText(
+        /Решение о предоставлении кредита, его размере и условиях принимает банк/,
+      ),
+    ).toBeDefined();
+    expect(screen.queryByText(/ещё не выложены/)).toBeNull();
   });
 
   it("explains a chosen object without a price, a form, or a client case", () => {
@@ -454,16 +1170,58 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Проверьте объект до аванса и сделки",
+        name: "Проверяю недвижимость перед покупкой.",
       }),
     ).toBeDefined();
     expect(screen.getByText("Дистанционная проверка")).toBeDefined();
     expect(screen.getByText("Выездная проверка")).toBeDefined();
+    expect(
+      screen.getByText(/Проверяю недвижимость по всей России/),
+    ).toBeDefined();
+    expect(container.textContent).not.toMatch(/Тул/);
     expect(screen.getByText(/не полная проверка/)).toBeDefined();
     expect(screen.getByText(/не разбор чьей-то квартиры/)).toBeDefined();
     expect(
-      screen.getByText(/Стоимость на этой странице не указана/),
+      screen.getAllByText(/На этой странице нет тарифа/).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getByText("Можно проверить объект без моего присутствия?"),
     ).toBeDefined();
+    expect(screen.getByText("Что будет в отчёте?")).toBeDefined();
+    expect(screen.getByText("Нужно ли передавать документы?")).toBeDefined();
+    expect(
+      document.querySelector(
+        'img[src="/brand/experts/property-inspection.webp"]',
+      ),
+    ).not.toBeNull();
+    expect(container.innerHTML).toContain(
+      "/brand/mkt-11c/property-check-new-build.webp",
+    );
+    expect(container.innerHTML).toContain(
+      "/brand/mkt-11c/property-check-resale.webp",
+    );
+    expect(container.innerHTML).toContain(
+      "/brand/mkt-11c/property-check-roof.webp",
+    );
+    expect(container.innerHTML).toContain(
+      "/brand/mkt-11c/property-check-boundary.webp",
+    );
+    expect(container.innerHTML).toContain(
+      "/brand/mkt-11c/property-check-commercial.webp",
+    );
+    expect(container.innerHTML).toContain(
+      "/brand/mkt-11c/property-check-site-progress.webp",
+    );
+    for (const sale of [
+      "/brand/new-buildings.webp",
+      "/brand/property/secondary-interior.webp",
+      "/brand/property/houses.webp",
+      "/brand/property/land.webp",
+      "/brand/property/commercial.webp",
+      'src="/brand/investment.webp"',
+    ]) {
+      expect(container.innerHTML).not.toContain(sale);
+    }
     expect(screen.getByText("Елена Бочарова")).toBeDefined();
     expect(screen.getByText("15 лет в недвижимости")).toBeDefined();
     expect(screen.getByText("Высшее юридическое образование")).toBeDefined();
@@ -494,7 +1252,9 @@ describe("public content pages", () => {
     vi.stubEnv("REDS_PUBLIC_DATA_WRITE_MODE", "disabled");
     render(<ExpertReviewPage />);
     expect(
-      screen.getByRole("link", { name: "Написать Елене" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Обсудить сделку" })
+        .getAttribute("href"),
     ).toBe("/about#contacts");
     expect(
       screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
@@ -505,14 +1265,19 @@ describe("public content pages", () => {
     render(<HomePage />);
     expect(
       screen
-        .getByRole("link", { name: "Обсудить задачу с Еленой" })
+        .getByRole("link", { name: "Подробнее об эксперте" })
         .getAttribute("href"),
-    ).toBe("/about#contacts");
-    for (const link of screen.getAllByRole("link", {
-      name: "Начать бесплатный подбор",
-    })) {
-      expect(link.getAttribute("href")).toBe("/selection");
-    }
+    ).toBe("/about");
+    expect(
+      screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
+    ).toBeNull();
+    expect(
+      document.querySelector('img[src="/brand/elena-portrait.webp"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('img[src="/brand/home-cover.webp"]'),
+    ).toBeNull();
+    expect(document.body.innerHTML).not.toContain("/brand/experts/");
   });
 
   it("renders materials with case-study cards linking to their own pages", () => {
@@ -596,9 +1361,15 @@ describe("public content pages", () => {
       screen.queryByText("{{ТРЕБУЕТСЯ ТЕКСТ: контакты оператора}}"),
     ).toBeNull();
     expect(screen.queryByText(/Демо-диалог/)).toBeNull();
+    expect(screen.queryByText(/ТРЕБУЕТСЯ/)).toBeNull();
+    expect(screen.queryByText(/Центр Бизнес|CENTR_BIZNES_INVEST/)).toBeNull();
     expect(
-      screen.getByText("{{ТРЕБУЕТСЯ ДОПОЛНЕНИЕ: обработка данных подбора}}"),
+      screen.getByText(/Сайт не принимает новые запросы через форму/),
     ).toBeDefined();
+    expect(
+      screen.getByText(/не является согласием на обработку/),
+    ).toBeDefined();
+    expect(screen.getByText("711804138503")).toBeDefined();
     expect(privacyMetadata.robots).toEqual({ index: false, follow: false });
   });
 
@@ -607,21 +1378,31 @@ describe("public content pages", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "Публичная оферта на оказание экспертных услуг",
+        name: "Пользовательское соглашение",
       }),
     ).toBeDefined();
     for (const heading of [
-      "1. Термины",
-      "2. Акцепт оферты",
-      "3. Порядок оказания услуг",
-      "4. Результат и ответственность",
-      "5. Оплата и возврат",
-      "6. Конфиденциальность",
-      "7. Реквизиты и связь",
+      "1. Кто оказывает услуги",
+      "2. Как появляется договор",
+      "3. Как проходит работа",
+      "4. Результат",
+      "5. Оплата",
+      "6. Персональные данные",
+      "7. Контакты",
       "8. Заключительные положения",
     ]) {
       expect(screen.getByRole("heading", { name: heading })).toBeDefined();
     }
+    expect(screen.queryByText(/Центр Бизнес|скрининг/)).toBeNull();
+    expect(
+      screen.queryByRole("heading", { name: /Публичная оферта/ }),
+    ).toBeNull();
+    expect(screen.getByText(/не согласованная оферта/)).toBeDefined();
+    expect(screen.getAllByText(/711804138503/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/324710000082672/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(/не ограничивает право потребителя выбрать суд/),
+    ).toBeDefined();
     expect(screen.getByText(cbiContacts.phone.label)).toBeDefined();
     expect(
       screen.getAllByText(cbiContacts.telegramChannels[0].label).length,

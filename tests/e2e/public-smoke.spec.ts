@@ -9,13 +9,14 @@ test("primary navigation has no dead application links", async ({ page }) => {
   await page.goto("/");
   const viewport = page.viewportSize();
   const navigation =
-    viewport && viewport.width <= 820
+    viewport && viewport.width <= 1180
       ? page.locator("details.site-menu").getByRole("navigation", {
           name: "Меню разделов",
         })
       : page.locator(".site-nav");
-  if (viewport && viewport.width <= 820)
+  if (viewport && viewport.width <= 1180)
     await page.getByText("Меню", { exact: true }).click();
+  else await page.locator("details.site-nav-group summary").click();
   const hrefs = await navigation
     .getByRole("link")
     .evaluateAll((links) =>

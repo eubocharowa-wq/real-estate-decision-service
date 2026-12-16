@@ -11,7 +11,7 @@ type PublicLayoutProps = Readonly<{
 // so it never renders the public chrome — AGENTS.md §85.
 export default function PublicLayout({ children }: PublicLayoutProps) {
   return (
-    <>
+    <div className="commercial-shell">
       <a className="skip-link" href="#main-content">
         Перейти к основному содержанию
       </a>
@@ -19,6 +19,6 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
       <SiteHeader />
       <main id="main-content">{children}</main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

@@ -2,8 +2,12 @@ name: GitHub Pages static preview
 
 on:
   push:
+    # Commercial pages live on the draft branch until they are merged.
+    # A push to main would otherwise republish the 6 December snapshot
+    # over the current static site. Return this trigger to main when
+    # that branch contains the accepted commercial pages.
     branches:
-      - main
+      - codex/site-concept-home
   workflow_dispatch:
 
 permissions:
@@ -13,7 +17,8 @@ permissions:
 
 concurrency:
   group: github-pages-static-preview
-  cancel-in-progress: false
+  # A later stage must not be overwritten by an older export that finishes last.
+  cancel-in-progress: true
 
 jobs:
   build:
