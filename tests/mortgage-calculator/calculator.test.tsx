@@ -29,7 +29,7 @@ describe("mortgage calculator interaction", () => {
     const { container } = render(<MortgageCalculator />);
     expect(
       screen.getByRole("heading", {
-        name: "Рассчитайте будущий ипотечный платёж.",
+        name: "Какой ежемесячный платёж подходит вашей семье?",
       }),
     ).toBeDefined();
     expect(screen.getByText(/условный пример/)).toBeDefined();

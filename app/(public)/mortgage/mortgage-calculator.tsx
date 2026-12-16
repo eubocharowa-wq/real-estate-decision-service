@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 
 import {
@@ -388,7 +388,7 @@ function ScenarioPanel({
   );
 }
 
-export function MortgageCalculator() {
+export function MortgageCalculator({ aside }: { aside?: ReactNode }) {
   const [programMode, setProgramMode] = useState(false);
   const [current, setCurrent] = useState<Draft>(exampleDraft);
   const [alternative, setAlternative] = useState<Draft | null>(null);
@@ -426,12 +426,14 @@ export function MortgageCalculator() {
     >
       <div className="mortgage-wrap">
         <h2 id="mortgage-calculator-title">
-          Рассчитайте будущий ипотечный платёж.
+          Какой ежемесячный платёж подходит вашей семье?
         </h2>
         <p className="mortgage-lead">
           Сравните разные условия кредитования и оцените будущие расходы перед
           покупкой недвижимости.
         </p>
+        <div className="mortgage-calc-layout">
+        <div>
         <p className="mortgage-calc-note">
           {programMode
             ? "Режим программы «Региональная ипотека Сбера · Крым и Севастополь»: ставка 8% считается только на срок до 15 лет. Это предварительный локальный расчёт, не решение банка и не проверка объекта."
@@ -542,6 +544,9 @@ export function MortgageCalculator() {
           >
             Обсудить условия ипотеки
           </Link>
+        </div>
+        </div>
+        {aside}
         </div>
       </div>
     </section>

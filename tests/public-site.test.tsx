@@ -913,16 +913,16 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Ипотека. Важно не просто получить одобрение, а выбрать подходящие условия.",
+        name: "Ипотека для покупки и строительства недвижимости",
       }),
     ).toBeDefined();
     expect(screen.getByText(/не отдельная ипотечная программа/)).toBeDefined();
     expect(
       screen.getByText(/Недостоверное подтверждение дохода не используется/),
     ).toBeDefined();
-    expect(
-      screen.getByText(/Снижение ставки не всегда означает экономию/),
-    ).toBeDefined();
+    expect(container.querySelector("#refinance")?.textContent).toMatch(
+      /Снижение ставки не всегда означает экономию/,
+    );
     expect(
       screen.getByText(
         /Решение о предоставлении кредита, его размере и условиях принимает банк/,
@@ -935,11 +935,13 @@ describe("public content pages", () => {
       screen
         .getByRole("link", { name: "Рассчитать ипотеку" })
         .getAttribute("href"),
-    ).toBe("#calculator");
+    ).toBe("/mortgage#calculator");
     expect(container.innerHTML).not.toContain('href="/selection"');
+    expect(container.textContent).not.toMatch(/Тул/);
+    expect(mortgageMetadata.description).not.toMatch(/Тул/);
     for (const name of [
-      "Обсудить вашу ситуацию",
-      "Обсудить мою ситуацию",
+      "Получить консультацию",
+      "Проверить условия для моей семьи",
       "Обсудить рефинансирование",
     ]) {
       expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
@@ -948,22 +950,35 @@ describe("public content pages", () => {
     }
     expect(
       screen
-        .getByRole("link", { name: "Разобраться в ипотечных программах" })
+        .getByRole("link", { name: "Выбрать ипотечную программу" })
         .getAttribute("href"),
-    ).toBe("#programs");
+    ).toBe("/mortgage#programs");
     for (const [name, href] of [
-      [/^Новостройки/, "/new-buildings"],
-      [/^Вторичное жильё/, "/secondary"],
-      [/^Дома и строительство/, "/houses"],
-      [/^Земельные участки/, "/land"],
+      [/^Подробнее о новостройках/, "/new-buildings"],
+      [/^Подробнее о вторичном жилье/, "/secondary"],
+      [/^Подробнее о домах/, "/houses"],
+      [/^Подробнее о земельных участках/, "/land"],
     ] as const) {
       expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
         href,
       );
     }
+    for (const src of [
+      "/brand/mortgage-page/01-family.webp",
+      "/brand/mortgage-page/02-courtyard.webp",
+      "/brand/mortgage-page/03-kitchen.webp",
+      "/brand/mortgage-page/04-house.webp",
+      "/brand/mortgage-page/05-crimea.webp",
+      "/brand/mortgage-page/06-city.webp",
+    ]) {
+      expect(container.querySelectorAll(`img[src="${src}"]`)).toHaveLength(1);
+    }
     expect(
       container.querySelector('img[src="/brand/mkt-11c/mortgage-result.webp"]'),
-    ).not.toBeNull();
+    ).toBeNull();
+    expect(
+      screen.getAllByText("Изображение носит иллюстративный характер"),
+    ).toHaveLength(6);
     expect(
       container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
     ).toBe("/brand/experts/mortgage.webp");
@@ -975,28 +990,32 @@ describe("public content pages", () => {
     const { container } = render(<MortgagePage />);
     const programs = container.querySelector("#programs");
     const disclosures = programs?.querySelectorAll("details");
-    expect(disclosures).toHaveLength(4);
+    expect(disclosures).toHaveLength(10);
     expect(disclosures?.[0].open).toBe(true);
     expect(disclosures?.[1].open).toBe(false);
-    expect(disclosures?.[3].open).toBe(false);
+    expect(disclosures?.[9].open).toBe(false);
+    expect(container.textContent).not.toMatch(/Другие программы/);
+    expect(container.textContent).not.toMatch(/Тульск/);
     expect(
       within(disclosures?.[0] as HTMLElement).getAllByRole("row"),
-    ).toHaveLength(6);
+    ).toHaveLength(12);
+
+    const family = document.getElementById("family") as HTMLDetailsElement;
+    family.open = false;
+    fireEvent.click(
+      screen.getByRole("link", { name: /Узнать условия семейной ипотеки/ }),
+    );
+    expect(family.open).toBe(true);
 
     fireEvent.click(
       within(programs as HTMLElement).getByText("Рыночная ипотека"),
     );
     expect(disclosures?.[1].open).toBe(true);
     fireEvent.click(
-      within(programs as HTMLElement).getByText(
-        "Другие программы и способы финансирования",
-      ),
+      within(programs as HTMLElement).getByText("ИТ-ипотека"),
     );
     expect(disclosures?.[2].open).toBe(true);
-    expect(
-      within(disclosures?.[2] as HTMLElement).getByText("ИТ-ипотека"),
-    ).toBeDefined();
-    expect(disclosures?.[3].open).toBe(false);
+    expect(disclosures?.[8].open).toBe(false);
   });
 
   it("uses Elena's approved portraits for each expert direction", () => {
@@ -1039,7 +1058,7 @@ describe("public content pages", () => {
       [
         MortgagePage,
         mortgageMetadata,
-        "Ипотека. Важно не просто получить одобрение, а выбрать подходящие условия.",
+        "Ипотека для покупки и строительства недвижимости",
       ],
       [InvestmentsPage, investmentsMetadata, "Инвестиции"],
       [ServicesPage, servicesMetadata, "Недвижимость. Ипотека. Сделки."],

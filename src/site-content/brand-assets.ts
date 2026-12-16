@@ -69,6 +69,15 @@ export const brandAssets = {
     construction: "/brand/houses/04-construction.webp",
     terrace: "/brand/houses/05-terrace-evening.webp",
   },
+  /** Approved mortgage scenes used only on /mortgage. */
+  mortgageScenes: {
+    family: "/brand/mortgage-page/01-family.webp",
+    courtyard: "/brand/mortgage-page/02-courtyard.webp",
+    kitchen: "/brand/mortgage-page/03-kitchen.webp",
+    house: "/brand/mortgage-page/04-house.webp",
+    crimea: "/brand/mortgage-page/05-crimea.webp",
+    city: "/brand/mortgage-page/06-city.webp",
+  },
   /** Approved resale scenes used only on /secondary. */
   secondaryScenes: {
     purpose: "/brand/secondary/night-river.webp",
