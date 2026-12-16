@@ -14,7 +14,7 @@ import { commercialRobots, DirectionContacts } from "../direction-page";
 export const metadata: Metadata = {
   title: "Новостройки — Основание",
   description:
-    "Елена Бочарова помогает оценить новостройку для жизни, аренды или перепродажи. Сравнение квартир, документов и стоимости до бронирования. Тула и другие регионы по запросу.",
+    "Елена Бочарова помогает оценить новостройку для жизни, аренды или перепродажи. Сравнение квартир, документов и стоимости до бронирования.",
   robots: commercialRobots,
 };
 
@@ -236,9 +236,6 @@ export default function NewBuildingsGuidePage() {
           <p className="buildings-expert-name">{publicProfile.name}</p>
           <p>{publicProfile.experience}.</p>
           <p>{publicProfile.education}.</p>
-          <p className="buildings-hero-scope">
-            В первую очередь — Тула и область. Другой регион обсудим отдельно.
-          </p>
         </div>
       </section>
 

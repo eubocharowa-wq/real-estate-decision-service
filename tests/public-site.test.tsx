@@ -530,8 +530,8 @@ describe("public content pages", () => {
     ).toBeDefined();
     expect(screen.queryByText(/Гид по новостройкам/)).toBeNull();
     expect(screen.queryByText(/Публичный каталог/)).toBeNull();
-    expect(screen.getByText(/В первую очередь — Тула и область/)).toBeDefined();
-    expect(screen.getByText(/Другой регион обсудим отдельно/)).toBeDefined();
+    expect(screen.queryByText(/Тула и область/)).toBeNull();
+    expect(newBuildingsMetadata.description).not.toMatch(/Тул/);
     expect(
       screen.getByRole("heading", {
         name: "Цель покупки задаёт критерии выбора",
@@ -688,7 +688,7 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Загородные дома в Туле и Тульской области",
+        name: "Покупка, продажа и строительство загородных домов",
       }),
     ).toBeDefined();
     expect(
@@ -705,8 +705,10 @@ describe("public content pages", () => {
       screen.getByText(/Решение об одобрении принимает банк/),
     ).toBeDefined();
     expect(
-      screen.getByText(/Первый регион работы — Тула и Тульская область/),
+      screen.getByText(/Работаю с загородной недвижимостью по всей России/),
     ).toBeDefined();
+    expect(container.textContent).not.toMatch(/Тул/);
+    expect(housesMetadata.description).not.toMatch(/Тул/);
     expect(
       screen.getAllByText("Изображение носит иллюстративный характер"),
     ).toHaveLength(5);
@@ -976,7 +978,7 @@ describe("public content pages", () => {
       [
         HousesPage,
         housesMetadata,
-        "Загородные дома в Туле и Тульской области",
+        "Покупка, продажа и строительство загородных домов",
       ],
       [
         LandPage,
@@ -1014,7 +1016,12 @@ describe("public content pages", () => {
       screen.getByText(/не является юридическим заключением/),
     ).toBeDefined();
     expect(screen.getByText(/не техническое обследование/)).toBeDefined();
-    expect(screen.getByText(/Тула и Тульская область/)).toBeDefined();
+    expect(
+      screen.getByText(
+        /Возможность выезда, сроки и стоимость проверки согласуем заранее/,
+      ),
+    ).toBeDefined();
+    expect(container.textContent).not.toMatch(/Тул/);
     expect(
       screen.getByText(/Решение об одобрении принимает банк/),
     ).toBeDefined();
@@ -1098,6 +1105,10 @@ describe("public content pages", () => {
     ).toBeDefined();
     expect(screen.getByText("Дистанционная проверка")).toBeDefined();
     expect(screen.getByText("Выездная проверка")).toBeDefined();
+    expect(
+      screen.getByText(/Проверяю недвижимость по всей России/),
+    ).toBeDefined();
+    expect(container.textContent).not.toMatch(/Тул/);
     expect(screen.getByText(/не полная проверка/)).toBeDefined();
     expect(screen.getByText(/не разбор чьей-то квартиры/)).toBeDefined();
     expect(
