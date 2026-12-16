@@ -764,7 +764,7 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Земельные участки в Туле и Тульской области",
+        name: "Покупка, продажа и проверка земельных участков",
       }),
     ).toBeDefined();
     expect(
@@ -781,8 +781,10 @@ describe("public content pages", () => {
       screen.getByText(/Окончательное решение об одобрении принимает банк/),
     ).toBeDefined();
     expect(
-      screen.getByText(/Первый регион работы — Тула и Тульская область/),
+      screen.getByText(/Работаю с земельными участками по всей России/),
     ).toBeDefined();
+    expect(container.textContent).not.toMatch(/Тул/);
+    expect(landMetadata.description).not.toMatch(/Тул/);
     expect(
       screen.getAllByText("Изображение носит иллюстративный характер"),
     ).toHaveLength(5);
@@ -979,7 +981,7 @@ describe("public content pages", () => {
       [
         LandPage,
         landMetadata,
-        "Земельные участки в Туле и Тульской области",
+        "Покупка, продажа и проверка земельных участков",
       ],
       [
         MortgagePage,
