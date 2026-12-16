@@ -53,6 +53,14 @@ export const brandAssets = {
     secondaryInterior: "/brand/mkt-11c/secondary-life.webp",
     commercial: "/brand/mkt-11c/investments-shopfront.webp",
   },
+  /** Approved land scenes used only on /land. */
+  landScenes: {
+    view: "/brand/land/01-land-view.webp",
+    access: "/brand/land/02-road-access.webp",
+    orchard: "/brand/land/03-orchard.webp",
+    business: "/brand/land/04-land-business.webp",
+    sunset: "/brand/land/05-land-sunset.webp",
+  },
   /** Approved country-house scenes used only on /houses. */
   houseScenes: {
     garden: "/brand/houses/01-house-garden.webp",

@@ -764,7 +764,7 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Земельные участки. Важно понимать, что на этой земле можно реализовать.",
+        name: "Земельные участки в Туле и Тульской области",
       }),
     ).toBeDefined();
     expect(
@@ -776,6 +776,7 @@ describe("public content pages", () => {
       screen.getByText(/Возможность строительства подтверждают документы/),
     ).toBeDefined();
     expect(screen.getByText(/доходность не гарантируются/)).toBeDefined();
+    expect(screen.getByText(/Срок продажи и цена не гарантируются/)).toBeDefined();
     expect(
       screen.getByText(/Окончательное решение об одобрении принимает банк/),
     ).toBeDefined();
@@ -783,15 +784,26 @@ describe("public content pages", () => {
       screen.getByText(/Первый регион работы — Тула и Тульская область/),
     ).toBeDefined();
     expect(
-      screen.getByText(/не конкретный объект и не панорама города/),
-    ).toBeDefined();
+      screen.getAllByText("Изображение носит иллюстративный характер"),
+    ).toHaveLength(5);
     expect(container.querySelector("form, input, textarea")).toBeNull();
     expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
     expect(container.innerHTML).not.toContain('href="/selection"');
+    for (const [name, href] of [
+      ["Купить участок", "/land#buy"],
+      ["Продать участок", "/land#sell"],
+      ["Земля для бизнеса и инвестиций", "/land#business"],
+      ["Уже выбрали участок? Проверить перед покупкой", "/land#inspect"],
+      ["Перейти к разделу о бизнесе и инвестициях", "/land#business"],
+    ] as const) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(href);
+    }
     for (const name of [
-      "Помогите мне выбрать участок",
+      "Обсудить покупку участка",
+      "Проверить выбранный участок",
+      "Сравнить мои варианты",
+      "Обсудить продажу участка",
       "Обсудить инвестиционную задачу",
-      "Обсудить выбранный участок",
     ]) {
       expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
         "/about#contacts",
@@ -799,14 +811,19 @@ describe("public content pages", () => {
     }
     expect(
       screen
-        .getByRole("link", { name: "Я уже нашёл участок" })
-        .getAttribute("href"),
-    ).toBe("#chosen");
-    expect(
-      screen
         .getByRole("link", { name: "Подробнее о домах" })
         .getAttribute("href"),
     ).toBe("/houses");
+    expect(
+      screen
+        .getByRole("link", { name: "Перейти к выездной проверке" })
+        .getAttribute("href"),
+    ).toBe("/property-check");
+    expect(
+      screen
+        .getByRole("link", { name: "Перейти к сложным сделкам" })
+        .getAttribute("href"),
+    ).toBe("/expert-review");
     expect(
       screen
         .getByRole("link", { name: "Подробнее об инвестициях" })
@@ -817,9 +834,18 @@ describe("public content pages", () => {
         .getByRole("link", { name: "Подробнее об ипотеке" })
         .getAttribute("href"),
     ).toBe("/mortgage");
+    for (const src of [
+      "/brand/land/01-land-view.webp",
+      "/brand/land/02-road-access.webp",
+      "/brand/land/03-orchard.webp",
+      "/brand/land/04-land-business.webp",
+      "/brand/land/05-land-sunset.webp",
+    ]) {
+      expect(container.querySelector(`img[src="${src}"]`)).not.toBeNull();
+    }
     expect(
       container.querySelector('img[src="/brand/mkt-11c/land-house-site.webp"]'),
-    ).not.toBeNull();
+    ).toBeNull();
     expect(
       container.querySelector('img[alt="Елена Бочарова"]')?.getAttribute("src"),
     ).toBe("/brand/elena-portrait.webp");
@@ -953,7 +979,7 @@ describe("public content pages", () => {
       [
         LandPage,
         landMetadata,
-        "Земельные участки. Важно понимать, что на этой земле можно реализовать.",
+        "Земельные участки в Туле и Тульской области",
       ],
       [
         MortgagePage,

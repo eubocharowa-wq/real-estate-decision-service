@@ -1,318 +1,150 @@
-import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import {
-  brandAssets,
-  illustrationCaption,
-} from "../../../src/site-content/brand-assets";
+import { brandAssets } from "../../../src/site-content/brand-assets";
 import { publicProfile } from "../../../src/site-content/public-profile";
 import { BrandImage } from "../brand-media";
 import { CommunitySubscribe } from "../community-subscribe";
 import { commercialRobots, DirectionContacts } from "../direction-page";
+import { LandSectionLink, RestoreLandSection } from "./section-link";
 
 export const metadata: Metadata = {
   title: "Земельные участки — Основание",
   description:
-    "Елена Бочарова помогает выбрать земельный участок, разобраться в документах, ограничениях и возможностях использования. Тула и Тульская область — первый регион работы. Это не каталог объявлений.",
+    "Помогу понять, подходит ли участок для дома, бизнеса или инвестиций. Проверю документы, ограничения и условия подключения. Тула и Тульская область — первый регион работы.",
   robots: commercialRobots,
 };
 
-const situations = [
+const illustrationCaption = "Изображение носит иллюстративный характер";
+
+const purposes = [
   {
-    title: "Ищу участок для строительства дома",
-    text: "Хочу подобрать землю, подходящую для строительства и постоянного проживания.",
-    href: "#for-house",
-    icon: "build",
+    title: "Для строительства жилого дома",
+    text: "Поместится ли дом нужной площади и планировки, где встанут постройки, как подъедет техника, что с коммуникациями и с инфраструктурой рядом.",
   },
   {
-    title: "Выбираю участок для загородного отдыха",
-    text: "Важно понимать особенности расположения, окружения и доступности коммуникаций.",
-    href: "#utilities",
-    icon: "rest",
+    title: "Для загородного отдыха",
+    text: "Окружение, расстояние от города, приватность, доезд в сезон, возможности благоустройства и расходы на содержание территории.",
   },
   {
-    title: "Уже нашёл участок",
-    text: "Хочу проверить документы и ограничения до внесения задатка.",
-    href: "#chosen",
-    icon: "found",
-  },
-  {
-    title: "Сравниваю несколько участков",
-    text: "Хочу понять различия, возможности использования и обоснованность стоимости.",
-    href: "#checks",
-    icon: "compare",
-  },
-  {
-    title: "Покупаю землю для бизнеса",
-    text: "Необходимо разобраться, соответствует ли участок планируемому виду деятельности.",
-    href: "#business",
-    icon: "business",
-  },
-  {
-    title: "Рассматриваю землю как инвестицию",
-    text: "Хочу оценить перспективы использования, дополнительные расходы и возможные риски.",
-    href: "#business",
-    icon: "invest",
+    title: "Для бизнеса и инвестиций",
+    text: "Совпадает ли земля с предполагаемым проектом, что на ней можно делать, какие ограничения уже видны и каких затрат потребует освоение.",
   },
 ] as const;
 
-const checks = [
+const inspections = [
   {
-    title: "Категория земель",
-    text: "Сведения о категории земли и связанных с ней условиях использования.",
-    icon: "category",
+    title: "Права на землю и документы",
+    text: "Собственники, основания возникновения права, обременения и права третьих лиц.",
   },
   {
-    title: "Вид разрешённого использования",
-    text: "Соответствие разрешённого использования вашим планам.",
-    icon: "use",
+    title: "Назначение и возможности использования",
+    text: "Категория земель, вид разрешённого использования, территориальная зона, градостроительные требования, охранные и другие ограничительные зоны.",
   },
   {
-    title: "Границы участка",
-    text: "Наличие сведений о границах в ЕГРН, площадь и конфигурация участка.",
-    icon: "bounds",
+    title: "Границы и особенности участка",
+    text: "Сведения ЕГРН, площадь, конфигурация, фактическое расположение ограждений, рельеф и видимые признаки подтопления.",
   },
   {
-    title: "Градостроительные ограничения",
-    text: "Территориальная зона, параметры возможной застройки и действующие ограничения.",
-    icon: "plan",
+    title: "Подъезд и коммуникации",
+    text: "Фактический и правовой доступ к участку, электричество, газ, вода, канализация, доступная мощность и условия подключения.",
   },
   {
-    title: "Зоны с особыми условиями использования",
-    text: "Доступные сведения об охранных, санитарных и других ограничительных зонах.",
-    icon: "zone",
-  },
-  {
-    title: "Права и обременения",
-    text: "Право собственности, ограничения распоряжения землёй и права третьих лиц.",
-    icon: "rights",
-  },
-  {
-    title: "Подъездные пути",
-    text: "Фактическая доступность участка и правовые основания доступа к нему.",
-    icon: "road",
-  },
-  {
-    title: "Инженерные коммуникации",
-    text: "Наличие сетей, условия и возможные расходы на подключение.",
-    icon: "utilities",
-  },
-  {
-    title: "Рельеф и особенности территории",
-    text: "Уклон, видимые признаки подтопления, особенности поверхности и необходимость дополнительных исследований.",
-    icon: "relief",
-  },
-  {
-    title: "Окружение",
-    text: "Соседняя застройка, инфраструктура, транспорт и возможные источники неудобств.",
-    icon: "around",
-  },
-  {
-    title: "Рыночная стоимость",
-    text: "Сравнение предложений с учётом расположения, характеристик и возможностей использования земли.",
-    icon: "price",
-  },
-  {
-    title: "Дополнительные расходы",
-    text: "Подготовка территории, коммуникации, подъездные пути и другие необходимые работы.",
-    icon: "costs",
+    title: "Расположение и окружение",
+    text: "Соседние объекты, дороги, инфраструктура, окружающая застройка и возможные источники неудобств.",
   },
 ] as const;
 
-const housePoints = [
-  "возможность размещения жилого дома;",
-  "размеры и конфигурацию участка;",
-  "градостроительные требования;",
-  "расположение инженерных сетей;",
-  "доступ строительной техники;",
-  "особенности рельефа;",
-  "будущие расходы на подготовку территории.",
-] as const;
-
-const utilityPoints = [
-  "доступную электрическую мощность;",
-  "условия газоснабжения;",
-  "организацию водоснабжения;",
-  "устройство канализации;",
-  "подготовку подъездных путей;",
-  "планировку и благоустройство территории.",
-] as const;
-
-const businessPoints = [
-  "допустимые виды использования;",
-  "градостроительные ограничения;",
-  "доступность коммуникаций;",
-  "транспортную доступность;",
-  "предполагаемые затраты на освоение;",
-  "возможные сценарии развития;",
-  "обстоятельства, влияющие на дальнейшую продажу.",
-] as const;
-
-const outcomes = [
-  "Сравнение подходящих участков.",
-  "Понимание возможностей использования земли.",
-  "Перечень существенных ограничений.",
-  "Оценка обоснованности стоимости.",
-  "Перечень дополнительных расходов и открытых вопросов.",
+const buyerResults = [
+  "Сравнение характеристик земельных участков.",
+  "Перечень выявленных ограничений.",
+  "Оценку обоснованности стоимости.",
+  "Перечень дополнительных расходов.",
+  "Вопросы, требующие подтверждения.",
   "Рекомендации по дальнейшим действиям.",
 ] as const;
 
-function LineIcon({ name }: { name: string }) {
-  const common = {
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.5,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  };
-  const paths: Record<string, ReactNode> = {
-    build: (
-      <>
-        <path d="M4 20h16" />
-        <path d="M6 20V8l6-3 6 3v12" />
-        <path d="M9 20v-4h6v4" />
-      </>
-    ),
-    rest: (
-      <>
-        <path d="M3 18h18" />
-        <path d="M5 18c2-4 4-6 7-6s5 2 7 6" />
-        <path d="M12 12V6" />
-      </>
-    ),
-    found: (
-      <>
-        <circle cx="11" cy="11" r="6" />
-        <path d="m20 20-4.2-4.2" />
-      </>
-    ),
-    compare: (
-      <>
-        <path d="M8 6h11M8 12h11M8 18h11" />
-        <path d="M4 6h.01M4 12h.01M4 18h.01" />
-      </>
-    ),
-    business: (
-      <>
-        <rect x="4" y="8" width="16" height="12" rx="1" />
-        <path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-      </>
-    ),
-    invest: (
-      <>
-        <path d="M4 18V10M10 18V6M16 18v-5M20 18V8" />
-      </>
-    ),
-    category: (
-      <>
-        <path d="M4 6h16M4 12h16M4 18h10" />
-      </>
-    ),
-    use: (
-      <>
-        <rect x="4" y="4" width="16" height="16" rx="1" />
-        <path d="M8 12h8M12 8v8" />
-      </>
-    ),
-    bounds: (
-      <>
-        <path d="M5 5h6v6H5zM13 13h6v6h-6z" />
-        <path d="M11 8h2M8 11v2M16 11v2M13 16h-2" />
-      </>
-    ),
-    plan: (
-      <>
-        <path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" />
-        <path d="M14 3.5V8h4M9 13h6" />
-      </>
-    ),
-    zone: (
-      <>
-        <path d="M12 3 4 7v6c0 4.2 3.2 6.8 8 8 4.8-1.2 8-3.8 8-8V7l-8-4Z" />
-      </>
-    ),
-    rights: (
-      <>
-        <rect x="5" y="11" width="14" height="9" rx="1" />
-        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-      </>
-    ),
-    road: (
-      <>
-        <path d="M4 18h16" />
-        <path d="M7 18 10 6h4l3 12" />
-        <path d="M9 12h6" />
-      </>
-    ),
-    utilities: (
-      <>
-        <path d="M13 3 6 13h5l-1 8 8-12h-5l0-6Z" />
-      </>
-    ),
-    relief: (
-      <>
-        <path d="M3 18 9 8l4 6 3-3 5 7" />
-      </>
-    ),
-    around: (
-      <>
-        <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" />
-        <circle cx="12" cy="11" r="2" />
-      </>
-    ),
-    price: (
-      <>
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-        <path d="M8 8h8M8 12h5M8 16h6" />
-      </>
-    ),
-    costs: (
-      <>
-        <rect x="4" y="5" width="16" height="15" rx="2" />
-        <path d="M8 3v4M16 3v4M4 10h16" />
-      </>
-    ),
-  };
-  return (
-    <svg className="land-icon" {...common}>
-      {paths[name]}
-    </svg>
-  );
-}
+const plotOne = [
+  "Ниже стоимость приобретения.",
+  "Требуется подготовка территории.",
+  "Необходимо организовать подъезд.",
+  "Условия подключения сетей предстоит выяснить.",
+] as const;
+
+const plotTwo = [
+  "Выше стоимость приобретения.",
+  "Территория подготовлена.",
+  "Обустроен въезд.",
+  "Электричество подключено.",
+] as const;
+
+const businessUses = [
+  "Коммерческая недвижимость.",
+  "Гостиничные проекты и загородные комплексы.",
+  "Базы отдыха и туристические объекты.",
+  "Складские и производственные помещения.",
+  "Жилищное строительство.",
+] as const;
+
+const investmentPoints = [
+  "Обоснованность стоимости приобретения.",
+  "Существующий и потенциальный спрос.",
+  "Возможные сценарии использования.",
+  "Расходы на освоение и содержание.",
+  "Факторы, влияющие на ликвидность.",
+  "Возможности последующей продажи.",
+  "Риски и обстоятельства, ограничивающие проект.",
+] as const;
+
+const financePoints = [
+  "Приобретение земли за собственные средства.",
+  "Возможность использования ипотечных программ.",
+  "Покупка участка с последующим строительством.",
+  "Требования банка к земле и проекту.",
+  "Первоначальный взнос и дополнительные расходы.",
+] as const;
 
 export default function LandPage() {
   return (
     <div className="land-page">
+      <RestoreLandSection />
       <section className="land-hero" aria-labelledby="land-title">
         <div className="land-hero-copy">
           <h1 id="land-title">
-            Земельные участки. Важно понимать, что на этой земле можно
-            реализовать.
+            Земельные участки в Туле и Тульской области
           </h1>
           <div className="land-hero-text">
             <p>
-              Помогу выбрать участок, разобраться в документах, ограничениях и
-              возможностях его использования.
+              Планируете строительство дома, развитие бизнеса или приобретение
+              земли для инвестиций?
             </p>
             <p>
-              Красивый участок не всегда подходит для строительства. До покупки
-              важно понимать, какие возможности и ограничения у него есть.
+              Помогу определить, насколько участок соответствует вашим планам.
+              Проверю документы, ограничения и условия подключения
+              коммуникаций. Оценю предстоящие расходы на освоение территории.
+            </p>
+            <p>
+              Если вы собственник, обсудим преимущества участка и
+              обоснованность его стоимости.
             </p>
           </div>
         </div>
         <div className="land-hero-action">
-          <Link
-            className="button button-primary"
-            href={publicProfile.contactsHref}
+          <LandSectionLink section="buy" className="button button-primary">
+            Купить участок
+          </LandSectionLink>
+          <LandSectionLink section="sell" className="button button-secondary">
+            Продать участок
+          </LandSectionLink>
+          <LandSectionLink
+            section="business"
+            className="button button-secondary"
           >
-            Помогите мне выбрать участок
-          </Link>
-          <a className="button button-secondary" href="#chosen">
-            Я уже нашёл участок
-          </a>
+            Земля для бизнеса и инвестиций
+          </LandSectionLink>
+          <LandSectionLink section="inspect" className="land-inline-link">
+            Уже выбрали участок? Проверить перед покупкой
+          </LandSectionLink>
         </div>
         <figure className="land-hero-portrait">
           <BrandImage
@@ -331,156 +163,325 @@ export default function LandPage() {
       </section>
 
       <section
-        className="land-band land-band-light"
-        aria-labelledby="land-tasks"
+        className="land-band land-band-navy"
+        id="buy"
+        aria-labelledby="land-buy"
       >
         <div className="land-wrap">
-          <h2 id="land-tasks">С какой задачей вы пришли?</h2>
-          <ul className="land-situation-grid">
-            {situations.map((situation) => (
-              <li key={situation.title}>
-                <a className="land-situation" href={situation.href}>
-                  <LineIcon name={situation.icon} />
-                  <h3>{situation.title}</h3>
-                  <p>{situation.text}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="land-split">
+            <figure className="land-scene">
+              <BrandImage
+                src={brandAssets.landScenes.view}
+                alt="Участок на склоне к реке: лужайка между домами, берёзы и дорога"
+                width={1200}
+                height={900}
+              />
+              <figcaption>{illustrationCaption}</figcaption>
+            </figure>
+            <div>
+              <h2 id="land-buy">Для каких целей вы приобретаете землю?</h2>
+              <ul className="land-purpose-list">
+                {purposes.map((item) => (
+                  <li key={item.title}>
+                    <article className="land-check">
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                      {item.title === "Для бизнеса и инвестиций" ? (
+                        <p>
+                          <LandSectionLink
+                            section="business"
+                            className="land-card-link"
+                          >
+                            Перейти к разделу о бизнесе и инвестициях
+                          </LandSectionLink>
+                        </p>
+                      ) : null}
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <h2 id="for-house">
+            Как выбрать участок под конкретный проект дома
+          </h2>
+          <p>
+            Если вы уже определились с проектом дома, важно сопоставить его
+            размеры и планировку с характеристиками участка.
+          </p>
+          <p>
+            Площадь земли, конфигурация, рельеф и действующие ограничения могут
+            повлиять на расположение дома и стоимость строительства.
+          </p>
+          <p>
+            Возможность строительства подтверждают документы и действующие
+            ограничения.
+          </p>
+          <Link className="button button-primary" href={publicProfile.contactsHref}>
+            Обсудить покупку участка
+          </Link>
+          <p>
+            <Link className="land-card-link" href="/houses">
+              Подробнее о домах
+            </Link>
+          </p>
         </div>
       </section>
 
       <section
-        className="land-band land-band-navy"
-        id="checks"
-        aria-labelledby="land-checks"
+        className="land-band land-band-light"
+        id="inspect"
+        aria-labelledby="land-inspect"
       >
+        <div id="checks" className="land-alias" />
+        <div id="chosen" className="land-alias" />
         <div className="land-wrap">
-          <h2 id="land-checks">Что важно проверить перед покупкой земли</h2>
-          <p className="land-lead">
-            Разбор выполняется на основании доступных документов и сведений. Он
-            не заменяет кадастровые работы, инженерные изыскания или профильное
-            техническое обследование.
-          </p>
+          <div className="land-split">
+            <div>
+              <h2 id="land-inspect">
+                Что необходимо выяснить до внесения задатка
+              </h2>
+              <p>
+                В объявлении указано, что электричество и газ проходят по
+                границе участка.
+              </p>
+              <p>
+                Какая мощность доступна? Подтверждена ли возможность
+                подключения? Какие работы потребуется выполнить за собственный
+                счёт?
+              </p>
+            </div>
+            <figure className="land-scene">
+              <BrandImage
+                src={brandAssets.landScenes.access}
+                alt="Гравийный въезд к дороге: кирпичный дом, забор и деревянные ворота"
+                width={1200}
+                height={900}
+              />
+              <figcaption>{illustrationCaption}</figcaption>
+            </figure>
+          </div>
           <ul className="land-check-grid">
-            {checks.map((item) => (
+            {inspections.map((item) => (
               <li key={item.title}>
                 <article className="land-check">
-                  <LineIcon name={item.icon} />
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </article>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section
-        className="land-band land-band-light"
-        id="for-house"
-        aria-labelledby="land-house"
-      >
-        <div className="land-wrap land-split">
-          <figure className="land-photo">
-            <BrandImage
-              src={brandAssets.property.land}
-              alt="На солнечной поляне кольями и шнуром размечен контур. Это не конкретный объект продажи"
-              width={1200}
-              height={900}
-              loading="eager"
-            />
-            <figcaption>{illustrationCaption}</figcaption>
-          </figure>
-          <div className="land-prose">
-            <h2 id="land-house">Сначала участок. Затем проект дома.</h2>
-            <p>
-              При выборе земли важно заранее понимать, какой дом вы планируете
-              построить.
-            </p>
-            <p>
-              Характеристики участка могут повлиять на расположение дома,
-              технологию строительства и общую стоимость проекта.
-            </p>
-            <p>Обращаю внимание на:</p>
-            <ul className="land-points">
-              {housePoints.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p>
-              Возможность строительства подтверждают документы и действующие
-              ограничения.
-            </p>
-            <Link className="land-card-link" href="/houses">
-              Подробнее о домах
+          <p>
+            Разбор выполняется на основании доступных документов и сведений. Он
+            не заменяет кадастровые работы, инженерные изыскания или профильное
+            техническое обследование.
+          </p>
+          <h2>Что получает покупатель</h2>
+          <ol className="land-outcomes">
+            {buyerResults.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+          <p>
+            <Link className="land-card-link" href="/property-check">
+              Перейти к выездной проверке
             </Link>
-          </div>
+          </p>
+          <Link className="button button-primary" href={publicProfile.contactsHref}>
+            Проверить выбранный участок
+          </Link>
         </div>
       </section>
 
       <section
         className="land-band land-band-deep"
-        id="utilities"
-        aria-labelledby="land-utilities"
+        id="compare"
+        aria-labelledby="land-compare"
       >
+        <div id="utilities" className="land-alias" />
         <div className="land-wrap">
-          <h2 id="land-utilities">
-            Цена участка — только часть будущих расходов.
-          </h2>
-          <div className="land-panel">
-            <p>
-              Наличие электричества или газа рядом с участком ещё не
-              подтверждает возможность подключения.
-            </p>
-            <p>
-              Важно заранее разобраться в условиях подключения и необходимых
-              работах.
-            </p>
-            <p>Что необходимо учитывать:</p>
-            <ul className="land-sale-list">
-              {utilityPoints.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p>
-              Помогу определить, какие расходы необходимо дополнительно уточнить
-              перед покупкой.
-            </p>
+          <h2 id="land-compare">Какой участок в итоге обойдётся дешевле?</h2>
+          <p>
+            Два участка одинаковой площади могут потребовать совершенно разных
+            вложений.
+          </p>
+          <p>Ниже условный пример состава затрат.</p>
+          <div className="land-compare">
+            <article>
+              <h3>Участок №1</h3>
+              <ul className="land-points">
+                {plotOne.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+            <article>
+              <h3>Участок №2</h3>
+              <ul className="land-points">
+                {plotTwo.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
           </div>
+          <p>
+            Сопоставлю стоимость приобретения, расходы на подготовку территории
+            и подключение коммуникаций.
+          </p>
+          <p>
+            Покажу, какие затраты уже известны, а какие ещё необходимо
+            уточнить.
+          </p>
+          <Link className="button button-primary" href={publicProfile.contactsHref}>
+            Сравнить мои варианты
+          </Link>
         </div>
       </section>
 
       <section
         className="land-band land-band-light"
+        id="sell"
+        aria-labelledby="land-sale"
+      >
+        <div className="land-wrap">
+          <div className="land-split land-split-start">
+            <figure className="land-scene">
+              <BrandImage
+                src={brandAssets.landScenes.orchard}
+                alt="Сад с цветущей яблоней, тюльпанами и деревянной беседкой"
+                width={1200}
+                height={900}
+              />
+              <figcaption>{illustrationCaption}</figcaption>
+            </figure>
+            <div>
+              <h2 id="land-sale">
+                Как определить стоимость участка и подготовиться к продаже
+              </h2>
+              <p>
+                На стоимость земли влияют расположение, назначение, возможности
+                строительства, конфигурация и обеспеченность коммуникациями.
+              </p>
+              <p>
+                Даже соседние участки одинаковой площади могут существенно
+                отличаться в цене.
+              </p>
+            </div>
+          </div>
+          <h3>Конкурирующие предложения</h3>
+          <p>
+            Сравниваю участок с тем, что уже продаётся рядом, и смотрю, за счёт
+            чего цена отличается.
+          </p>
+          <h3>Преимущества участка</h3>
+          <p>
+            Что стоит назвать сразу: подъезд, сети, форма участка и то, что
+            можно на нём разместить.
+          </p>
+          <h3>Стартовая цена</h3>
+          <p>
+            Обосновываю цену выхода на рынок. Это не обещание суммы. Срок
+            продажи и цена не гарантируются.
+          </p>
+          <h3>Документы</h3>
+          <p>
+            Проверяю, какие бумаги уже есть и каких не хватает до показов.
+          </p>
+          <h3>Что может затруднить продажу</h3>
+          <p>
+            Обременения, споры о границах, неясный подъезд и расхождения между
+            документами и тем, что видно на земле.
+          </p>
+          <h3>Подготовка к показам</h3>
+          <p>Что привести в порядок на территории до первого визита.</p>
+          <h3>Расчёты и передача</h3>
+          <p>
+            Задаток, порядок оплаты и что передаётся вместе с участком.
+          </p>
+          <p>
+            Если на земле стоят дом, баня или другие строения, разбираем
+            участок и постройки вместе: права, состояние и то, как это влияет
+            на цену.
+          </p>
+          <p>
+            Если в документах или в использовании земли есть сложные
+            обстоятельства, разберём их отдельно.
+          </p>
+          <p>
+            <Link className="land-card-link" href="/expert-review">
+              Перейти к сложным сделкам
+            </Link>
+          </p>
+          <Link className="button button-primary" href={publicProfile.contactsHref}>
+            Обсудить продажу участка
+          </Link>
+        </div>
+      </section>
+
+      <section
+        className="land-band land-band-navy"
         id="business"
         aria-labelledby="land-business"
       >
-        <div className="land-wrap land-prose">
-          <h2 id="land-business">
-            Возможности земли определяют её ценность.
-          </h2>
-          <p>
-            При покупке участка для бизнеса важно оценивать не только
-            расположение и стоимость.
-          </p>
-          <p>
-            Необходимо понимать, соответствует ли земля предполагаемому проекту.
-          </p>
-          <p>При рассмотрении участка учитываю:</p>
-          <ul className="land-points">
-            {businessPoints.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <p>
-            Перспективы проекта требуют отдельной оценки. Рост стоимости земли
-            и доходность не гарантируются.
-          </p>
-          <Link
-            className="button button-primary"
-            href={publicProfile.contactsHref}
-          >
+        <div className="land-wrap">
+          <div className="land-split">
+            <div>
+              <h2 id="land-business">
+                Подходит ли земельный участок для вашего проекта?
+              </h2>
+              <p>
+                Земля для бизнеса и земля как вложение проверяются по-разному.
+                Сначала сверяю участок с проектом, затем смотрю на стоимость.
+              </p>
+            </div>
+            <figure className="land-scene">
+              <BrandImage
+                src={brandAssets.landScenes.business}
+                alt="Гостевые дома среди сосен у озера: деревянный настил и дорожка"
+                width={1200}
+                height={900}
+              />
+              <figcaption>{illustrationCaption}</figcaption>
+            </figure>
+          </div>
+          <div className="land-compare">
+            <article>
+              <h3>Земля для бизнеса</h3>
+              <p>
+                Каждый проект требует отдельной проверки: допускается ли такое
+                использование земли.
+              </p>
+              <ul className="land-points">
+                {businessUses.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p>
+                Смотрю транспортную доступность, требования к инженерным сетям,
+                где можно разместить объекты, какие ограничения действуют и
+                каких затрат потребует освоение территории.
+              </p>
+              <p>
+                Планируете построить несколько гостевых домов на участке у
+                воды?
+              </p>
+              <p>
+                До приобретения земли необходимо выяснить, допускается ли
+                реализация такого проекта, какие ограничения действуют на
+                территории и каких вложений потребует инфраструктура.
+              </p>
+            </article>
+            <article>
+              <h3>Земля как инвестиция</h3>
+              <ul className="land-points">
+                {investmentPoints.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p>Рост стоимости земли и доходность не гарантируются.</p>
+            </article>
+          </div>
+          <Link className="button button-primary" href={publicProfile.contactsHref}>
             Обсудить инвестиционную задачу
           </Link>
           <p>
@@ -492,82 +493,58 @@ export default function LandPage() {
       </section>
 
       <section
-        className="land-band land-band-navy"
-        aria-labelledby="land-result"
-      >
-        <div className="land-wrap">
-          <h2 id="land-result">Что вы получаете</h2>
-          <ol className="land-outcomes">
-            {outcomes.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ol>
-          <p className="land-lead">
-            Результаты зависят от согласованного объёма работы.
-          </p>
-        </div>
-      </section>
-
-      <section
         className="land-band land-band-deep"
-        id="chosen"
-        aria-labelledby="land-chosen"
-      >
-        <div className="land-wrap land-split land-chosen">
-          <div className="land-prose">
-            <h2 id="land-chosen">Проверьте участок до передачи задатка.</h2>
-            <p>
-              Пришлите ссылку на объявление, кадастровый номер или основные
-              сведения об участке.
-            </p>
-            <p>
-              Помогу разобраться в характеристиках земли, документах и условиях
-              покупки.
-            </p>
-            <p>Объём, срок и стоимость работы согласуем заранее.</p>
-            <Link
-              className="button button-primary"
-              href={publicProfile.contactsHref}
-            >
-              Обсудить выбранный участок
-            </Link>
-          </div>
-          <DirectionContacts />
-        </div>
-      </section>
-
-      <section
-        className="land-band land-band-light"
         id="mortgage-terms"
         aria-labelledby="land-mortgage"
       >
-        <div className="land-wrap land-prose">
-          <h2 id="land-mortgage">Финансирование покупки участка</h2>
+        <div className="land-wrap">
+          <h2 id="land-mortgage">
+            Покупка участка и финансирование строительства
+          </h2>
+          <ul className="land-points">
+            {financePoints.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
           <p>
-            Возможность приобретения земли с использованием ипотечного кредита
-            зависит от условий конкретной банковской программы.
+            Ставки и условия программы публикую только из проверенного
+            источника. Окончательное решение об одобрении принимает банк.
           </p>
-          <p>
-            Важно учитывать требования банка к участку, цели приобретения и
-            будущему строительству.
-          </p>
-          <p>Окончательное решение об одобрении принимает банк.</p>
-          <Link className="land-card-link" href="/mortgage">
+          <Link className="button button-secondary" href="/mortgage">
             Подробнее об ипотеке
           </Link>
         </div>
       </section>
 
-      <section
-        className="land-band land-band-navy"
-        aria-labelledby="land-region"
-      >
-        <div className="land-wrap land-prose">
-          <h2 id="land-region">Тула и Тульская область</h2>
-          <p>
-            Первый регион работы — Тула и Тульская область. Возможность
-            сопровождения в других регионах обсуждается индивидуально.
-          </p>
+      <section className="land-band land-band-light" aria-labelledby="land-close">
+        <div className="land-wrap land-split">
+          <figure className="land-scene">
+            <BrandImage
+              src={brandAssets.landScenes.sunset}
+              alt="Двое на лугу у берёз на закате, внизу река и поля"
+              width={1200}
+              height={900}
+            />
+            <figcaption>{illustrationCaption}</figcaption>
+          </figure>
+          <div>
+            <h2 id="land-close">Обсудим ваши планы на этот участок</h2>
+            <p>Уже нашли подходящий вариант? Пришлите ссылку на объявление или кадастровый номер.</p>
+            <p>
+              Если вы только начинаете поиск, расскажите, для каких целей
+              приобретаете землю и какой бюджет планируете.
+            </p>
+            <p>
+              Собственники могут обратиться для обсуждения стоимости участка и
+              подготовки к продаже.
+            </p>
+            <p>Объём, срок и стоимость работы согласуем заранее.</p>
+            <p>
+              Первый регион работы — Тула и Тульская область. Возможность
+              сопровождения в других регионах обсуждается индивидуально.
+            </p>
+            <DirectionContacts />
+          </div>
         </div>
       </section>
 
