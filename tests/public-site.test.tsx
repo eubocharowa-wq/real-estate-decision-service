@@ -519,16 +519,39 @@ describe("public content pages", () => {
     render(<MaterialsPage />);
 
     expect(screen.getByRole("heading", { name: "Разборы" })).toBeDefined();
-    expect(screen.getAllByRole("article")).toHaveLength(caseStudies.length);
+    const caseStudyList = within(
+      screen.getByRole("region", { name: "Список разборов" }),
+    );
+    expect(caseStudyList.getAllByRole("article")).toHaveLength(
+      caseStudies.length,
+    );
     expect(
-      screen.getByRole("heading", { name: caseStudies[0].title }),
+      caseStudyList.getByRole("heading", { name: caseStudies[0].title }),
     ).toBeDefined();
 
-    const studyLinks = screen.getAllByRole("link", { name: "Подробнее" });
+    const studyLinks = caseStudyList.getAllByRole("link", {
+      name: "Подробнее",
+    });
     expect(studyLinks).toHaveLength(caseStudies.length);
     expect(studyLinks[0].getAttribute("href")).toBe(
       `/materials/${caseStudies[0].slug}`,
     );
+  });
+
+  it("links to the published Sheregesh video from the materials archive", () => {
+    render(<MaterialsPage />);
+
+    const archive = within(
+      screen.getByRole("region", { name: "Публикации и видео" }),
+    );
+    const sheregesh = archive
+      .getByRole("heading", { name: "Два дома в Шерегеше" })
+      .closest("article");
+    expect(sheregesh).not.toBeNull();
+    expect(
+      within(sheregesh!).getByRole("link", { name: "Смотреть Shorts" })
+        .getAttribute("href"),
+    ).toBe("https://www.youtube.com/shorts/UOIT9R7k0us");
   });
 
   it("builds a case-study page for every registry entry", () => {

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { PublicCta, PublicPageHero } from "../public-page-components";
 import { caseStudies } from "../../../src/site-content/case-studies";
+import editorialPublications from "../../../src/site-content/editorial-publications.json";
 
 export const metadata: Metadata = {
   title: "Материалы — Основание",
@@ -47,6 +48,28 @@ export default function MaterialsPage() {
               <p>
                 <Link href={`/materials/${study.slug}`}>Подробнее</Link>
               </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="public-section" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Публикации и видео</h2>
+        <div className="public-cards">
+          {editorialPublications.map((publication) => (
+            <article key={publication.id}>
+              <p>
+                <time dateTime={publication.date}>{publication.dateLabel}</time>
+              </p>
+              <h3>{publication.title}</h3>
+              <p>{publication.summary}</p>
+              <ul className="public-list">
+                {publication.links.map((link) => (
+                  <li key={link.url}>
+                    <a href={link.url}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
