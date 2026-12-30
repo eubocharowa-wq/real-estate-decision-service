@@ -3,7 +3,11 @@ import Link from "next/link";
 
 import { PublicCta, PublicPageHero } from "../public-page-components";
 import { caseStudies } from "../../../src/site-content/case-studies";
-import editorialPublications from "../../../src/site-content/editorial-publications.json";
+import {
+  editorialPublications,
+  editorialTopics,
+  publicationsForTopic,
+} from "../../../src/site-content/editorial-publications";
 
 export const metadata: Metadata = {
   title: "Материалы — Основание",
@@ -53,26 +57,72 @@ export default function MaterialsPage() {
         </div>
       </section>
 
-      <section className="public-section" aria-labelledby="publications-heading">
+      <section
+        className="public-section"
+        aria-labelledby="publications-heading"
+      >
         <h2 id="publications-heading">Публикации и видео</h2>
-        <div className="public-cards">
-          {editorialPublications.map((publication) => (
-            <article key={publication.id}>
-              <p>
-                <time dateTime={publication.date}>{publication.dateLabel}</time>
-              </p>
-              <h3>{publication.title}</h3>
-              <p>{publication.summary}</p>
-              <ul className="public-list">
-                {publication.links.map((link) => (
-                  <li key={link.url}>
-                    <a href={link.url}>{link.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </article>
+        <p>
+          Архив открытых выпусков «Основания». Условия, цены и ставки в старых
+          материалах относятся к дате публикации и не являются текущим
+          предложением.
+        </p>
+        <nav className="publication-topic-nav" aria-label="Темы архива">
+          {editorialTopics.map((topic) => (
+            <a key={topic.id} href={`#topic-${topic.id}`}>
+              {topic.title}
+            </a>
           ))}
-        </div>
+        </nav>
+
+        {editorialTopics.map((topic) => {
+          const publications = publicationsForTopic(topic.id);
+          if (publications.length === 0) return null;
+          return (
+            <section
+              key={topic.id}
+              className="publication-topic"
+              id={`topic-${topic.id}`}
+              aria-labelledby={`topic-${topic.id}-heading`}
+            >
+              <h3 id={`topic-${topic.id}-heading`}>{topic.title}</h3>
+              <div className="public-cards">
+                {publications.map((publication) => (
+                  <article key={publication.id} id={publication.id}>
+                    <p>
+                      <time dateTime={publication.date}>
+                        {publication.dateLabel}
+                      </time>
+                    </p>
+                    {publication.extraDates?.map((extra) => (
+                      <p key={extra.date}>
+                        <time dateTime={extra.date}>{extra.dateLabel}</time>
+                        {` · ${extra.note}`}
+                      </p>
+                    ))}
+                    <h3>{publication.title}</h3>
+                    {publication.historical ? (
+                      <p className="publication-historical">
+                        Исторический материал на дату выпуска.
+                      </p>
+                    ) : null}
+                    <p>{publication.summary}</p>
+                    <ul className="public-list">
+                      {publication.links.map((link) => (
+                        <li key={link.url}>
+                          <a href={link.url}>{link.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+        <p className="publication-count">
+          В архиве {editorialPublications.length} карточек.
+        </p>
       </section>
 
       <section

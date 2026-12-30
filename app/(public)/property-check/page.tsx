@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { publicationsForTopics } from "../../../src/site-content/editorial-publications";
 import { publicProfile } from "../../../src/site-content/public-profile";
+import { RelatedPublications } from "../related-publications";
 
 export const metadata: Metadata = {
   title: "Проверка объекта перед покупкой — Основание",
@@ -192,6 +194,19 @@ export default function PropertyCheckPage() {
           <Link href="/about">Подробнее об эксперте</Link>
         </p>
       </section>
+
+      <RelatedPublications
+        publications={publicationsForTopics(["tula", "secondary"]).filter(
+          (publication) =>
+            [
+              "tula-before-booking-2026-07-23",
+              "tula-three-checks-2026-11-24",
+              "tula-commissioning-2026-11-22",
+              "tula-corpus-2026-07-28",
+              "secondary-deposit-2026-12-17",
+            ].includes(publication.id),
+        )}
+      />
 
       <section className="public-cta" aria-label="Следующий шаг">
         <h2>Уточнить объём проверки</h2>

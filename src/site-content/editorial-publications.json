@@ -1,65 +1,1415 @@
-[
-  {
-    "id": "crimea-2026-12-22",
-    "date": "2026-12-22",
-    "dateLabel": "22 декабря 2026",
-    "title": "Квартира у моря. С чего начать покупку",
-    "summary": "Елена Бочарова разбирает варианты для тех, кто выбирает между готовой квартирой и строящимся домом.",
-    "links": [
+{
+  "schemaVersion": 2,
+  "topics": [
+    {
+      "id": "mortgage",
+      "title": "Ипотека"
+    },
+    {
+      "id": "crimea",
+      "title": "Крым и новостройки"
+    },
+    {
+      "id": "tula",
+      "title": "Новостройки Тулы и проверка объекта"
+    },
+    {
+      "id": "secondary",
+      "title": "Вторичное жильё и сделка"
+    },
+    {
+      "id": "houses",
+      "title": "Дома и инвестиции"
+    },
+    {
+      "id": "about",
+      "title": "Об «Основании»"
+    }
+  ],
+  "publications": [
+    {
+      "id": "mortgage-family-tula-2026-12-27",
+      "date": "2026-12-27",
+      "dateLabel": "27 декабря 2026",
+      "title": "Семейная ипотека в Туле. Взнос и лимит кредита",
+      "summary": "Учебный пример: семья отложила 20% цены новостройки, а лимит семейной ипотеки меняет сумму своих денег к сделке. Условия программы приведены на дату выпуска.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [61],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_61"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/157"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/vZDYjg81fvk"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239053"
+        }
+      ]
+    },
+    {
+      "id": "mortgage-mariupol-2026-12-26",
+      "date": "2026-12-26",
+      "dateLabel": "26 декабря 2026",
+      "title": "Мариуполь. Сколько своих денег нужно до брони квартиры",
+      "summary": "Разбор однокомнатной квартиры в Мариуполе: платёж из объявления ещё не отвечает, сколько своих денег нужно к сделке и что проверить в брони.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [59],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_59"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/149"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/T2IgehGiOCU"
+        }
+      ]
+    },
+    {
+      "id": "mortgage-crimea25-2026-12-24",
+      "date": "2026-12-24",
+      "dateLabel": "24 декабря 2026",
+      "title": "Крым25. Что проверить до бронирования",
+      "summary": "Перед бронью квартиры в Крыму стоит сверить корпус, применимость программы и дату передачи ключей. Ставка из выпуска относится к дате публикации.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [55],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_55"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/131"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/cHjN31X0Lj8"
+        }
+      ]
+    },
+    {
+      "id": "crimea-2026-12-22",
+      "date": "2026-12-22",
+      "dateLabel": "22 декабря 2026",
+      "title": "Квартира у моря. С чего начать покупку",
+      "summary": "Елена Бочарова разбирает варианты для тех, кто выбирает между готовой квартирой и строящимся домом.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [49],
+      "links": [
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/103"
+        },
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_49"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/-0U64vfydD4"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239046"
+        }
+      ]
+    },
+    {
+      "id": "crimea-2026-12-21",
+      "date": "2026-12-21",
+      "dateLabel": "21 декабря 2026",
+      "title": "Новый год в своей квартире у моря",
+      "summary": "Как сравнить готовое жильё и покупку в строящемся доме в Крыму.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [47],
+      "links": [
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/95"
+        },
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_47"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/4qATGXBdVjM"
+        }
+      ]
+    },
+    {
+      "id": "mortgage-matcapital-2026-12-19",
+      "date": "2026-12-19",
+      "dateLabel": "19 декабря 2026",
+      "title": "Первоначальный взнос с маткапиталом и без него",
+      "summary": "На примере строящейся квартиры показано, как остаток маткапитала меняет сумму своих денег на старте. Цифры выпуска относятся к дате публикации.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [42],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_42"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/80"
+        }
+      ]
+    },
+    {
+      "id": "mortgage-crimea-own-money-2026-12-19",
+      "date": "2026-12-19",
+      "dateLabel": "19 декабря 2026",
+      "title": "Квартира в Крыму. Сколько нужно своих денег?",
+      "summary": "Брифинг о покупке квартиры в Крыму из другого города: какие вопросы задать до брони и какие суммы считать отдельно.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [41],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_41"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/74"
+        }
+      ]
+    },
+    {
+      "id": "mortgage-crimea-8-12-2026-12-19",
+      "date": "2026-12-19",
+      "dateLabel": "19 декабря 2026",
+      "title": "Квартира в Крыму за 8 или 12 млн ₽. Какой нужен взнос?",
+      "summary": "Видеоразбор двух учебных цен: какой взнос получается с маткапиталом и без него. Это исторический расчёт на дату выпуска.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [],
+      "links": [
+        {
+          "label": "Видео в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/86"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/1JMlis7k0Yo"
+        }
+      ]
+    },
+    {
+      "id": "mortgage-crimea-scenarios-2026-12-16",
+      "date": "2026-12-16",
+      "dateLabel": "16 декабря 2026",
+      "title": "Квартира у моря. Сценарии взноса на дату выпуска",
+      "summary": "Исторический выпуск о покупке квартиры в Крыму: как цель использования жилья влияет на выбор дома и какие условия взноса проверять письменно.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [39],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_39"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/60"
+        }
+      ]
+    },
+    {
+      "id": "mortgage-crimea-8pct-city-2026-12-15",
+      "date": "2026-12-15",
+      "dateLabel": "15 декабря 2026",
+      "title": "Как купить квартиру в Крыму под 8% из своего города",
+      "summary": "Короткий ролик о первом вопросе покупателя из другого региона. Условия программы нужно сверять на дату обращения.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [],
+      "links": [
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/MCRN42eU-uw"
+        }
+      ]
+    },
+    {
+      "id": "mortgage-crimea-program-2026-12-13",
+      "date": "2026-12-13",
+      "dateLabel": "13 декабря 2026",
+      "title": "Покупка квартиры у моря. Условия программы на дату выпуска",
+      "summary": "Исторический выпуск о льготной программе для подходящих строящихся квартир в Крыму и Севастополе. Сначала срок ключей и обычный день в новом городе.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [37],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_37"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/52"
+        }
+      ]
+    },
+    {
+      "id": "crimea-august-2026-12-25",
+      "date": "2026-12-25",
+      "dateLabel": "25 декабря 2026",
+      "title": "Квартира у моря. Август оставим себе",
+      "summary": "Сначала свои недели в календаре, затем годовой бюджет владения. Учебное сравнение Крыма и Черноморского побережья Краснодарского края.",
+      "topic": "crimea",
+      "historical": true,
+      "vkIds": [57],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_57"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/141"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/pZAK0e-Tqno"
+        }
+      ]
+    },
+    {
+      "id": "crimea-buy-or-wait-2026-12-24",
+      "date": "2026-12-24",
+      "dateLabel": "24 декабря 2026",
+      "title": "Купить в Крыму или ждать? Расчёт расходов к переезду",
+      "summary": "Условное сравнение готовой и строящейся квартиры: аренда на время ожидания, отделка и полная стоимость к заселению.",
+      "topic": "crimea",
+      "historical": true,
+      "vkIds": [53],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_53"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/121"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/Bg-gPKHpMBw"
+        }
+      ]
+    },
+    {
+      "id": "crimea-infrastructure-2026-12-23",
+      "date": "2026-12-23",
+      "dateLabel": "23 декабря 2026",
+      "title": "Крым. Как инфраструктура влияет на выбор объекта",
+      "summary": "Что уже можно проверить у моря сегодня, а что пока остаётся планом района. Разбор готовности дома, маршрута и назначения помещения.",
+      "topic": "crimea",
+      "historical": true,
+      "vkIds": [51],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_51"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/111"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/hbVJmgzSimo"
+        }
+      ]
+    },
+    {
+      "id": "crimea-three-flats-2026-12-20",
+      "date": "2026-12-20",
+      "dateLabel": "20 декабря 2026",
+      "title": "Сравнение трёх квартир в Крыму",
+      "summary": "Сравнение трёх конкретных предложений в Феодосии, Евпатории и Судаке по площади, цене и сроку. Цены каталогов относятся к дате выпуска и не являются офертой.",
+      "topic": "crimea",
+      "historical": true,
+      "vkIds": [46],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_46"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/88"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/-8DVxn0LmIs"
+        }
+      ]
+    },
+    {
+      "id": "tula-finishing-2026-12-12",
+      "date": "2026-12-12",
+      "dateLabel": "12 декабря 2026",
+      "title": "Квартира с отделкой. Когда можно въехать?",
+      "summary": "Цена договора не показывает срок переезда. Сравниваются комплектация, работы после ключей и время до жизни в квартире.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [36],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_36"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/49"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/vYR51T23hZQ"
+        }
+      ]
+    },
+    {
+      "id": "tula-ost-prime-2026-12-09",
+      "date": "2026-12-09",
+      "dateLabel": "9 декабря 2026",
+      "title": "«ОСТ Прайм Энгельса». Парк, корпус и срок ввода",
+      "summary": "Разбор проекта у Центрального парка: рейтинг описывает комплекс, а решение принимают по квартире, договору и сроку передачи.",
+      "topic": "tula",
+      "historical": true,
+      "vkIds": [34],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_34"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/35"
+        }
+      ]
+    },
+    {
+      "id": "tula-erz-five-2026-12-07",
+      "date": "2026-12-07",
+      "dateLabel": "7 декабря 2026",
+      "title": "Пять новостроек Тульской области по оценке ЕРЗ",
+      "summary": "Исторический список проектов по потребительским качествам на 1 декабря 2026 года. Место в рейтинге не заменяет проверку корпуса и квартиры.",
+      "topic": "tula",
+      "historical": true,
+      "vkIds": [33],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_33"
+        }
+      ]
+    },
+    {
+      "id": "tula-three-checks-2026-11-24",
+      "date": "2026-11-24",
+      "dateLabel": "24 ноября 2026",
+      "title": "Три проверки до брони",
+      "summary": "До оплаты брони нужно понять, что именно фиксируется, когда возвращается сумма и где письменно записаны обещанные условия.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [31],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_31"
+        }
+      ]
+    },
+    {
+      "id": "tula-commissioning-2026-11-22",
+      "date": "2026-11-22",
+      "dateLabel": "22 ноября 2026",
+      "title": "Ввод дома и передача квартиры",
+      "summary": "Ввод дома и передача квартиры — разные даты. До брони сверяют декларацию, плановый ввод и срок ключей в проекте ДДУ.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [30],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_30"
+        }
+      ]
+    },
+    {
+      "id": "tula-guide-shorts-2026-11-12",
+      "date": "2026-11-12",
+      "dateLabel": "12 ноября 2026",
+      "title": "Гид по новостройкам Тулы",
+      "summary": "Отдельный ролик канала о выборе новостройки. Совпадение с постом сообщества от той же даты не подтверждено.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [],
+      "links": [
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/o2OlmF1LHdc"
+        }
+      ]
+    },
+    {
+      "id": "tula-compare-flats-2026-08-03",
+      "date": "2026-08-03",
+      "dateLabel": "3 августа 2026",
+      "title": "Как сравнить несколько похожих квартир",
+      "summary": "Похожие новостройки сравнивают по конкретной квартире, а не по общему впечатлению от жилого комплекса. Пост и клип одного выпуска собраны вместе.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [24, 26],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_24"
+        },
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_26"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/27"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/tSbCypzetNI"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239034"
+        }
+      ]
+    },
+    {
+      "id": "tula-where-to-start-2026-07-31",
+      "date": "2026-07-31",
+      "dateLabel": "31 июля 2026",
+      "title": "Хочу квартиру в новостройке. С чего начать?",
+      "summary": "Маршрут начинается с задачи, бюджета и срока переезда. Гайд доступен в исходном посте ВКонтакте и в сообщении Telegram.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [21, 22],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_21"
+        },
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_22"
+        },
+        {
+          "label": "Гайд в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/25"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/ljodoGjLVKY"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239032"
+        }
+      ]
+    },
+    {
+      "id": "tula-how-to-buy-2026-07-30",
+      "date": "2026-07-30",
+      "dateLabel": "30 июля 2026",
+      "title": "Как купить новостройку в Туле",
+      "summary": "Видеовыпуск о порядке покупки новостройки в Туле. Исходный ролик открывается по постоянной ссылке сообщества.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [20],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_20"
+        },
+        {
+          "label": "Видео ВКонтакте",
+          "url": "https://vk.ru/video-231315767_456239031"
+        }
+      ]
+    },
+    {
+      "id": "tula-batashi-2026-07-29",
+      "date": "2026-07-29",
+      "dateLabel": "29 июля 2026",
+      "title": "Что покупатель получает в «Баташи Парке» после ключей",
+      "summary": "Часть среды уже можно проверить на месте. Готовые и строящиеся дома требуют разной проверки двора, парковки, маршрута и документов.",
+      "topic": "tula",
+      "historical": true,
+      "vkIds": [19],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_19"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/23"
+        }
+      ]
+    },
+    {
+      "id": "tula-corpus-2026-07-28",
+      "date": "2026-07-28",
+      "dateLabel": "28 июля 2026",
+      "title": "Почему перед покупкой важно уточнить корпус",
+      "summary": "Название жилого комплекса не заменяет проверку конкретного корпуса, очереди и редакции документов.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [17],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_17"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/22"
+        }
+      ]
+    },
+    {
+      "id": "tula-yugo-vostochny-2026-07-27",
+      "date": "2026-07-27",
+      "dateLabel": "27 июля 2026",
+      "title": "Разбор ЖК «Первый Юго-Восточный»",
+      "summary": "В одном проекте соседствуют сданный дом и строящиеся корпуса с разными документами и сроками ключей.",
+      "topic": "tula",
+      "historical": true,
+      "vkIds": [15],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_15"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/20"
+        }
+      ]
+    },
+    {
+      "id": "tula-novaya-tula-2026-07-26",
+      "date": "2026-07-26",
+      "dateLabel": "26 июля 2026",
+      "title": "ЖК «Новая Тула». Один проект, разные этапы",
+      "summary": "Готовые и строящиеся корпуса одного квартала проверяют отдельно: документы, срок передачи и ежедневный маршрут.",
+      "topic": "tula",
+      "historical": true,
+      "vkIds": [13],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_13"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/18"
+        }
+      ]
+    },
+    {
+      "id": "tula-before-booking-2026-07-23",
+      "date": "2026-07-23",
+      "dateLabel": "23 июля 2026",
+      "title": "Что проверить до брони квартиры",
+      "summary": "До брони смотрят район, застройщика, документы, планировку, ипотеку, договор бронирования и ежедневную среду.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [11],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_11"
+        }
+      ]
+    },
+    {
+      "id": "secondary-deposit-2026-12-17",
+      "date": "2026-12-17",
+      "dateLabel": "17 декабря 2026",
+      "title": "Что проверить на вторичном рынке до задатка",
+      "summary": "До перевода задатка выясняют собственника, встречную покупку продавца, сроки сделки и порядок возврата денег.",
+      "topic": "secondary",
+      "historical": false,
+      "vkIds": [40],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_40"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/68"
+        }
+      ]
+    },
+    {
+      "id": "houses-commercial-2026-12-28",
+      "date": "2026-12-28",
+      "dateLabel": "28 декабря 2026",
+      "title": "Коммерческая недвижимость. Как простой влияет на окупаемость",
+      "summary": "Учебный пример помещения в Туле: простой между арендаторами и расходы собственника меняют срок окупаемости. Это не оценка конкретного лота.",
+      "topic": "houses",
+      "historical": true,
+      "vkIds": [63],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_63"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/165"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/VsN2QQQYIC8"
+        }
+      ]
+    },
+    {
+      "id": "houses-winter-2026-12-14",
+      "date": "2026-12-14",
+      "dateLabel": "14 декабря 2026",
+      "title": "Дом для постоянной жизни. Три зимних вопроса",
+      "summary": "До решения о покупке дома проверяют тепло, воду и зимнюю дорогу. Летний просмотр эти вопросы не закрывает.",
+      "topic": "houses",
+      "historical": false,
+      "vkIds": [38],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_38"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/57"
+        }
+      ]
+    },
+    {
+      "id": "sheregesh-2026-12-19",
+      "date": "2026-12-12",
+      "dateLabel": "12 декабря 2026",
+      "title": "Два дома в Шерегеше",
+      "summary": "Историческое объявление и видеоразбор двух домов в Шерегеше. Это архивный материал, не текущее предложение.",
+      "topic": "houses",
+      "historical": true,
+      "vkIds": [35],
+      "extraDates": [
+        {
+          "date": "2026-12-19",
+          "dateLabel": "19 декабря 2026",
+          "note": "Видеоразбор"
+        }
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_35"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/39"
+        },
+        {
+          "label": "Видео в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/87"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/UOIT9R7k0us"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239039"
+        }
+      ]
+    },
+    {
+      "id": "about-new-year-2026-12-30",
+      "date": "2026-12-30",
+      "dateLabel": "30 декабря 2026",
+      "title": "Где встретим Новый год? Поздравление «Основания»",
+      "summary": "Новогоднее поздравление Елены Бочаровой и команды «Основания».",
+      "topic": "about",
+      "historical": false,
+      "vkIds": [65],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_65"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/173"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/AhQyEHoBgng"
+        },
+        {
+          "label": "Видео ВКонтакте",
+          "url": "https://vk.ru/video-231315767_456239056"
+        }
+      ]
+    },
+    {
+      "id": "about-questions-2026-11-19",
+      "date": "2026-11-19",
+      "dateLabel": "19 ноября 2026",
+      "title": "С какими вопросами можно обратиться в «Основание»",
+      "summary": "К специалисту можно прийти с поиском объекта, сомнениями по уже выбранной квартире или сложной ипотечной и юридической ситуацией.",
+      "topic": "about",
+      "historical": false,
+      "vkIds": [29],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_29"
+        }
+      ]
+    },
+    {
+      "id": "about-what-to-check-2026-11-12",
+      "date": "2026-11-12",
+      "dateLabel": "12 ноября 2026",
+      "title": "Что проверить при покупке недвижимости",
+      "summary": "Покупка включает ипотеку, документы, стоимость сделки и вопросы, на которые нужен ответ до подписания договора.",
+      "topic": "about",
+      "historical": false,
+      "vkIds": [27],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_27"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/32"
+        }
+      ]
+    },
+    {
+      "id": "about-mini-review-2026-07-23",
+      "date": "2026-07-23",
+      "dateLabel": "23 июля 2026",
+      "title": "Как получить мини-разбор ЖК",
+      "summary": "Визуальная запись сообщества: чтобы получить краткий разбор, присылают ссылку на ЖК или планировку и отвечают на семь вводных вопросов.",
+      "topic": "about",
+      "historical": false,
+      "vkIds": [10],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_10"
+        }
+      ]
+    }
+  ],
+  "pendingVerification": [
+    {
+      "url": "https://vk.ru/clip-231315767_456239052",
+      "related": "mortgage-mariupol-2026-12-26",
+      "reason": "Клип открывается, но содержание ролика повторно не подтверждено: страница ВК показала проверку браузера."
+    },
+    {
+      "url": "https://vk.ru/clip-231315767_456239049",
+      "related": "mortgage-crimea25-2026-12-24",
+      "reason": "Клип открывается, содержание ролика повторно не подтверждено из-за проверки браузера ВК."
+    },
+    {
+      "url": "https://vk.ru/clip-231315767_456239043",
+      "related": "crimea-2026-12-21",
+      "reason": "Клип к выпуску 21 декабря не добавлен в карточку: содержание ролика повторно не подтверждено."
+    },
+    {
+      "url": "https://vk.ru/clip-231315767_456239050",
+      "related": "crimea-august-2026-12-25",
+      "reason": "Клип открывается, содержание ролика повторно не подтверждено из-за проверки браузера ВК."
+    },
+    {
+      "url": "https://vk.ru/clip-231315767_456239048",
+      "related": "crimea-buy-or-wait-2026-12-24",
+      "reason": "Клип открывается, содержание ролика повторно не подтверждено из-за проверки браузера ВК."
+    },
+    {
+      "url": "https://vk.ru/clip-231315767_456239047",
+      "related": "crimea-infrastructure-2026-12-23",
+      "reason": "Клип открывается, содержание ролика повторно не подтверждено из-за проверки браузера ВК."
+    },
+    {
+      "url": "https://vk.ru/clip-231315767_456239055",
+      "related": "houses-commercial-2026-12-28",
+      "reason": "Клип открывается, содержание ролика повторно не подтверждено из-за проверки браузера ВК."
+    },
+    {
+      "url": "https://www.youtube.com/shorts/F2vA695iQxA",
+      "related": null,
+      "reason": "Ролик об инвестициях в спорт. Принадлежность к выпускам «Основания» не установлена."
+    },
+    {
+      "url": "https://www.youtube.com/shorts/eq3WWJxRjvw",
+      "related": null,
+      "reason": "Ролик об инвестициях в спорт. Принадлежность к выпускам «Основания» не установлена."
+    },
+    {
+      "url": "https://www.youtube.com/shorts/jz822sYYDsI",
+      "related": null,
+      "reason": "Ролик об инвестициях в спорт. Принадлежность к выпускам «Основания» не установлена."
+    },
+    {
+      "url": "https://t.me/centr_nedvegemosti_osnovanie/1",
+      "related": null,
+      "reason": "Служебная запись о создании канала, не редакционный выпуск."
+    },
+    {
+      "url": "https://t.me/centr_nedvegemosti_osnovanie/30",
+      "related": null,
+      "reason": "Служебная запись об обновлении фото канала."
+    },
+    {
+      "url": "https://t.me/centr_nedvegemosti_osnovanie/31",
+      "related": null,
+      "reason": "Служебная запись о смене имени канала."
+    }
+  ],
+  "coverage": {
+    "vkWall": [
       {
-        "label": "Пост в Telegram",
-        "url": "https://t.me/centr_nedvegemosti_osnovanie/103/"
+        "vkId": 10,
+        "url": "https://vk.ru/wall-231315767_10",
+        "cardIds": ["about-mini-review-2026-07-23"],
+        "status": "published"
       },
       {
-        "label": "Пост ВКонтакте",
-        "url": "https://vk.ru/wall-231315767_49"
+        "vkId": 11,
+        "url": "https://vk.ru/wall-231315767_11",
+        "cardIds": ["tula-before-booking-2026-07-23"],
+        "status": "published"
       },
       {
-        "label": "Смотреть Shorts",
-        "url": "https://www.youtube.com/shorts/-0U64vfydD4"
+        "vkId": 13,
+        "url": "https://vk.ru/wall-231315767_13",
+        "cardIds": ["tula-novaya-tula-2026-07-26"],
+        "status": "published"
+      },
+      {
+        "vkId": 15,
+        "url": "https://vk.ru/wall-231315767_15",
+        "cardIds": ["tula-yugo-vostochny-2026-07-27"],
+        "status": "published"
+      },
+      {
+        "vkId": 17,
+        "url": "https://vk.ru/wall-231315767_17",
+        "cardIds": ["tula-corpus-2026-07-28"],
+        "status": "published"
+      },
+      {
+        "vkId": 19,
+        "url": "https://vk.ru/wall-231315767_19",
+        "cardIds": ["tula-batashi-2026-07-29"],
+        "status": "published"
+      },
+      {
+        "vkId": 20,
+        "url": "https://vk.ru/wall-231315767_20",
+        "cardIds": ["tula-how-to-buy-2026-07-30"],
+        "status": "published"
+      },
+      {
+        "vkId": 21,
+        "url": "https://vk.ru/wall-231315767_21",
+        "cardIds": ["tula-where-to-start-2026-07-31"],
+        "status": "published"
+      },
+      {
+        "vkId": 22,
+        "url": "https://vk.ru/wall-231315767_22",
+        "cardIds": ["tula-where-to-start-2026-07-31"],
+        "status": "published"
+      },
+      {
+        "vkId": 24,
+        "url": "https://vk.ru/wall-231315767_24",
+        "cardIds": ["tula-compare-flats-2026-08-03"],
+        "status": "published"
+      },
+      {
+        "vkId": 26,
+        "url": "https://vk.ru/wall-231315767_26",
+        "cardIds": ["tula-compare-flats-2026-08-03"],
+        "status": "published"
+      },
+      {
+        "vkId": 27,
+        "url": "https://vk.ru/wall-231315767_27",
+        "cardIds": ["about-what-to-check-2026-11-12"],
+        "status": "published"
+      },
+      {
+        "vkId": 29,
+        "url": "https://vk.ru/wall-231315767_29",
+        "cardIds": ["about-questions-2026-11-19"],
+        "status": "published"
+      },
+      {
+        "vkId": 30,
+        "url": "https://vk.ru/wall-231315767_30",
+        "cardIds": ["tula-commissioning-2026-11-22"],
+        "status": "published"
+      },
+      {
+        "vkId": 31,
+        "url": "https://vk.ru/wall-231315767_31",
+        "cardIds": ["tula-three-checks-2026-11-24"],
+        "status": "published"
+      },
+      {
+        "vkId": 33,
+        "url": "https://vk.ru/wall-231315767_33",
+        "cardIds": ["tula-erz-five-2026-12-07"],
+        "status": "published"
+      },
+      {
+        "vkId": 34,
+        "url": "https://vk.ru/wall-231315767_34",
+        "cardIds": ["tula-ost-prime-2026-12-09"],
+        "status": "published"
+      },
+      {
+        "vkId": 35,
+        "url": "https://vk.ru/wall-231315767_35",
+        "cardIds": ["sheregesh-2026-12-19"],
+        "status": "published"
+      },
+      {
+        "vkId": 36,
+        "url": "https://vk.ru/wall-231315767_36",
+        "cardIds": ["tula-finishing-2026-12-12"],
+        "status": "published"
+      },
+      {
+        "vkId": 37,
+        "url": "https://vk.ru/wall-231315767_37",
+        "cardIds": ["mortgage-crimea-program-2026-12-13"],
+        "status": "published"
+      },
+      {
+        "vkId": 38,
+        "url": "https://vk.ru/wall-231315767_38",
+        "cardIds": ["houses-winter-2026-12-14"],
+        "status": "published"
+      },
+      {
+        "vkId": 39,
+        "url": "https://vk.ru/wall-231315767_39",
+        "cardIds": ["mortgage-crimea-scenarios-2026-12-16"],
+        "status": "published"
+      },
+      {
+        "vkId": 40,
+        "url": "https://vk.ru/wall-231315767_40",
+        "cardIds": ["secondary-deposit-2026-12-17"],
+        "status": "published"
+      },
+      {
+        "vkId": 41,
+        "url": "https://vk.ru/wall-231315767_41",
+        "cardIds": ["mortgage-crimea-own-money-2026-12-19"],
+        "status": "published"
+      },
+      {
+        "vkId": 42,
+        "url": "https://vk.ru/wall-231315767_42",
+        "cardIds": ["mortgage-matcapital-2026-12-19"],
+        "status": "published"
+      },
+      {
+        "vkId": 46,
+        "url": "https://vk.ru/wall-231315767_46",
+        "cardIds": ["crimea-three-flats-2026-12-20"],
+        "status": "published"
+      },
+      {
+        "vkId": 47,
+        "url": "https://vk.ru/wall-231315767_47",
+        "cardIds": ["crimea-2026-12-21"],
+        "status": "published"
+      },
+      {
+        "vkId": 49,
+        "url": "https://vk.ru/wall-231315767_49",
+        "cardIds": ["crimea-2026-12-22"],
+        "status": "published"
+      },
+      {
+        "vkId": 51,
+        "url": "https://vk.ru/wall-231315767_51",
+        "cardIds": ["crimea-infrastructure-2026-12-23"],
+        "status": "published"
+      },
+      {
+        "vkId": 53,
+        "url": "https://vk.ru/wall-231315767_53",
+        "cardIds": ["crimea-buy-or-wait-2026-12-24"],
+        "status": "published"
+      },
+      {
+        "vkId": 55,
+        "url": "https://vk.ru/wall-231315767_55",
+        "cardIds": ["mortgage-crimea25-2026-12-24"],
+        "status": "published"
+      },
+      {
+        "vkId": 57,
+        "url": "https://vk.ru/wall-231315767_57",
+        "cardIds": ["crimea-august-2026-12-25"],
+        "status": "published"
+      },
+      {
+        "vkId": 59,
+        "url": "https://vk.ru/wall-231315767_59",
+        "cardIds": ["mortgage-mariupol-2026-12-26"],
+        "status": "published"
+      },
+      {
+        "vkId": 61,
+        "url": "https://vk.ru/wall-231315767_61",
+        "cardIds": ["mortgage-family-tula-2026-12-27"],
+        "status": "published"
+      },
+      {
+        "vkId": 63,
+        "url": "https://vk.ru/wall-231315767_63",
+        "cardIds": ["houses-commercial-2026-12-28"],
+        "status": "published"
+      },
+      {
+        "vkId": 65,
+        "url": "https://vk.ru/wall-231315767_65",
+        "cardIds": ["about-new-year-2026-12-30"],
+        "status": "published"
       }
-    ]
-  },
-  {
-    "id": "crimea-2026-12-21",
-    "date": "2026-12-21",
-    "dateLabel": "21 декабря 2026",
-    "title": "Новый год в своей квартире у моря",
-    "summary": "Как сравнить готовое жильё и покупку в строящемся доме в Крыму.",
-    "links": [
+    ],
+    "telegram": [
       {
-        "label": "Пост в Telegram",
-        "url": "https://t.me/centr_nedvegemosti_osnovanie/95/"
+        "telegramId": 18,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/18",
+        "cardIds": ["tula-novaya-tula-2026-07-26"],
+        "status": "published"
       },
       {
-        "label": "Пост ВКонтакте",
-        "url": "https://vk.ru/wall-231315767_47"
+        "telegramId": 20,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/20",
+        "cardIds": ["tula-yugo-vostochny-2026-07-27"],
+        "status": "published"
       },
       {
-        "label": "Смотреть Shorts",
-        "url": "https://www.youtube.com/shorts/4qATGXBdVjM"
+        "telegramId": 22,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/22",
+        "cardIds": ["tula-corpus-2026-07-28"],
+        "status": "published"
+      },
+      {
+        "telegramId": 23,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/23",
+        "cardIds": ["tula-batashi-2026-07-29"],
+        "status": "published"
+      },
+      {
+        "telegramId": 25,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/25",
+        "cardIds": ["tula-where-to-start-2026-07-31"],
+        "status": "published"
+      },
+      {
+        "telegramId": 27,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/27",
+        "cardIds": ["tula-compare-flats-2026-08-03"],
+        "status": "published"
+      },
+      {
+        "telegramId": 32,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/32",
+        "cardIds": ["about-what-to-check-2026-11-12"],
+        "status": "published"
+      },
+      {
+        "telegramId": 35,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/35",
+        "cardIds": ["tula-ost-prime-2026-12-09"],
+        "status": "published"
+      },
+      {
+        "telegramId": 39,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/39",
+        "cardIds": ["sheregesh-2026-12-19"],
+        "status": "published"
+      },
+      {
+        "telegramId": 49,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/49",
+        "cardIds": ["tula-finishing-2026-12-12"],
+        "status": "published"
+      },
+      {
+        "telegramId": 52,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/52",
+        "cardIds": ["mortgage-crimea-program-2026-12-13"],
+        "status": "published"
+      },
+      {
+        "telegramId": 57,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/57",
+        "cardIds": ["houses-winter-2026-12-14"],
+        "status": "published"
+      },
+      {
+        "telegramId": 60,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/60",
+        "cardIds": ["mortgage-crimea-scenarios-2026-12-16"],
+        "status": "published"
+      },
+      {
+        "telegramId": 68,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/68",
+        "cardIds": ["secondary-deposit-2026-12-17"],
+        "status": "published"
+      },
+      {
+        "telegramId": 74,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/74",
+        "cardIds": ["mortgage-crimea-own-money-2026-12-19"],
+        "status": "published"
+      },
+      {
+        "telegramId": 80,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/80",
+        "cardIds": ["mortgage-matcapital-2026-12-19"],
+        "status": "published"
+      },
+      {
+        "telegramId": 86,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/86",
+        "cardIds": ["mortgage-crimea-8-12-2026-12-19"],
+        "status": "published"
+      },
+      {
+        "telegramId": 87,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/87",
+        "cardIds": ["sheregesh-2026-12-19"],
+        "status": "published"
+      },
+      {
+        "telegramId": 88,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/88",
+        "cardIds": ["crimea-three-flats-2026-12-20"],
+        "status": "published"
+      },
+      {
+        "telegramId": 95,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/95",
+        "cardIds": ["crimea-2026-12-21"],
+        "status": "published"
+      },
+      {
+        "telegramId": 103,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/103",
+        "cardIds": ["crimea-2026-12-22"],
+        "status": "published"
+      },
+      {
+        "telegramId": 111,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/111",
+        "cardIds": ["crimea-infrastructure-2026-12-23"],
+        "status": "published"
+      },
+      {
+        "telegramId": 121,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/121",
+        "cardIds": ["crimea-buy-or-wait-2026-12-24"],
+        "status": "published"
+      },
+      {
+        "telegramId": 131,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/131",
+        "cardIds": ["mortgage-crimea25-2026-12-24"],
+        "status": "published"
+      },
+      {
+        "telegramId": 141,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/141",
+        "cardIds": ["crimea-august-2026-12-25"],
+        "status": "published"
+      },
+      {
+        "telegramId": 149,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/149",
+        "cardIds": ["mortgage-mariupol-2026-12-26"],
+        "status": "published"
+      },
+      {
+        "telegramId": 157,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/157",
+        "cardIds": ["mortgage-family-tula-2026-12-27"],
+        "status": "published"
+      },
+      {
+        "telegramId": 165,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/165",
+        "cardIds": ["houses-commercial-2026-12-28"],
+        "status": "published"
+      },
+      {
+        "telegramId": 173,
+        "url": "https://t.me/centr_nedvegemosti_osnovanie/173",
+        "cardIds": ["about-new-year-2026-12-30"],
+        "status": "published"
       }
-    ]
-  },
-  {
-    "id": "sheregesh-2026-12-19",
-    "date": "2026-12-19",
-    "dateLabel": "19 декабря 2026",
-    "title": "Два дома в Шерегеше",
-    "summary": "Ролик об объекте в Шерегеше из архива публикаций «Основания».",
-    "links": [
+    ],
+    "youtube": [
       {
-        "label": "Смотреть Shorts",
-        "url": "https://www.youtube.com/shorts/UOIT9R7k0us"
+        "youtubeId": "vZDYjg81fvk",
+        "url": "https://www.youtube.com/shorts/vZDYjg81fvk",
+        "cardIds": ["mortgage-family-tula-2026-12-27"],
+        "status": "published"
       },
       {
-        "label": "Видео в Telegram",
-        "url": "https://t.me/centr_nedvegemosti_osnovanie/87/"
+        "youtubeId": "T2IgehGiOCU",
+        "url": "https://www.youtube.com/shorts/T2IgehGiOCU",
+        "cardIds": ["mortgage-mariupol-2026-12-26"],
+        "status": "published"
       },
       {
-        "label": "Клип ВКонтакте",
-        "url": "https://vk.ru/clip-231315767_456239039"
+        "youtubeId": "cHjN31X0Lj8",
+        "url": "https://www.youtube.com/shorts/cHjN31X0Lj8",
+        "cardIds": ["mortgage-crimea25-2026-12-24"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "-0U64vfydD4",
+        "url": "https://www.youtube.com/shorts/-0U64vfydD4",
+        "cardIds": ["crimea-2026-12-22"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "4qATGXBdVjM",
+        "url": "https://www.youtube.com/shorts/4qATGXBdVjM",
+        "cardIds": ["crimea-2026-12-21"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "1JMlis7k0Yo",
+        "url": "https://www.youtube.com/shorts/1JMlis7k0Yo",
+        "cardIds": ["mortgage-crimea-8-12-2026-12-19"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "MCRN42eU-uw",
+        "url": "https://www.youtube.com/shorts/MCRN42eU-uw",
+        "cardIds": ["mortgage-crimea-8pct-city-2026-12-15"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "pZAK0e-Tqno",
+        "url": "https://www.youtube.com/shorts/pZAK0e-Tqno",
+        "cardIds": ["crimea-august-2026-12-25"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "Bg-gPKHpMBw",
+        "url": "https://www.youtube.com/shorts/Bg-gPKHpMBw",
+        "cardIds": ["crimea-buy-or-wait-2026-12-24"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "hbVJmgzSimo",
+        "url": "https://www.youtube.com/shorts/hbVJmgzSimo",
+        "cardIds": ["crimea-infrastructure-2026-12-23"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "-8DVxn0LmIs",
+        "url": "https://www.youtube.com/shorts/-8DVxn0LmIs",
+        "cardIds": ["crimea-three-flats-2026-12-20"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "vYR51T23hZQ",
+        "url": "https://www.youtube.com/shorts/vYR51T23hZQ",
+        "cardIds": ["tula-finishing-2026-12-12"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "o2OlmF1LHdc",
+        "url": "https://www.youtube.com/shorts/o2OlmF1LHdc",
+        "cardIds": ["tula-guide-shorts-2026-11-12"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "tSbCypzetNI",
+        "url": "https://www.youtube.com/shorts/tSbCypzetNI",
+        "cardIds": ["tula-compare-flats-2026-08-03"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "ljodoGjLVKY",
+        "url": "https://www.youtube.com/shorts/ljodoGjLVKY",
+        "cardIds": ["tula-where-to-start-2026-07-31"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "VsN2QQQYIC8",
+        "url": "https://www.youtube.com/shorts/VsN2QQQYIC8",
+        "cardIds": ["houses-commercial-2026-12-28"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "UOIT9R7k0us",
+        "url": "https://www.youtube.com/shorts/UOIT9R7k0us",
+        "cardIds": ["sheregesh-2026-12-19"],
+        "status": "published"
+      },
+      {
+        "youtubeId": "AhQyEHoBgng",
+        "url": "https://www.youtube.com/shorts/AhQyEHoBgng",
+        "cardIds": ["about-new-year-2026-12-30"],
+        "status": "published"
       }
     ]
   }
-]
+}

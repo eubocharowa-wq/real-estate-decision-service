@@ -48,6 +48,11 @@ import {
   allPublicRoutes,
 } from "../src/public-site";
 import { caseStudies } from "../src/site-content/case-studies";
+import {
+  editorialPublications,
+  editorialTopics,
+} from "../src/site-content/editorial-publications";
+import editorialArchive from "../src/site-content/editorial-publications.json";
 import { cbiContacts } from "../src/site-content/contacts";
 import { siteRegions } from "../src/site-content/regions";
 
@@ -549,9 +554,97 @@ describe("public content pages", () => {
       .closest("article");
     expect(sheregesh).not.toBeNull();
     expect(
-      within(sheregesh!).getByRole("link", { name: "Смотреть Shorts" })
+      within(sheregesh!)
+        .getByRole("link", { name: "Смотреть Shorts" })
         .getAttribute("href"),
     ).toBe("https://www.youtube.com/shorts/UOIT9R7k0us");
+    expect(within(sheregesh!).getByText("12 декабря 2026")).toBeDefined();
+    expect(within(sheregesh!).getByText(/19 декабря 2026/)).toBeDefined();
+    expect(
+      within(sheregesh!)
+        .getByRole("link", { name: "Пост ВКонтакте" })
+        .getAttribute("href"),
+    ).toBe("https://vk.ru/wall-231315767_35");
+  });
+
+  it("groups the publications archive by topic and keeps original cards", () => {
+    render(<MaterialsPage />);
+
+    const archive = within(
+      screen.getByRole("region", { name: "Публикации и видео" }),
+    );
+    for (const topic of editorialTopics) {
+      expect(archive.getByRole("heading", { name: topic.title })).toBeDefined();
+    }
+    expect(
+      archive.getByRole("heading", {
+        name: "Квартира у моря. С чего начать покупку",
+      }),
+    ).toBeDefined();
+    expect(
+      archive.getByRole("heading", {
+        name: "Новый год в своей квартире у моря",
+      }),
+    ).toBeDefined();
+    expect(archive.getAllByRole("article")).toHaveLength(
+      editorialPublications.length,
+    );
+  });
+
+  it("covers every verified VK, Telegram and YouTube release without duplicate links", () => {
+    const urls = editorialPublications.flatMap((publication) =>
+      publication.links.map((link) => link.url),
+    );
+    expect(new Set(urls).size).toBe(urls.length);
+
+    for (const entry of editorialArchive.coverage.vkWall) {
+      expect(entry.cardIds.length).toBeGreaterThan(0);
+      expect(urls).toContain(entry.url);
+    }
+    expect(editorialArchive.coverage.vkWall).toHaveLength(36);
+
+    for (const entry of editorialArchive.coverage.telegram) {
+      expect(entry.cardIds.length).toBeGreaterThan(0);
+      expect(urls).toContain(entry.url);
+    }
+    expect(editorialArchive.coverage.telegram).toHaveLength(29);
+
+    for (const entry of editorialArchive.coverage.youtube) {
+      expect(entry.cardIds.length).toBeGreaterThan(0);
+      expect(urls).toContain(entry.url);
+    }
+    expect(editorialArchive.coverage.youtube).toHaveLength(18);
+
+    const finishing = editorialPublications.find(
+      (publication) => publication.id === "tula-finishing-2026-12-12",
+    );
+    expect(finishing?.links.map((link) => link.url)).toContain(
+      "https://t.me/centr_nedvegemosti_osnovanie/49",
+    );
+
+    const crimeaDeposit = editorialPublications.find(
+      (publication) => publication.id === "mortgage-crimea-8-12-2026-12-19",
+    );
+    expect(crimeaDeposit?.links.map((link) => link.url)).toEqual(
+      expect.arrayContaining([
+        "https://t.me/centr_nedvegemosti_osnovanie/86",
+        "https://www.youtube.com/shorts/1JMlis7k0Yo",
+      ]),
+    );
+
+    const tulaGuide = editorialPublications.find(
+      (publication) => publication.id === "tula-guide-shorts-2026-11-12",
+    );
+    const aboutCheck = editorialPublications.find(
+      (publication) => publication.id === "about-what-to-check-2026-11-12",
+    );
+    expect(tulaGuide?.links.map((link) => link.url)).toEqual([
+      "https://www.youtube.com/shorts/o2OlmF1LHdc",
+    ]);
+    expect(aboutCheck?.vkIds).toEqual([27]);
+    expect(aboutCheck?.links.map((link) => link.url)).not.toContain(
+      "https://www.youtube.com/shorts/o2OlmF1LHdc",
+    );
   });
 
   it("builds a case-study page for every registry entry", () => {

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 
 import { isDigitalIntakeAvailable } from "../../../src/site-content/entry-scenarios";
+import { publicationsForTopic } from "../../../src/site-content/editorial-publications";
 import { publicProfile } from "../../../src/site-content/public-profile";
 import { PublicCta, PublicPageHero } from "../public-page-components";
+import { RelatedPublications } from "../related-publications";
 
 export const metadata: Metadata = {
   title: "Экспертная проверка — Основание",
@@ -86,6 +88,8 @@ export default function ExpertReviewPage() {
           банка.
         </p>
       </section>
+
+      <RelatedPublications publications={publicationsForTopic("secondary")} />
 
       <PublicCta
         title={

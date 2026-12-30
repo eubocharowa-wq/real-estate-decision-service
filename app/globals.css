@@ -3710,8 +3710,46 @@ fieldset {
   line-height: 1.55;
 }
 
+.publication-topic-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.publication-topic-nav a {
+  color: var(--ink);
+}
+
+.publication-topic {
+  margin-top: 2rem;
+}
+
+.publication-topic > h3 {
+  margin-top: 0;
+}
+
+.publication-historical {
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.publication-count {
+  margin-top: 1.5rem;
+}
+
+.public-cards article .public-list {
+  margin-top: 0.9rem;
+}
+
 @media (max-width: 820px) {
   .public-cards {
     grid-template-columns: 1fr;
+  }
+
+  .publication-topic-nav {
+    flex-direction: column;
+    gap: 0.45rem;
   }
 }
