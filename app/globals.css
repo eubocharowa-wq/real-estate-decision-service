@@ -4030,6 +4030,95 @@ fieldset {
   line-height: 1.6;
 }
 
+.investment-case {
+  scroll-margin-top: 1.5rem;
+}
+
+.investment-case h3 {
+  margin: 1.6rem 0 0.7rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.investment-case-date {
+  color: rgb(255 255 255 / 78%);
+}
+
+.investment-case-table {
+  width: min(100%, 46rem);
+  margin: 0.9rem 0 1.15rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #ffffff;
+}
+
+.investment-case-table caption {
+  margin-bottom: 0.55rem;
+  color: #d4b576;
+  font-weight: 650;
+  text-align: left;
+}
+
+.investment-case-table th,
+.investment-case-table td {
+  padding: 0.55rem 0.45rem;
+  border-bottom: 1px solid rgb(212 181 118 / 35%);
+  vertical-align: top;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.investment-case-table thead th {
+  color: #d4b576;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.investment-case-table tbody th {
+  font-weight: 600;
+  text-align: left;
+}
+
+.investment-case-table th:nth-child(2),
+.investment-case-table th:nth-child(3),
+.investment-case-table td:nth-child(2),
+.investment-case-table td:nth-child(3) {
+  text-align: right;
+}
+
+.investment-case-table th:nth-child(1),
+.investment-case-table td:nth-child(1) {
+  width: 34%;
+}
+
+.investment-case-table th:nth-child(2),
+.investment-case-table td:nth-child(2) {
+  width: 36%;
+}
+
+.investment-case-table th:nth-child(3),
+.investment-case-table td:nth-child(3) {
+  width: 30%;
+}
+
+@media (max-width: 480px) {
+  .investment-case-table {
+    font-size: 0.78rem;
+  }
+
+  .investment-case-table caption,
+  .investment-case-table thead th {
+    font-size: 0.72rem;
+  }
+
+  .investment-case-table th,
+  .investment-case-table td {
+    padding: 0.45rem 0.2rem;
+  }
+}
+
 .concept-close {
   text-align: center;
 }

@@ -1348,6 +1348,8 @@ describe("public content pages", () => {
       ).toBeDefined();
       if (Page !== MortgagePage) {
         expect(container.querySelector("form, input, textarea")).toBeNull();
+      }
+      if (Page !== MortgagePage && Page !== InvestmentsPage) {
         expect(container.innerHTML).not.toMatch(/₽|\d[\d\s]*руб/);
       }
       expect(container.innerHTML).not.toContain('href="/selection"');
@@ -1357,6 +1359,68 @@ describe("public content pages", () => {
     }
 
     expect(screen.queryByRole("heading", { name: "Услуги" })).toBeNull();
+
+    const investments = render(<InvestmentsPage />);
+    const caseBlock = investments.container.querySelector("#tula-kutuzova-45b");
+    expect(caseBlock).not.toBeNull();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: "Помещение с арендатором в Туле. Что изменится, если он съедет?",
+      }),
+    ).toBeDefined();
+    expect(
+      screen.getByText(
+        "Дата сверки открытых источников — 31 декабря 2026 года, МСК.",
+      ),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Заявленная плата — 80 000 ₽ в месяц/),
+    ).toBeDefined();
+    expect(
+      screen.getByText(/Это условные сценарии на первые 12 месяцев/),
+    ).toBeDefined();
+    expect(
+      screen.getByRole("link", { name: "Объявление с условиями аренды" }),
+    ).toHaveProperty(
+      "href",
+      "https://ru.m2bomber.com/obj/1414247994/view/commercial-sell/tula-164-2538203/prodaetsa-pomesenie-svobodnogo-naznacenia-932-m",
+    );
+    expect(
+      screen.getByRole("link", { name: "Карточка с ценой 12,6 млн ₽" }),
+    ).toHaveProperty("href", "https://cre.mirkvartir.ru/371036066/");
+    expect(
+      screen.getByRole("link", { name: "Справочник по адресу" }),
+    ).toHaveProperty("href", "https://mestam.info/ru/tula/address/kutuzova-45b");
+    const scenarioTable = screen.getByRole("table", {
+      name: "Условные сценарии на первые 12 месяцев",
+    });
+    expect(
+      within(scenarioTable).getByText("12 оплаченных месяцев"),
+    ).toBeDefined();
+    expect(within(scenarioTable).getByText("960 000 ₽")).toBeDefined();
+    expect(within(scenarioTable).getByText("2 месяца простоя")).toBeDefined();
+    expect(within(scenarioTable).getByText("800 000 ₽")).toBeDefined();
+    expect(within(scenarioTable).getByText("−160 000 ₽")).toBeDefined();
+    expect(within(scenarioTable).getByText("4 месяца простоя")).toBeDefined();
+    expect(within(scenarioTable).getByText("640 000 ₽")).toBeDefined();
+    expect(within(scenarioTable).getByText("−320 000 ₽")).toBeDefined();
+    expect(
+      screen
+        .getByRole("link", { name: "Запросить разбор объекта" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    const firstStep = screen.getByRole("heading", {
+      level: 2,
+      name: "Первый шаг",
+    });
+    expect(
+      caseBlock &&
+        firstStep.compareDocumentPosition(caseBlock) &
+          Node.DOCUMENT_POSITION_PRECEDING,
+    ).toBeTruthy();
+    investments.unmount();
+
     const { container } = render(<ServicesPage />);
     expect(screen.getByText("Выездная проверка")).toBeDefined();
     expect(
