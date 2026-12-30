@@ -1,0 +1,110 @@
+[
+  {
+    "broken": [],
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "scrollHeight": 9481,
+    "images": 3,
+    "life": {
+      "loading": "eager",
+      "natural": 1200,
+      "width": 288,
+      "height": 216,
+      "top": 3768
+    },
+    "portraitRight": 272,
+    "factsLeft": 16,
+    "width": 320,
+    "overflow": false
+  },
+  {
+    "broken": [],
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "scrollHeight": 8600,
+    "images": 3,
+    "life": {
+      "loading": "eager",
+      "natural": 1200,
+      "width": 358,
+      "height": 269,
+      "top": 3369
+    },
+    "portraitRight": 272,
+    "factsLeft": 16,
+    "width": 390,
+    "overflow": false
+  },
+  {
+    "broken": [],
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "scrollHeight": 6818,
+    "images": 3,
+    "life": {
+      "loading": "eager",
+      "natural": 1200,
+      "width": 736,
+      "height": 552,
+      "top": 2242
+    },
+    "portraitRight": 288,
+    "factsLeft": 312,
+    "width": 768,
+    "overflow": false
+  },
+  {
+    "broken": [],
+    "scrollWidth": 1024,
+    "innerWidth": 1024,
+    "scrollHeight": 5453,
+    "images": 3,
+    "life": {
+      "loading": "eager",
+      "natural": 1200,
+      "width": 500,
+      "height": 375,
+      "top": 2114
+    },
+    "portraitRight": 379,
+    "factsLeft": 427,
+    "width": 1024,
+    "overflow": false
+  },
+  {
+    "broken": [],
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 5562,
+    "images": 3,
+    "life": {
+      "loading": "eager",
+      "natural": 1200,
+      "width": 617,
+      "height": 463,
+      "top": 2139
+    },
+    "portraitRight": 562,
+    "factsLeft": 610,
+    "width": 1440,
+    "overflow": false
+  },
+  {
+    "broken": [],
+    "scrollWidth": 1920,
+    "innerWidth": 1920,
+    "scrollHeight": 5562,
+    "images": 3,
+    "life": {
+      "loading": "eager",
+      "natural": 1200,
+      "width": 617,
+      "height": 463,
+      "top": 2139
+    },
+    "portraitRight": 802,
+    "factsLeft": 850,
+    "width": 1920,
+    "overflow": false
+  }
+]
