@@ -92,6 +92,7 @@ import { siteRegions } from "../src/site-content/regions";
 afterEach(() => {
   cleanup();
   vi.unstubAllEnvs();
+  window.location.hash = "";
 });
 
 describe("public site chrome", () => {
@@ -1640,6 +1641,46 @@ describe("public content pages", () => {
     expect(
       archive.getByRole("button", { name: "Все" }).getAttribute("aria-pressed"),
     ).toBe("true");
+  });
+
+  it("scrolls to a hashed card, then leaves manual filter changes at the filters", async () => {
+    const user = userEvent.setup();
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.location.hash = "#tula-yugo-vostochny-2026-07-27";
+
+    render(<MaterialsPage />);
+
+    const archive = within(
+      screen.getByRole("region", { name: "Публикации и видео" }),
+    );
+    const hashedCard = document.getElementById(
+      "tula-yugo-vostochny-2026-07-27",
+    );
+    expect(hashedCard).not.toBeNull();
+    await waitFor(() => {
+      expect(scrollIntoView.mock.instances).toContain(hashedCard);
+    });
+    await new Promise((resolve) => {
+      window.requestAnimationFrame(() => resolve(undefined));
+    });
+
+    scrollIntoView.mockClear();
+    await user.click(
+      archive.getByRole("button", {
+        name: "Новостройки Тулы и проверка объекта",
+      }),
+    );
+    expect(
+      document.getElementById("tula-yugo-vostochny-2026-07-27"),
+    ).not.toBeNull();
+    expect(scrollIntoView.mock.instances).not.toContain(hashedCard);
+
+    await user.click(archive.getByRole("button", { name: "Все" }));
+    expect(archive.getAllByRole("article")).toHaveLength(37);
+    expect(scrollIntoView.mock.instances).not.toContain(hashedCard);
+
+    window.location.hash = "";
   });
 
   it("records the corrected first-publication date for Yugo-Vostochny", () => {

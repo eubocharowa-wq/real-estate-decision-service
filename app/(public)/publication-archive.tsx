@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { PublicationGallery } from "./publication-gallery";
 import { brandAssetSrc } from "../../src/site-content/brand-assets";
@@ -20,8 +20,16 @@ const publicationFromHash = (): EditorialPublication | undefined => {
   return editorialPublications.find((publication) => publication.id === id);
 };
 
+const scrollToPublication = (id: string): boolean => {
+  const card = document.getElementById(id);
+  if (!card) return false;
+  card.scrollIntoView?.({ block: "start" });
+  return true;
+};
+
 export function PublicationArchive() {
   const [topicId, setTopicId] = useState(ALL_TOPICS);
+  const pendingScrollId = useRef<string | null>(null);
 
   const visible = useMemo(() => {
     const ordered = publicationsNewestFirst();
@@ -33,15 +41,20 @@ export function PublicationArchive() {
     const revealHash = () => {
       const publication = publicationFromHash();
       if (!publication) return;
+      pendingScrollId.current = publication.id;
       setTopicId((current) =>
         current === ALL_TOPICS || current === publication.topic
           ? current
           : ALL_TOPICS,
       );
+      if (scrollToPublication(publication.id)) {
+        pendingScrollId.current = null;
+        return;
+      }
       window.requestAnimationFrame(() => {
-        document.getElementById(publication.id)?.scrollIntoView?.({
-          block: "start",
-        });
+        const id = pendingScrollId.current;
+        if (!id) return;
+        if (scrollToPublication(id)) pendingScrollId.current = null;
       });
     };
 
@@ -51,12 +64,9 @@ export function PublicationArchive() {
   }, []);
 
   useEffect(() => {
-    const publication = publicationFromHash();
-    if (!publication) return;
-    if (topicId !== ALL_TOPICS && topicId !== publication.topic) return;
-    document.getElementById(publication.id)?.scrollIntoView?.({
-      block: "start",
-    });
+    const id = pendingScrollId.current;
+    if (!id) return;
+    if (scrollToPublication(id)) pendingScrollId.current = null;
   }, [topicId, visible]);
 
   return (
