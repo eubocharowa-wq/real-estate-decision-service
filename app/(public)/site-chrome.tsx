@@ -48,7 +48,7 @@ export function SiteHeader() {
           className="button button-primary button-small site-header-cta"
           href={publicProfile.contactsHref}
         >
-          Обсудить задачу
+          Обсудить объект с Еленой
         </Link>
       </div>
     </header>

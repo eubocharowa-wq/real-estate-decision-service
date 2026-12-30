@@ -11,7 +11,7 @@ import { BrandImage } from "./brand-media";
 export const metadata: Metadata = {
   title: "Основание — выбор недвижимости и условия покупки",
   description:
-    "Елена Бочарова помогает выбрать недвижимость и организовать сделку: новостройки, вторичное жильё, дома, участки, ипотека, инвестиции и услуги.",
+    "Елена Бочарова проверяет недвижимость и сопровождает сделки: новостройки, вторичное жильё, дома, участки, ипотека, инвестиции и услуги.",
   robots: { index: false, follow: false },
 };
 
@@ -100,7 +100,7 @@ export default function HomePage() {
             Елена Бочарова — эксперт по недвижимости
           </p>
           <h1 id="home-title">
-            Помогаю выбрать недвижимость и грамотно организовать сделку
+            Проверяю недвижимость и сопровождаю сделки
           </h1>
           <p className="public-lead">
             Выбор объекта, ипотека, проверка документов и сопровождение покупки
@@ -109,7 +109,7 @@ export default function HomePage() {
             className="button button-primary home-hero-cta"
             href={publicProfile.contactsHref}
           >
-            Обсудить покупку недвижимости
+            Обсудить объект с Еленой
           </Link>
         </div>
         <figure className="home-hero-portrait">
@@ -128,7 +128,7 @@ export default function HomePage() {
           </p>
           <p>
             <strong>Высшее юридическое образование</strong>
-            <span>Помогает читать документы сделки</span>
+            <span>Читаю документы сделки</span>
           </p>
         </div>
       </section>
@@ -147,8 +147,8 @@ export default function HomePage() {
             <Link href="/new-buildings">Новостройки</Link>
           </h2>
           <p>
-            Помогу выбрать жилой комплекс и сравнить застройщиков, планировки и
-            условия покупки до брони.
+            Сравню жилые комплексы, застройщиков, планировки и условия покупки
+            до брони.
           </p>
           <Link className="home-text-link" href="/new-buildings">
             Открыть раздел
@@ -219,7 +219,7 @@ export default function HomePage() {
               </h2>
               <p>
                 Проверка недвижимости, выездной осмотр, юридическое
-                сопровождение и помощь в сложных сделках.
+                сопровождение и разбор сложных сделок.
               </p>
               <Link className="home-text-link" href="/services">
                 Открыть раздел

@@ -24,7 +24,7 @@ export function PublicDataWriteNotice({
           className="button button-primary"
           href={publicProfile.contactsHref}
         >
-          Обсудить задачу с Еленой
+          Обсудить объект с Еленой
         </Link>
         <a
           className="button button-secondary"

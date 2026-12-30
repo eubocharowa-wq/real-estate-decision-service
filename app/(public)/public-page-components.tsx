@@ -37,7 +37,7 @@ export function PublicCta({
   title,
   text,
   href = publicProfile.contactsHref,
-  action = "Обсудить задачу",
+  action = "Обсудить объект с Еленой",
 }: PublicCtaProps) {
   return (
     <section className="public-cta" aria-label="Следующий шаг">

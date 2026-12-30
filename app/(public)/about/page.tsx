@@ -29,10 +29,10 @@ export default function AboutPage() {
       <PublicPageHero
         eyebrow="Об эксперте"
         title={publicProfile.name}
-        lead={`${publicProfile.brand}. Помогаю разобраться в недвижимости и условиях сделки перед решением: что известно, что вызывает вопросы и что нужно проверить.`}
+        lead={`${publicProfile.brand}. Проверяю документы, условия сделки и риски. Показываю, что ещё нужно выяснить перед решением.`}
       >
         <a className="button button-primary" href="#contacts">
-          Обсудить задачу
+          Обсудить объект с Еленой
         </a>
         <Link className="button button-secondary" href="/methodology">
           Подход к проверке

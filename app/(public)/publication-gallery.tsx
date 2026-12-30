@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { brandAssetSrc } from "../../src/site-content/brand-assets";
 import type { EditorialSlide } from "../../src/site-content/editorial-publications";
 
 type PublicationGalleryProps = Readonly<{
@@ -101,7 +102,7 @@ export function PublicationGallery({
         aria-label={openLabel}
       >
         <Image
-          src={cover.src}
+          src={brandAssetSrc(cover.src)}
           alt={cover.alt}
           width={cover.width}
           height={cover.height}
@@ -140,7 +141,7 @@ export function PublicationGallery({
               </button>
             </div>
             <Image
-              src={current.src}
+              src={brandAssetSrc(current.src)}
               alt={current.alt}
               width={current.width}
               height={current.height}

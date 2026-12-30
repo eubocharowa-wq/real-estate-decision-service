@@ -92,11 +92,32 @@ export const brandAssets = {
   },
 } as const;
 
-/** Next does not prefix unoptimized image URLs with the Pages base path. */
+const GITHUB_PAGES_BASE_PATH = "/real-estate-decision-service";
+
+function isGithubPagesPreview(): boolean {
+  if (process.env.GITHUB_PAGES_STATIC_PREVIEW === "1") return true;
+  if (typeof window === "undefined") return false;
+  const path = window.location.pathname;
+  return (
+    path === GITHUB_PAGES_BASE_PATH ||
+    path.startsWith(`${GITHUB_PAGES_BASE_PATH}/`)
+  );
+}
+
+/**
+ * Next does not prefix unoptimized image URLs with the Pages base path.
+ * Client components re-run this after hydration, so the Pages prefix must
+ * also be recoverable from the browser path when the build env is absent.
+ */
 export function brandAssetSrc(src: string): string {
-  return process.env.GITHUB_PAGES_STATIC_PREVIEW === "1"
-    ? `/real-estate-decision-service${src}`
-    : src;
+  if (!src.startsWith("/") || src.startsWith("//")) return src;
+  if (
+    src === GITHUB_PAGES_BASE_PATH ||
+    src.startsWith(`${GITHUB_PAGES_BASE_PATH}/`)
+  ) {
+    return src;
+  }
+  return isGithubPagesPreview() ? `${GITHUB_PAGES_BASE_PATH}${src}` : src;
 }
 
 export const illustrationCaption =

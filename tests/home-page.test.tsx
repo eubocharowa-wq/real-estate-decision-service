@@ -1,16 +1,21 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import HomePage from "../app/(public)/page";
+import HomePage, { metadata } from "../app/(public)/page";
 
 describe("HomePage", () => {
   it("presents the value proposition and routes into the selection flow", () => {
     const html = renderToStaticMarkup(<HomePage />);
 
-    expect(html).toContain(
-      "Помогаю выбрать недвижимость и грамотно организовать сделку",
+    expect(html).toContain("Проверяю недвижимость и сопровождаю сделки");
+    expect(metadata.description).toContain(
+      "проверяет недвижимость и сопровождает сделки",
     );
-    expect(html).toContain("Помогу выбрать жилой комплекс");
+    expect(html).not.toMatch(/помога/i);
+    expect(String(metadata.description)).not.toMatch(/помога/i);
+    expect(html).toContain(
+      "Сравню жилые комплексы, застройщиков, планировки и условия покупки",
+    );
     expect(html).toContain("С чего начинается работа");
     expect(html).not.toContain("Помогаем");
     expect(html).toContain("Новостройки");

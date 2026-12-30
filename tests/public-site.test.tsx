@@ -34,7 +34,7 @@ import CaseStudyPage, {
   generateStaticParams as generateCaseStudyParams,
 } from "../app/(public)/materials/[materialSlug]/page";
 import MethodologyPage from "../app/(public)/methodology/page";
-import HomePage from "../app/(public)/page";
+import HomePage, { metadata as homeMetadata } from "../app/(public)/page";
 import HousesPage, {
   metadata as housesMetadata,
 } from "../app/(public)/houses/page";
@@ -93,6 +93,7 @@ afterEach(() => {
   cleanup();
   vi.unstubAllEnvs();
   window.location.hash = "";
+  window.history.replaceState({}, "", "/");
 });
 
 describe("public site chrome", () => {
@@ -103,7 +104,7 @@ describe("public site chrome", () => {
     expect(screen.getByLabelText("На главную").getAttribute("href")).toBe("/");
     expect(
       screen
-        .getByRole("link", { name: "Обсудить задачу" })
+        .getByRole("link", { name: "Обсудить объект с Еленой" })
         .getAttribute("href"),
     ).toBe("/about#contacts");
   });
@@ -354,7 +355,9 @@ describe("public content pages", () => {
     expect(screen.getByText("15 лет в недвижимости")).toBeDefined();
     expect(screen.getByText("Высшее юридическое образование")).toBeDefined();
     expect(
-      screen.getByText(/Центр ипотеки и недвижимости «Основание»/),
+      screen.getByText(
+        /Центр ипотеки и недвижимости «Основание»\. Проверяю документы, условия сделки и риски\. Показываю, что ещё нужно выяснить перед решением/,
+      ),
     ).toBeDefined();
     expect(
       container.querySelector('img[src="/brand/about-cover.webp"]'),
@@ -368,7 +371,7 @@ describe("public content pages", () => {
     expect(contacts.id).toBe("contacts");
     expect(
       screen
-        .getByRole("link", { name: "Обсудить задачу" })
+        .getByRole("link", { name: "Обсудить объект с Еленой" })
         .getAttribute("href"),
     ).toBe("#contacts");
     expect(
@@ -387,6 +390,31 @@ describe("public content pages", () => {
     expect(screen.queryByText(/ТРЕБУЕТСЯ ТЕКСТ/)).toBeNull();
     expect(container.querySelector('[data-contour="invest"]')).not.toBeNull();
     expect(aboutMetadata.robots).toEqual({ index: false, follow: false });
+  });
+
+  it("keeps public metadata on concrete expert actions", () => {
+    const descriptions = [
+      homeMetadata.description,
+      aboutMetadata.description,
+      servicesMetadata.description,
+      newBuildingsMetadata.description,
+      secondaryMetadata.description,
+      housesMetadata.description,
+      landMetadata.description,
+      mortgageMetadata.description,
+      propertyCheckMetadata.description,
+      expertReviewMetadata.description,
+      investmentsMetadata.description,
+      termsMetadata.description,
+      privacyMetadata.description,
+    ].map((value) => String(value ?? ""));
+
+    for (const description of descriptions) {
+      expect(description).not.toMatch(/помога|помогу|помочь/i);
+    }
+    expect(homeMetadata.description).toContain(
+      "проверяет недвижимость и сопровождает сделки",
+    );
   });
 
   it("links each commercial direction to its own page", () => {
@@ -462,11 +490,13 @@ describe("public content pages", () => {
     expect(directions.innerHTML).not.toContain('href="/#mortgage"');
     expect(directions.innerHTML).not.toContain('href="/mortgage/complex"');
     expect(directions.innerHTML).not.toContain('href="/selection"');
-    expect(
-      screen
-        .getByRole("link", { name: "Обсудить покупку недвижимости" })
-        .getAttribute("href"),
-    ).toBe("/about#contacts");
+    const discuss = screen.getAllByRole("link", {
+      name: "Обсудить объект с Еленой",
+    });
+    expect(discuss.length).toBeGreaterThan(0);
+    for (const link of discuss) {
+      expect(link.getAttribute("href")).toBe("/about#contacts");
+    }
   });
 
   it("does not link the static preview at the removed add-url route", () => {
@@ -512,11 +542,13 @@ describe("public content pages", () => {
     expect(
       screen.getByText(/Объём, срок и стоимость согласуем до начала/),
     ).toBeDefined();
-    expect(
-      screen
-        .getByRole("link", { name: "Обсудить задачу" })
-        .getAttribute("href"),
-    ).toBe("/about#contacts");
+    const discuss = screen.getAllByRole("link", {
+      name: "Обсудить объект с Еленой",
+    });
+    expect(discuss.length).toBeGreaterThan(0);
+    for (const link of discuss) {
+      expect(link.getAttribute("href")).toBe("/about#contacts");
+    }
     expect(screen.queryByRole("link", { name: "Ищу недвижимость" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Начать подбор" })).toBeNull();
     expect(
@@ -1379,7 +1411,7 @@ describe("public content pages", () => {
         .getAttribute("href"),
     ).toBe("/about#contacts");
     const discuss = screen.getAllByRole("link", {
-      name: "Обсудить мою ситуацию",
+      name: "Обсудить объект с Еленой",
     });
     expect(discuss).toHaveLength(2);
     for (const link of discuss) {
@@ -1774,6 +1806,52 @@ describe("public content pages", () => {
     ).toBeDefined();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("keeps the GitHub Pages prefix on material covers after topic and gallery updates", async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(
+      {},
+      "",
+      "/real-estate-decision-service/materials/",
+    );
+    render(<MaterialsPage />);
+
+    const archiveRegion = screen.getByRole("region", {
+      name: "Публикации и видео",
+    });
+    const archive = within(archiveRegion);
+    const coverSrc = () =>
+      within(archiveRegion)
+        .getAllByRole("img")
+        .map((image) => decodeURIComponent(image.getAttribute("src") ?? ""));
+
+    expect(coverSrc().length).toBeGreaterThan(0);
+    for (const src of coverSrc()) {
+      expect(src).toContain("/real-estate-decision-service/editorial/");
+    }
+
+    await user.click(archive.getByRole("button", { name: "Ипотека" }));
+    expect(coverSrc().length).toBeGreaterThan(0);
+    for (const src of coverSrc()) {
+      expect(src).toContain("/real-estate-decision-service/editorial/");
+    }
+
+    const familyMortgage = archive
+      .getByRole("heading", {
+        name: "Семейная ипотека в Туле. Взнос и лимит кредита",
+      })
+      .closest("article");
+    expect(familyMortgage).not.toBeNull();
+    await user.click(
+      within(familyMortgage!).getByRole("button", { name: /Открыть/ }),
+    );
+    const dialog = screen.getByRole("dialog");
+    expect(
+      decodeURIComponent(
+        within(dialog).getByRole("img").getAttribute("src") ?? "",
+      ),
+    ).toContain("/real-estate-decision-service/editorial/");
   });
 
   it("covers every verified VK, Telegram and YouTube release without duplicate links", () => {

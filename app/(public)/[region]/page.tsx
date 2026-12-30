@@ -51,7 +51,7 @@ export default async function RegionPage({ params }: RegionPageProps) {
           className="button button-primary"
           href={publicProfile.contactsHref}
         >
-          Обсудить задачу
+          Обсудить объект с Еленой
         </Link>
       </PublicPageHero>
       {slug === "tula" ? (
