@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PublicCta, PublicPageHero } from "../public-page-components";
+import { PublicationGallery } from "../publication-gallery";
 import { caseStudies } from "../../../src/site-content/case-studies";
 import {
   editorialPublications,
@@ -40,7 +41,11 @@ export default function MaterialsPage() {
         eyebrow="Материалы"
         title="Разборы"
         lead="Здесь собраны типовые запросы и логика разбора, чтобы до входа понимать, на чём держится решение и где проходит граница риска."
-      />
+      >
+        <a className="button button-primary" href="#publications-heading">
+          Публикации и видео
+        </a>
+      </PublicPageHero>
 
       <section className="public-section" aria-label="Список разборов">
         <h2>Карточки разборов</h2>
@@ -58,7 +63,7 @@ export default function MaterialsPage() {
       </section>
 
       <section
-        className="public-section"
+        className="public-section publication-archive"
         aria-labelledby="publications-heading"
       >
         <h2 id="publications-heading">Публикации и видео</h2>
@@ -105,6 +110,12 @@ export default function MaterialsPage() {
                       <p className="publication-historical">
                         Исторический материал на дату выпуска.
                       </p>
+                    ) : null}
+                    {publication.media.slides.length > 0 ? (
+                      <PublicationGallery
+                        title={publication.title}
+                        slides={publication.media.slides}
+                      />
                     ) : null}
                     <p>{publication.summary}</p>
                     <ul className="public-list">

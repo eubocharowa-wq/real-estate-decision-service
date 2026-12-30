@@ -11,6 +11,28 @@ export type EditorialExtraDate = Readonly<{
   note: string;
 }>;
 
+export type EditorialSlide = Readonly<{
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}>;
+
+export type EditorialMediaStatus =
+  | "carousel"
+  | "photo"
+  | "cover"
+  | "none";
+
+export type EditorialMedia = Readonly<{
+  status: EditorialMediaStatus;
+  photoCount: number;
+  source: string;
+  note?: string;
+  absenceReason?: string;
+  slides: readonly EditorialSlide[];
+}>;
+
 export type EditorialPublication = Readonly<{
   id: string;
   date: string;
@@ -22,6 +44,7 @@ export type EditorialPublication = Readonly<{
   vkIds: readonly number[];
   extraDates?: readonly EditorialExtraDate[];
   links: readonly EditorialLink[];
+  media: EditorialMedia;
 }>;
 
 export type EditorialTopic = Readonly<{

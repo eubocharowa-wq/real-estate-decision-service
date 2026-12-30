@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 import { cleanup, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
@@ -567,6 +568,18 @@ describe("public content pages", () => {
     ).toBe("https://vk.ru/wall-231315767_35");
   });
 
+  it("puts a publications jump link above the case-study cards", () => {
+    render(<MaterialsPage />);
+
+    const jump = screen.getByRole("link", { name: "Публикации и видео" });
+    expect(jump.getAttribute("href")).toBe("#publications-heading");
+    expect(
+      screen.getByRole("heading", { name: "Публикации и видео" }).id,
+    ).toBe("publications-heading");
+    expect(document.getElementById("sheregesh-2026-12-19")).not.toBeNull();
+    expect(document.getElementById("crimea-2026-12-21")).not.toBeNull();
+  });
+
   it("groups the publications archive by topic and keeps original cards", () => {
     render(<MaterialsPage />);
 
@@ -589,6 +602,82 @@ describe("public content pages", () => {
     expect(archive.getAllByRole("article")).toHaveLength(
       editorialPublications.length,
     );
+  });
+
+  it("shows published covers and keeps text-only cards usable", () => {
+    render(<MaterialsPage />);
+
+    const archive = within(
+      screen.getByRole("region", { name: "Публикации и видео" }),
+    );
+    const crimea = archive
+      .getByRole("heading", { name: "Новый год в своей квартире у моря" })
+      .closest("article");
+    expect(crimea).not.toBeNull();
+    expect(
+      within(crimea!).getByRole("button", {
+        name: /Открыть карусель: Новый год в своей квартире у моря, 8 слайдов/,
+      }),
+    ).toBeDefined();
+    expect(
+      within(crimea!)
+        .getByRole("img", {
+          name: "Новый год в своей квартире у моря. Слайд 1 из 8",
+        })
+        .getAttribute("loading"),
+    ).toBe("lazy");
+
+    const textOnly = archive
+      .getByRole("heading", { name: "Три проверки до брони" })
+      .closest("article");
+    expect(textOnly).not.toBeNull();
+    expect(within(textOnly!).queryByRole("img")).toBeNull();
+    expect(
+      within(textOnly!).getByRole("link", { name: "Пост ВКонтакте" }),
+    ).toBeDefined();
+
+    for (const publication of editorialPublications) {
+      expect(publication.media.photoCount).toBe(publication.media.slides.length);
+      for (const slide of publication.media.slides) {
+        expect(slide.src.startsWith("/editorial/")).toBe(true);
+        expect(
+          existsSync(join(process.cwd(), "public", slide.src.replace(/^\//, ""))),
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("opens the published carousel and moves slides from the keyboard", async () => {
+    const user = userEvent.setup();
+    render(<MaterialsPage />);
+
+    const archive = within(
+      screen.getByRole("region", { name: "Публикации и видео" }),
+    );
+    const crimea = archive
+      .getByRole("heading", { name: "Квартира у моря. С чего начать покупку" })
+      .closest("article");
+    expect(crimea).not.toBeNull();
+
+    await user.click(
+      within(crimea!).getByRole("button", {
+        name: /Открыть карусель: Квартира у моря. С чего начать покупку, 8 слайдов/,
+      }),
+    );
+
+    const dialog = screen.getByRole("dialog", {
+      name: "Квартира у моря. С чего начать покупку",
+    });
+    expect(within(dialog).getByText("Слайд 1 из 8")).toBeDefined();
+    await user.keyboard("{ArrowRight}");
+    expect(within(dialog).getByText("Слайд 2 из 8")).toBeDefined();
+    expect(
+      within(dialog).getByRole("img", {
+        name: "Квартира у моря. С чего начать покупку. Слайд 2 из 8",
+      }),
+    ).toBeDefined();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("covers every verified VK, Telegram and YouTube release without duplicate links", () => {
