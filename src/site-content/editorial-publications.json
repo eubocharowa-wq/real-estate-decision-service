@@ -76,6 +76,10 @@
         {
           "label": "Смотреть Shorts",
           "url": "https://www.youtube.com/shorts/T2IgehGiOCU"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239052"
         }
       ]
     },
@@ -100,6 +104,10 @@
         {
           "label": "Смотреть Shorts",
           "url": "https://www.youtube.com/shorts/cHjN31X0Lj8"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239049"
         }
       ]
     },
@@ -152,6 +160,10 @@
         {
           "label": "Смотреть Shorts",
           "url": "https://www.youtube.com/shorts/4qATGXBdVjM"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239043"
         }
       ]
     },
@@ -292,6 +304,10 @@
         {
           "label": "Смотреть Shorts",
           "url": "https://www.youtube.com/shorts/pZAK0e-Tqno"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239050"
         }
       ]
     },
@@ -316,6 +332,10 @@
         {
           "label": "Смотреть Shorts",
           "url": "https://www.youtube.com/shorts/Bg-gPKHpMBw"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239048"
         }
       ]
     },
@@ -340,6 +360,10 @@
         {
           "label": "Смотреть Shorts",
           "url": "https://www.youtube.com/shorts/hbVJmgzSimo"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239047"
         }
       ]
     },
@@ -696,6 +720,10 @@
         {
           "label": "Смотреть Shorts",
           "url": "https://www.youtube.com/shorts/VsN2QQQYIC8"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239055"
         }
       ]
     },
@@ -840,41 +868,6 @@
     }
   ],
   "pendingVerification": [
-    {
-      "url": "https://vk.ru/clip-231315767_456239052",
-      "related": "mortgage-mariupol-2026-12-26",
-      "reason": "Клип открывается, но содержание ролика повторно не подтверждено: страница ВК показала проверку браузера."
-    },
-    {
-      "url": "https://vk.ru/clip-231315767_456239049",
-      "related": "mortgage-crimea25-2026-12-24",
-      "reason": "Клип открывается, содержание ролика повторно не подтверждено из-за проверки браузера ВК."
-    },
-    {
-      "url": "https://vk.ru/clip-231315767_456239043",
-      "related": "crimea-2026-12-21",
-      "reason": "Клип к выпуску 21 декабря не добавлен в карточку: содержание ролика повторно не подтверждено."
-    },
-    {
-      "url": "https://vk.ru/clip-231315767_456239050",
-      "related": "crimea-august-2026-12-25",
-      "reason": "Клип открывается, содержание ролика повторно не подтверждено из-за проверки браузера ВК."
-    },
-    {
-      "url": "https://vk.ru/clip-231315767_456239048",
-      "related": "crimea-buy-or-wait-2026-12-24",
-      "reason": "Клип открывается, содержание ролика повторно не подтверждено из-за проверки браузера ВК."
-    },
-    {
-      "url": "https://vk.ru/clip-231315767_456239047",
-      "related": "crimea-infrastructure-2026-12-23",
-      "reason": "Клип открывается, содержание ролика повторно не подтверждено из-за проверки браузера ВК."
-    },
-    {
-      "url": "https://vk.ru/clip-231315767_456239055",
-      "related": "houses-commercial-2026-12-28",
-      "reason": "Клип открывается, содержание ролика повторно не подтверждено из-за проверки браузера ВК."
-    },
     {
       "url": "https://www.youtube.com/shorts/F2vA695iQxA",
       "related": null,

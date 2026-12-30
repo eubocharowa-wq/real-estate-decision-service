@@ -645,6 +645,27 @@ describe("public content pages", () => {
     expect(aboutCheck?.links.map((link) => link.url)).not.toContain(
       "https://www.youtube.com/shorts/o2OlmF1LHdc",
     );
+
+    const verifiedClips = [
+      "https://vk.ru/clip-231315767_456239053",
+      "https://vk.ru/clip-231315767_456239052",
+      "https://vk.ru/clip-231315767_456239049",
+      "https://vk.ru/clip-231315767_456239046",
+      "https://vk.ru/clip-231315767_456239043",
+      "https://vk.ru/clip-231315767_456239050",
+      "https://vk.ru/clip-231315767_456239048",
+      "https://vk.ru/clip-231315767_456239047",
+      "https://vk.ru/clip-231315767_456239055",
+      "https://vk.ru/clip-231315767_456239039",
+    ];
+    for (const clipUrl of verifiedClips) {
+      expect(urls).toContain(clipUrl);
+    }
+    expect(
+      editorialArchive.pendingVerification.some((item) =>
+        item.url.includes("/clip-"),
+      ),
+    ).toBe(false);
   });
 
   it("builds a case-study page for every registry entry", () => {
