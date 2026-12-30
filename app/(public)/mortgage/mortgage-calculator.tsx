@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 
 import {
@@ -10,9 +10,8 @@ import {
   calculateCrimeaProgram,
   calculateMortgage,
   compareMortgageScenarios,
-  crimeaExampleInput,
-  downPaymentAmountFromPercent,
   downPaymentPercentFromAmount,
+  minimumDownPaymentRubles,
   roundRubles,
   type MortgageCalculation,
   type MortgageScenario,
@@ -28,19 +27,6 @@ type Draft = {
   termYears: string;
   oneTimeExpenses: string;
   annualInsurance: string;
-};
-
-const programDraft = (): Draft => {
-  const input = crimeaExampleInput();
-  return {
-    propertyPrice: String(input.propertyPrice),
-    downPaymentAmount: String(roundRubles(input.downPaymentAmount)),
-    downPaymentPercent: String(CRIMEA_SBER_PROGRAM.downPaymentMinPercent),
-    annualRatePercent: String(CRIMEA_SBER_PROGRAM.annualRatePercent),
-    termYears: String(CRIMEA_SBER_PROGRAM.subsidyYears),
-    oneTimeExpenses: "0",
-    annualInsurance: "0",
-  };
 };
 
 const exampleDraft = (): Draft => ({
@@ -169,9 +155,7 @@ function ScenarioFields({
           const percent = readNumber(draft.downPaymentPercent);
           const nextAmount =
             Number.isFinite(nextPrice) && Number.isFinite(percent)
-              ? String(
-                  Math.round(downPaymentAmountFromPercent(nextPrice, percent)),
-                )
+              ? String(minimumDownPaymentRubles(nextPrice, percent))
               : draft.downPaymentAmount;
           set({ propertyPrice, downPaymentAmount: nextAmount });
         }}
@@ -206,7 +190,7 @@ function ScenarioFields({
           const percent = readNumber(downPaymentPercent);
           const amount =
             Number.isFinite(price) && Number.isFinite(percent)
-              ? String(Math.round(downPaymentAmountFromPercent(price, percent)))
+              ? String(minimumDownPaymentRubles(price, percent))
               : draft.downPaymentAmount;
           set({ downPaymentPercent, downPaymentAmount: amount });
         }}
@@ -388,15 +372,37 @@ function ScenarioPanel({
   );
 }
 
+const applyCrimeaTerms = (draft: Draft): Draft => {
+  const term = readNumber(draft.termYears);
+  return {
+    ...draft,
+    annualRatePercent: String(CRIMEA_SBER_PROGRAM.annualRatePercent),
+    termYears:
+      Number.isFinite(term) && term > CRIMEA_SBER_PROGRAM.subsidyYears
+        ? String(CRIMEA_SBER_PROGRAM.subsidyYears)
+        : draft.termYears,
+  };
+};
+
 export function MortgageCalculator({ aside }: { aside?: ReactNode }) {
   const [programMode, setProgramMode] = useState(false);
   const [current, setCurrent] = useState<Draft>(exampleDraft);
+  const [ordinaryDraft, setOrdinaryDraft] = useState<Draft>(exampleDraft);
   const [alternative, setAlternative] = useState<Draft | null>(null);
+  const currentRef = useRef(current);
+  const programModeRef = useRef(programMode);
+
+  useEffect(() => {
+    currentRef.current = current;
+    programModeRef.current = programMode;
+  }, [current, programMode]);
 
   useEffect(() => {
     const openProgram = () => {
+      const draft = currentRef.current;
+      if (!programModeRef.current) setOrdinaryDraft(draft);
+      setCurrent(applyCrimeaTerms(draft));
       setProgramMode(true);
-      setCurrent(programDraft());
       setAlternative(null);
     };
     window.addEventListener("osnovanie-crimea-program", openProgram);
@@ -426,11 +432,11 @@ export function MortgageCalculator({ aside }: { aside?: ReactNode }) {
     >
       <div className="mortgage-wrap">
         <h2 id="mortgage-calculator-title">
-          Какой ежемесячный платёж подходит вашей семье?
+          Как изменится ежемесячный платёж при разных условиях ипотеки?
         </h2>
         <p className="mortgage-lead">
-          Сравните разные условия кредитования и оцените будущие расходы перед
-          покупкой недвижимости.
+          Сравните условия кредитования при разном первоначальном взносе, сроке и
+          процентной ставке.
         </p>
         <div className="mortgage-calc-layout">
         <div>
@@ -514,13 +520,7 @@ export function MortgageCalculator({ aside }: { aside?: ReactNode }) {
             className="button button-secondary"
             type="button"
             onClick={() =>
-              setAlternative(
-                alternative
-                  ? null
-                  : programMode
-                    ? exampleDraft()
-                    : { ...current },
-              )
+              setAlternative(alternative ? null : { ...current })
             }
           >
             {alternative ? "Закрыть сравнение" : "Сравнить условия"}
@@ -531,7 +531,7 @@ export function MortgageCalculator({ aside }: { aside?: ReactNode }) {
               type="button"
               onClick={() => {
                 setProgramMode(false);
-                setCurrent(exampleDraft());
+                setCurrent(ordinaryDraft);
                 setAlternative(null);
               }}
             >
@@ -546,7 +546,7 @@ export function MortgageCalculator({ aside }: { aside?: ReactNode }) {
           </Link>
         </div>
         </div>
-        {aside}
+        {aside && !programMode && !alternative ? aside : null}
         </div>
       </div>
     </section>

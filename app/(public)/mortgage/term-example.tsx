@@ -43,6 +43,7 @@ export function MortgageTermExample() {
   return (
     <aside className="mortgage-term-example" aria-labelledby="mortgage-term-title">
       <h3 id="mortgage-term-title">Сколько стоит уменьшить ежемесячный платёж?</h3>
+      <p>Отдельный учебный пример. Он не связан с полями калькулятора.</p>
       <p>Стоимость квартиры — {rubles(price)}.</p>
       <p>Первоначальный взнос — {rubles(downPayment)}.</p>
       <p>Сумма кредита — {rubles(shorter.loanAmount)}.</p>

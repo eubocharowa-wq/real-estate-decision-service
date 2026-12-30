@@ -67,6 +67,18 @@ export function roundRubles(value: number): number {
   return Math.round(value);
 }
 
+/** Whole rubles that are never below the exact share of the price. */
+export function wholeRublesUp(value: number): number {
+  return Math.ceil(value - 1e-9);
+}
+
+export function minimumDownPaymentRubles(
+  propertyPrice: number,
+  percent: number,
+): number {
+  return wholeRublesUp(downPaymentAmountFromPercent(propertyPrice, percent));
+}
+
 /** Monthly annuity. Exact until the caller rounds for display. */
 export function annuityPayment(
   principal: number,
@@ -193,7 +205,7 @@ export const CRIMEA_SBER_PROGRAM = {
   loanAmount: { min: 300_000, max: 8_000_000 },
   downPaymentMinPercent: 20.1,
   subsidyYears: 15,
-  checkedOn: "2026-12-12",
+  checkedOn: "2026-12-30",
   contractDeadline: "2027-04-30",
   pricePerSquareMeterMax: 350_000,
   examplePropertyPrice: 6_000_000,
@@ -210,11 +222,9 @@ export function crimeaExampleInput(): MortgageScenarioInput {
   const propertyPrice = CRIMEA_SBER_PROGRAM.examplePropertyPrice;
   return {
     propertyPrice,
-    downPaymentAmount: roundRubles(
-      downPaymentAmountFromPercent(
-        propertyPrice,
-        CRIMEA_SBER_PROGRAM.downPaymentMinPercent,
-      ),
+    downPaymentAmount: minimumDownPaymentRubles(
+      propertyPrice,
+      CRIMEA_SBER_PROGRAM.downPaymentMinPercent,
     ),
     annualRatePercent: CRIMEA_SBER_PROGRAM.annualRatePercent,
     termYears: CRIMEA_SBER_PROGRAM.subsidyYears,
@@ -265,14 +275,15 @@ export function calculateCrimeaProgram(
   });
   if (!priced.ok) return priced;
 
-  const percent = downPaymentPercentFromAmount(
+  const minimumDownPayment = minimumDownPaymentRubles(
     propertyPrice,
-    downPaymentAmount,
+    CRIMEA_SBER_PROGRAM.downPaymentMinPercent,
   );
-  if (!(percent >= CRIMEA_SBER_PROGRAM.downPaymentMinPercent - 1e-6)) {
+  if (downPaymentAmount + 1e-9 < minimumDownPayment) {
+    const missing = wholeRublesUp(minimumDownPayment - downPaymentAmount);
     return {
       ok: false,
-      message: `Первоначальный взнос ${percent.toFixed(4).replace(".", ",")}% ниже минимума программы 20,1%. Доля проверяется до округления на экране.`,
+      message: `Для этой стоимости минимальный первоначальный взнос составляет ${rubles(minimumDownPayment)} ₽. Не хватает ${rubles(missing)} ₽.`,
     };
   }
 

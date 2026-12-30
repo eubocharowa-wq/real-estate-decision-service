@@ -11,6 +11,7 @@ import {
   crimeaSubsidyOpen,
   downPaymentAmountFromPercent,
   downPaymentPercentFromAmount,
+  minimumDownPaymentRubles,
   roundRubles,
 } from "../../src/mortgage-calculator/calculate";
 
@@ -210,14 +211,42 @@ describe("mortgage annuity", () => {
     });
     expect(displayedAsMinimum.ok).toBe(false);
     if (!displayedAsMinimum.ok) {
-      expect(displayedAsMinimum.message).toContain("20,1%");
+      expect(displayedAsMinimum.message).toMatch(/1[\s\u00a0]206[\s\u00a0]000/);
+      expect(displayedAsMinimum.message).toContain("Не хватает");
+      expect(displayedAsMinimum.message).not.toContain("20,1000");
     }
+
+    expect(minimumDownPaymentRubles(6_000_400, 20.1)).toBe(1_206_081);
+    const shortByOneRuble = calculateCrimeaProgram({
+      propertyPrice: 6_000_400,
+      downPaymentAmount: 1_206_080,
+      annualRatePercent: 8,
+      termYears: 15,
+      oneTimeExpenses: 0,
+      annualInsurance: 0,
+    });
+    expect(shortByOneRuble.ok).toBe(false);
+    if (!shortByOneRuble.ok) {
+      expect(shortByOneRuble.message).toMatch(/1[\s\u00a0]206[\s\u00a0]081/);
+      expect(shortByOneRuble.message).toMatch(/1[\s\u00a0]₽/);
+      expect(shortByOneRuble.message).not.toMatch(/20,1000/);
+    }
+    expect(
+      calculateCrimeaProgram({
+        propertyPrice: 6_000_400,
+        downPaymentAmount: 1_206_081,
+        annualRatePercent: 8,
+        termYears: 15,
+        oneTimeExpenses: 0,
+        annualInsurance: 0,
+      }).ok,
+    ).toBe(true);
 
     expect(crimeaSubsidyOpen(new Date("2026-12-12T12:00:00+03:00"))).toBe(true);
     expect(crimeaSubsidyOpen(new Date("2027-05-01T00:00:00+03:00"))).toBe(
       false,
     );
-    expect(CRIMEA_SBER_PROGRAM.checkedOn).toBe("2026-12-12");
+    expect(CRIMEA_SBER_PROGRAM.checkedOn).toBe("2026-12-30");
   });
 
   it("rounds displayed money to the nearest ruble only at the end", () => {

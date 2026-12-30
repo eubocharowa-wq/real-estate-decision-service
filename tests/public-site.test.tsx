@@ -8,6 +8,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -991,9 +992,28 @@ describe("public content pages", () => {
     const programs = container.querySelector("#programs");
     const disclosures = programs?.querySelectorAll("details");
     expect(disclosures).toHaveLength(10);
-    expect(disclosures?.[0].open).toBe(true);
+    expect(disclosures?.[0].open).toBe(false);
     expect(disclosures?.[1].open).toBe(false);
     expect(disclosures?.[9].open).toBe(false);
+    expect(
+      screen.getByRole("heading", {
+        name: "Рассчитать ежемесячный платёж и расходы",
+      }),
+    ).toBeDefined();
+    expect(
+      screen.getByRole("heading", {
+        name: "Какие средства можно использовать для первоначального взноса",
+      }),
+    ).toBeDefined();
+    expect(container.textContent).not.toMatch(
+      /в этой проверке|не удалось|одобрение не обещается|не больше двух многоквартирных домов в год/,
+    );
+    expect(container.textContent).toMatch(/Если стоимость квартиры превышает лимит/);
+    expect(container.textContent).toMatch(/1 608 000/);
+    expect(container.textContent).toMatch(/450 000/);
+    expect(
+      container.querySelector("#down-payment")?.textContent,
+    ).toMatch(/не источник\s+первоначального взноса/);
     expect(container.textContent).not.toMatch(/Другие программы/);
     expect(container.textContent).not.toMatch(/Тульск/);
     expect(
@@ -1016,6 +1036,54 @@ describe("public content pages", () => {
     );
     expect(disclosures?.[2].open).toBe(true);
     expect(disclosures?.[8].open).toBe(false);
+
+    const crimea = document.getElementById("crimea") as HTMLDetailsElement;
+    crimea.open = true;
+    fireEvent.click(screen.getByRole("link", { name: "Контакты на сайте" }));
+    expect(sessionStorage.getItem("osnovanie-mortgage-view")).toContain(
+      "crimea",
+    );
+  });
+
+  it("reopens a mortgage program from a direct link and restores it after contacts", async () => {
+    sessionStorage.clear();
+    Element.prototype.scrollIntoView = vi.fn();
+    window.scrollTo = vi.fn();
+    window.location.hash = "#crimea";
+    const first = render(<MortgagePage />);
+    await waitFor(() => {
+      expect(
+        (document.getElementById("crimea") as HTMLDetailsElement).open,
+      ).toBe(true);
+    });
+    fireEvent.click(screen.getByRole("link", { name: "Контакты на сайте" }));
+    first.unmount();
+    window.location.hash = "";
+    render(<MortgagePage />);
+    await waitFor(() => {
+      expect(
+        (document.getElementById("crimea") as HTMLDetailsElement).open,
+      ).toBe(true);
+    });
+    expect(
+      (document.getElementById("family") as HTMLDetailsElement).open,
+    ).toBe(false);
+    sessionStorage.setItem(
+      "osnovanie-mortgage-view",
+      JSON.stringify({ openIds: ["crimea"], scrollY: 400, hash: "" }),
+    );
+    window.location.hash = "#it";
+    render(<MortgagePage />);
+    await waitFor(() => {
+      expect((document.getElementById("it") as HTMLDetailsElement).open).toBe(
+        true,
+      );
+    });
+    expect(
+      (document.getElementById("crimea") as HTMLDetailsElement).open,
+    ).toBe(false);
+    sessionStorage.clear();
+    window.location.hash = "";
   });
 
   it("uses Elena's approved portraits for each expert direction", () => {
