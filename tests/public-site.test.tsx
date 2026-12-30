@@ -1303,7 +1303,11 @@ describe("public content pages", () => {
         mortgageMetadata,
         "Ипотека для покупки и строительства недвижимости",
       ],
-      [InvestmentsPage, investmentsMetadata, "Инвестиции"],
+      [
+        InvestmentsPage,
+        investmentsMetadata,
+        "Стоит ли вкладывать деньги?",
+      ],
       [ServicesPage, servicesMetadata, "Недвижимость. Ипотека. Сделки."],
     ] as const;
 
