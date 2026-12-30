@@ -1088,7 +1088,7 @@ describe("public content pages", () => {
     });
     fireEvent.click(screen.getByRole("link", { name: "Контакты на сайте" }));
     first.unmount();
-    window.location.hash = "";
+    window.location.hash = "#crimea";
     render(<MortgagePage />);
     await waitFor(() => {
       expect(
@@ -1185,6 +1185,71 @@ describe("public content pages", () => {
       ).value,
     ).toBe("15");
     expect(window.scrollTo).toHaveBeenCalled();
+    sessionStorage.clear();
+    window.location.hash = "";
+  });
+
+  it("treats a later /mortgage#it visit as a fresh entry after contacts", async () => {
+    sessionStorage.clear();
+    Element.prototype.scrollIntoView = vi.fn();
+    window.scrollTo = vi.fn();
+    window.history.replaceState({}, "");
+    window.location.hash = "#calculator";
+    const first = render(<MortgagePage />);
+    fireEvent.change(screen.getByLabelText("Стоимость недвижимости"), {
+      target: { value: "8000000" },
+    });
+    fireEvent.click(
+      screen.getByRole("link", { name: "Обсудить условия ипотеки" }),
+    );
+    expect(sessionStorage.getItem("osnovanie-mortgage-view")).toContain(
+      "8000000",
+    );
+    first.unmount();
+    window.history.replaceState({ __NA: true }, "");
+    window.location.hash = "#it";
+    render(<MortgagePage />);
+    await waitFor(() => {
+      expect((document.getElementById("it") as HTMLDetailsElement).open).toBe(
+        true,
+      );
+    });
+    expect(
+      (document.getElementById("crimea") as HTMLDetailsElement).open,
+    ).toBe(false);
+    expect(
+      (screen.getByLabelText("Стоимость недвижимости") as HTMLInputElement)
+        .value,
+    ).toBe("6000000");
+    expect(sessionStorage.getItem("osnovanie-mortgage-view")).toBeNull();
+    sessionStorage.clear();
+    window.location.hash = "";
+  });
+
+  it("restores the saved scroll position after contacts", async () => {
+    sessionStorage.clear();
+    Element.prototype.scrollIntoView = vi.fn();
+    window.scrollTo = vi.fn();
+    window.history.replaceState({}, "");
+    window.location.hash = "";
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 2480 });
+    const first = render(<MortgagePage />);
+    fireEvent.click(screen.getByRole("button", { name: "Сравнить условия" }));
+    fireEvent.pointerDown(
+      screen.getByRole("link", { name: "Обсудить условия ипотеки" }),
+    );
+    fireEvent.click(
+      screen.getByRole("link", { name: "Обсудить условия ипотеки" }),
+    );
+    const saved = JSON.parse(
+      sessionStorage.getItem("osnovanie-mortgage-view") ?? "{}",
+    ) as { scrollY?: number; token?: string };
+    expect(saved.scrollY).toBe(2480);
+    first.unmount();
+    render(<MortgagePage />);
+    await waitFor(() => {
+      expect(window.scrollTo).toHaveBeenCalledWith(0, 2480);
+    });
     sessionStorage.clear();
     window.location.hash = "";
   });

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 
 const VIEW_KEY = "osnovanie-mortgage-view";
+const HISTORY_TOKEN_KEY = "osnovanieMortgageView";
 export const MORTGAGE_RESTORE_EVENT = "osnovanie-mortgage-restore";
 
 export type MortgageCalculatorDraft = {
@@ -24,6 +25,7 @@ export type MortgageCalculatorSnapshot = {
 };
 
 type MortgageView = {
+  token: string;
   openIds: string[];
   scrollY: number;
   hash: string;
@@ -33,6 +35,7 @@ type MortgageView = {
 let calculatorSnapshot: (() => MortgageCalculatorSnapshot) | null = null;
 let pendingCalculator: MortgageCalculatorSnapshot | null = null;
 let restoredLocationHash: string | null = null;
+let pointerScrollY: number | null = null;
 
 export function registerMortgageCalculator(
   snapshot: () => MortgageCalculatorSnapshot,
@@ -65,32 +68,91 @@ function programDetails(): HTMLDetailsElement[] {
   ];
 }
 
+function historyRecord(): Record<string, unknown> {
+  const state = window.history.state;
+  return state && typeof state === "object"
+    ? { ...(state as Record<string, unknown>) }
+    : {};
+}
+
+function historyToken(): string | null {
+  const token = historyRecord()[HISTORY_TOKEN_KEY];
+  return typeof token === "string" && token ? token : null;
+}
+
+function stampHistoryToken(token: string) {
+  window.history.replaceState(
+    { ...historyRecord(), [HISTORY_TOKEN_KEY]: token },
+    "",
+  );
+}
+
+function newToken() {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return crypto.randomUUID();
+  }
+  return `mortgage-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
 function restoreScroll(scrollY: number) {
-  window.scrollTo(0, scrollY);
-  requestAnimationFrame(() => {
+  const apply = () => {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
     window.scrollTo(0, scrollY);
-    requestAnimationFrame(() => window.scrollTo(0, scrollY));
+    root.style.scrollBehavior = previous;
+  };
+  apply();
+  requestAnimationFrame(() => {
+    apply();
+    requestAnimationFrame(apply);
   });
+  window.setTimeout(apply, 0);
+  window.setTimeout(apply, 50);
+  window.setTimeout(apply, 120);
+}
+
+function readSavedView(): MortgageView | null {
+  const raw = sessionStorage.getItem(VIEW_KEY);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as MortgageView;
+  } catch {
+    sessionStorage.removeItem(VIEW_KEY);
+    return null;
+  }
+}
+
+function discardSavedView() {
+  sessionStorage.removeItem(VIEW_KEY);
+  pendingCalculator = null;
 }
 
 export function captureMortgageView() {
+  const token = newToken();
   const view: MortgageView = {
+    token,
     openIds: programDetails()
       .filter((details) => details.open)
       .map((details) => details.id)
       .filter(Boolean),
-    scrollY: window.scrollY,
+    scrollY: pointerScrollY ?? window.scrollY,
     hash: window.location.hash,
     calculator: calculatorSnapshot?.(),
   };
+  stampHistoryToken(token);
   sessionStorage.setItem(VIEW_KEY, JSON.stringify(view));
+  pointerScrollY = null;
 }
 
 function restoreMortgageView() {
-  const raw = sessionStorage.getItem(VIEW_KEY);
-  if (!raw) return false;
+  const view = readSavedView();
+  if (!view) return false;
+  if (!view.token || view.token !== historyToken()) {
+    discardSavedView();
+    return false;
+  }
   try {
-    const view = JSON.parse(raw) as MortgageView;
     restoredLocationHash = window.location.hash;
     for (const details of programDetails()) {
       details.open = view.openIds.includes(details.id);
@@ -101,8 +163,7 @@ function restoreMortgageView() {
     sessionStorage.removeItem(VIEW_KEY);
     return true;
   } catch {
-    sessionStorage.removeItem(VIEW_KEY);
-    pendingCalculator = null;
+    discardSavedView();
     restoredLocationHash = null;
     return false;
   }
@@ -170,6 +231,15 @@ export function RestoreMortgageSection() {
         restoreMortgageView();
       }
     };
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest("a");
+      if (!link) return;
+      if (isContactsHref(link.getAttribute("href"))) {
+        pointerScrollY = window.scrollY;
+      }
+    };
     const onClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
@@ -180,12 +250,15 @@ export function RestoreMortgageSection() {
 
     window.addEventListener("hashchange", onHashChange);
     window.addEventListener("pageshow", onPageShow);
+    document.addEventListener("pointerdown", onPointerDown, true);
     document.addEventListener("click", onClick, true);
     return () => {
       restoredLocationHash = null;
+      pointerScrollY = null;
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("pageshow", onPageShow);
+      document.removeEventListener("pointerdown", onPointerDown, true);
       document.removeEventListener("click", onClick, true);
     };
   }, []);
