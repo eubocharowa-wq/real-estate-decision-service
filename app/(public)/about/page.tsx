@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { brandAssets } from "../../../src/site-content/brand-assets";
 import { publicProfile } from "../../../src/site-content/public-profile";
+import { BrandCover } from "../brand-media";
+import { publicationsForTopic } from "../../../src/site-content/editorial-publications";
 import { PublicPageHero } from "../public-page-components";
+import { RelatedPublications } from "../related-publications";
 
 export const metadata: Metadata = {
   title: "Елена Бочарова — об эксперте и контакты | Основание",
@@ -15,6 +19,13 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div data-contour="invest" className="expert-profile-page">
+      <BrandCover
+        src={brandAssets.aboutCover}
+        alt="Елена Бочарова и знак центра «Основание»"
+        width={1754}
+        height={897}
+        bleed
+      />
       <PublicPageHero
         eyebrow="Об эксперте"
         title={publicProfile.name}
@@ -35,9 +46,9 @@ export default function AboutPage() {
           <li>{publicProfile.education}</li>
         </ul>
         <p>
-          Работаю с недвижимостью России. Тула и Тульская область — первая
-          территория проекта. Возможность выезда и работу с объектом в другом
-          регионе обсуждаем отдельно.
+          Работаю с недвижимостью по всей России. Консультирую дистанционно,
+          проверяю объекты и сопровождаю сделки. Формат работы определяем с
+          учётом вашей задачи и расположения недвижимости.
         </p>
       </section>
 
@@ -85,6 +96,8 @@ export default function AboutPage() {
           определяется согласованной задачей.
         </p>
       </section>
+
+      <RelatedPublications publications={publicationsForTopic("about")} />
 
       <section
         id="contacts"
