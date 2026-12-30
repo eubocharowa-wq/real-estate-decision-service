@@ -37,6 +37,7 @@ export type EditorialPublication = Readonly<{
   id: string;
   date: string;
   dateLabel: string;
+  firstPublishedAt: string;
   title: string;
   summary: string;
   topic: string;
@@ -64,14 +65,32 @@ export const editorialTopics = editorialArchive.topics;
 
 export const editorialPublications = editorialArchive.publications;
 
+const publishedAtValue = (publication: EditorialPublication): number => {
+  const parsed = Date.parse(publication.firstPublishedAt || publication.date);
+  return Number.isNaN(parsed) ? 0 : parsed;
+};
+
+export const publicationsNewestFirst = (
+  publications: readonly EditorialPublication[] = editorialPublications,
+): readonly EditorialPublication[] =>
+  [...publications].sort((left, right) => {
+    const delta = publishedAtValue(right) - publishedAtValue(left);
+    if (delta !== 0) return delta;
+    return 0;
+  });
+
 export const publicationsForTopic = (
   topicId: string,
 ): readonly EditorialPublication[] =>
-  editorialPublications.filter((publication) => publication.topic === topicId);
+  publicationsNewestFirst(
+    editorialPublications.filter((publication) => publication.topic === topicId),
+  );
 
 export const publicationsForTopics = (
   topicIds: readonly string[],
 ): readonly EditorialPublication[] =>
-  editorialPublications.filter((publication) =>
-    topicIds.includes(publication.topic),
+  publicationsNewestFirst(
+    editorialPublications.filter((publication) =>
+      topicIds.includes(publication.topic),
+    ),
   );

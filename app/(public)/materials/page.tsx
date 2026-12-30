@@ -2,14 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PublicCta, PublicPageHero } from "../public-page-components";
-import { PublicationGallery } from "../publication-gallery";
-import { brandAssetSrc } from "../../../src/site-content/brand-assets";
+import { PublicationArchive } from "../publication-archive";
 import { caseStudies } from "../../../src/site-content/case-studies";
-import {
-  editorialPublications,
-  editorialTopics,
-  publicationsForTopic,
-} from "../../../src/site-content/editorial-publications";
+import { editorialPublications } from "../../../src/site-content/editorial-publications";
 
 export const metadata: Metadata = {
   title: "Материалы — Основание",
@@ -73,68 +68,7 @@ export default function MaterialsPage() {
           материалах относятся к дате публикации и не являются текущим
           предложением.
         </p>
-        <nav className="publication-topic-nav" aria-label="Темы архива">
-          {editorialTopics.map((topic) => (
-            <a key={topic.id} href={`#topic-${topic.id}`}>
-              {topic.title}
-            </a>
-          ))}
-        </nav>
-
-        {editorialTopics.map((topic) => {
-          const publications = publicationsForTopic(topic.id);
-          if (publications.length === 0) return null;
-          return (
-            <section
-              key={topic.id}
-              className="publication-topic"
-              id={`topic-${topic.id}`}
-              aria-labelledby={`topic-${topic.id}-heading`}
-            >
-              <h3 id={`topic-${topic.id}-heading`}>{topic.title}</h3>
-              <div className="public-cards">
-                {publications.map((publication) => (
-                  <article key={publication.id} id={publication.id}>
-                    <p>
-                      <time dateTime={publication.date}>
-                        {publication.dateLabel}
-                      </time>
-                    </p>
-                    {publication.extraDates?.map((extra) => (
-                      <p key={extra.date}>
-                        <time dateTime={extra.date}>{extra.dateLabel}</time>
-                        {` · ${extra.note}`}
-                      </p>
-                    ))}
-                    <h3>{publication.title}</h3>
-                    {publication.historical ? (
-                      <p className="publication-historical">
-                        Исторический материал на дату выпуска.
-                      </p>
-                    ) : null}
-                    {publication.media.slides.length > 0 ? (
-                      <PublicationGallery
-                        title={publication.title}
-                        slides={publication.media.slides.map((slide) => ({
-                          ...slide,
-                          src: brandAssetSrc(slide.src),
-                        }))}
-                      />
-                    ) : null}
-                    <p>{publication.summary}</p>
-                    <ul className="public-list">
-                      {publication.links.map((link) => (
-                        <li key={link.url}>
-                          <a href={link.url}>{link.label}</a>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </section>
-          );
-        })}
+        <PublicationArchive />
         <p className="publication-count">
           В архиве {editorialPublications.length} карточек.
         </p>

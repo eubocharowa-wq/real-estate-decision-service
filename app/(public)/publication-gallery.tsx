@@ -8,9 +8,14 @@ import type { EditorialSlide } from "../../src/site-content/editorial-publicatio
 type PublicationGalleryProps = Readonly<{
   title: string;
   slides: readonly EditorialSlide[];
+  compact?: boolean;
 }>;
 
-export function PublicationGallery({ title, slides }: PublicationGalleryProps) {
+export function PublicationGallery({
+  title,
+  slides,
+  compact = false,
+}: PublicationGalleryProps) {
   const cover = slides[0];
   const dialogTitleId = useId();
   const openButtonRef = useRef<HTMLButtonElement>(null);
@@ -79,7 +84,11 @@ export function PublicationGallery({ title, slides }: PublicationGalleryProps) {
       : `Открыть изображение: ${title}`;
 
   return (
-    <div className="publication-gallery">
+    <div
+      className={
+        compact ? "publication-gallery publication-gallery-compact" : "publication-gallery"
+      }
+    >
       <button
         ref={openButtonRef}
         type="button"

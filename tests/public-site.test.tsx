@@ -82,6 +82,8 @@ import { commercialNavigation } from "../src/site-content/commercial-navigation"
 import {
   editorialPublications,
   editorialTopics,
+  publicationsForTopic,
+  publicationsNewestFirst,
 } from "../src/site-content/editorial-publications";
 import editorialArchive from "../src/site-content/editorial-publications.json";
 import { cbiContacts } from "../src/site-content/contacts";
@@ -1581,27 +1583,79 @@ describe("public content pages", () => {
     expect(document.getElementById("crimea-2026-12-21")).not.toBeNull();
   });
 
-  it("groups the publications archive by topic and keeps original cards", () => {
+  it("shows every publication once in a newest-first feed with topic filters", () => {
     render(<MaterialsPage />);
 
     const archive = within(
       screen.getByRole("region", { name: "Публикации и видео" }),
     );
+    expect(
+      archive.getByRole("button", { name: "Все" }).getAttribute("aria-pressed"),
+    ).toBe("true");
     for (const topic of editorialTopics) {
-      expect(archive.getByRole("heading", { name: topic.title })).toBeDefined();
+      expect(archive.getByRole("button", { name: topic.title })).toBeDefined();
     }
+
+    const cards = archive.getAllByRole("article");
+    expect(cards).toHaveLength(37);
+    expect(editorialPublications).toHaveLength(37);
+    expect(new Set(cards.map((card) => card.id)).size).toBe(37);
+
+    const titles = cards.map(
+      (card) => within(card).getByRole("heading", { level: 3 }).textContent,
+    );
+    expect(titles.slice(0, 5)).toEqual([
+      "Где встретим Новый год? Поздравление «Основания»",
+      "Коммерческая недвижимость. Как простой влияет на окупаемость",
+      "Семейная ипотека в Туле. Взнос и лимит кредита",
+      "Мариуполь. Сколько своих денег нужно до брони квартиры",
+      "Квартира у моря. Август оставим себе",
+    ]);
+    expect(titles).toEqual(
+      publicationsNewestFirst().map((publication) => publication.title),
+    );
+  });
+
+  it("keeps newest-first order inside a topic and restores a hashed card", async () => {
+    const user = userEvent.setup();
+    render(<MaterialsPage />);
+
+    const archive = within(
+      screen.getByRole("region", { name: "Публикации и видео" }),
+    );
+    await user.click(archive.getByRole("button", { name: "Ипотека" }));
+
+    const mortgageCards = archive.getAllByRole("article");
+    expect(mortgageCards.map((card) => card.id)).toEqual(
+      publicationsForTopic("mortgage").map((publication) => publication.id),
+    );
+    expect(document.getElementById("about-new-year-2026-12-30")).toBeNull();
+
+    window.location.hash = "#about-new-year-2026-12-30";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+
+    await waitFor(() => {
+      expect(document.getElementById("about-new-year-2026-12-30")).not.toBeNull();
+    });
     expect(
-      archive.getByRole("heading", {
-        name: "Квартира у моря. С чего начать покупку",
-      }),
-    ).toBeDefined();
-    expect(
-      archive.getByRole("heading", {
-        name: "Новый год в своей квартире у моря",
-      }),
-    ).toBeDefined();
-    expect(archive.getAllByRole("article")).toHaveLength(
-      editorialPublications.length,
+      archive.getByRole("button", { name: "Все" }).getAttribute("aria-pressed"),
+    ).toBe("true");
+  });
+
+  it("records the corrected first-publication date for Yugo-Vostochny", () => {
+    const publication = editorialPublications.find(
+      (item) => item.id === "tula-yugo-vostochny-2026-07-27",
+    );
+    expect(publication?.date).toBe("2026-07-26");
+    expect(publication?.dateLabel).toBe("26 июля 2026");
+    expect(publication?.firstPublishedAt).toBe("2026-07-26T22:39:35+03:00");
+    expect(publication?.extraDates).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          date: "2026-07-27",
+          note: "Пост ВКонтакте",
+        }),
+      ]),
     );
   });
 

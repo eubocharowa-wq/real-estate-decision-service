@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "topics": [
     {
       "id": "mortgage",
@@ -27,6 +27,136 @@
     }
   ],
   "publications": [
+    {
+      "id": "about-new-year-2026-12-30",
+      "date": "2026-12-30",
+      "dateLabel": "30 декабря 2026",
+      "title": "Где встретим Новый год? Поздравление «Основания»",
+      "summary": "Новогоднее поздравление Елены Бочаровой и команды «Основания».",
+      "topic": "about",
+      "historical": false,
+      "vkIds": [
+        65
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_65"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/173"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/AhQyEHoBgng"
+        },
+        {
+          "label": "Видео ВКонтакте",
+          "url": "https://vk.ru/video-231315767_456239056"
+        }
+      ],
+      "media": {
+        "status": "cover",
+        "photoCount": 1,
+        "source": "Опубликованная обложка видео в посте ВК wall-231315767_65.",
+        "slides": [
+          {
+            "src": "/editorial/about-new-year-2026-12-30/01.webp",
+            "alt": "Где встретим Новый год? Поздравление «Основания». Слайд 1 из 1",
+            "width": 1080,
+            "height": 1920
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-12-30T19:59:15+03:00"
+    },
+    {
+      "id": "houses-commercial-2026-12-28",
+      "date": "2026-12-28",
+      "dateLabel": "28 декабря 2026",
+      "title": "Коммерческая недвижимость. Как простой влияет на окупаемость",
+      "summary": "Учебный пример помещения в Туле: простой между арендаторами и расходы собственника меняют срок окупаемости. Это не оценка конкретного лота.",
+      "topic": "houses",
+      "historical": true,
+      "vkIds": [
+        63
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_63"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/165"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/VsN2QQQYIC8"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239055"
+        }
+      ],
+      "media": {
+        "status": "carousel",
+        "photoCount": 8,
+        "source": "Опубликованные фото поста ВК wall-231315767_63. Telegram 165 содержит 8 фото того же выпуска.",
+        "slides": [
+          {
+            "src": "/editorial/houses-commercial-2026-12-28/01.webp",
+            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 1 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/houses-commercial-2026-12-28/02.webp",
+            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 2 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/houses-commercial-2026-12-28/03.webp",
+            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 3 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/houses-commercial-2026-12-28/04.webp",
+            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 4 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/houses-commercial-2026-12-28/05.webp",
+            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 5 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/houses-commercial-2026-12-28/06.webp",
+            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 6 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/houses-commercial-2026-12-28/07.webp",
+            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 7 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/houses-commercial-2026-12-28/08.webp",
+            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 8 из 8",
+            "width": 1080,
+            "height": 1350
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-12-28T19:00:56+03:00"
+    },
     {
       "id": "mortgage-family-tula-2026-12-27",
       "date": "2026-12-27",
@@ -110,7 +240,8 @@
             "height": 1350
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-12-27T19:00:45+03:00"
     },
     {
       "id": "mortgage-mariupol-2026-12-26",
@@ -195,7 +326,94 @@
             "height": 1350
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-12-26T19:00:46+03:00"
+    },
+    {
+      "id": "crimea-august-2026-12-25",
+      "date": "2026-12-25",
+      "dateLabel": "25 декабря 2026",
+      "title": "Квартира у моря. Август оставим себе",
+      "summary": "Сначала свои недели в календаре, затем годовой бюджет владения. Учебное сравнение Крыма и Черноморского побережья Краснодарского края.",
+      "topic": "crimea",
+      "historical": true,
+      "vkIds": [
+        57
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_57"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/141"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/pZAK0e-Tqno"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239050"
+        }
+      ],
+      "media": {
+        "status": "carousel",
+        "photoCount": 8,
+        "source": "Опубликованные фото поста ВК wall-231315767_57. Telegram 141 содержит 8 фото того же выпуска.",
+        "slides": [
+          {
+            "src": "/editorial/crimea-august-2026-12-25/01.webp",
+            "alt": "Квартира у моря. Август оставим себе. Слайд 1 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-august-2026-12-25/02.webp",
+            "alt": "Квартира у моря. Август оставим себе. Слайд 2 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-august-2026-12-25/03.webp",
+            "alt": "Квартира у моря. Август оставим себе. Слайд 3 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-august-2026-12-25/04.webp",
+            "alt": "Квартира у моря. Август оставим себе. Слайд 4 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-august-2026-12-25/05.webp",
+            "alt": "Квартира у моря. Август оставим себе. Слайд 5 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-august-2026-12-25/06.webp",
+            "alt": "Квартира у моря. Август оставим себе. Слайд 6 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-august-2026-12-25/07.webp",
+            "alt": "Квартира у моря. Август оставим себе. Слайд 7 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-august-2026-12-25/08.webp",
+            "alt": "Квартира у моря. Август оставим себе. Слайд 8 из 8",
+            "width": 1080,
+            "height": 1350
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-12-25T17:21:12+03:00"
     },
     {
       "id": "mortgage-crimea25-2026-12-24",
@@ -292,590 +510,8 @@
             "height": 1350
           }
         ]
-      }
-    },
-    {
-      "id": "crimea-2026-12-22",
-      "date": "2026-12-22",
-      "dateLabel": "22 декабря 2026",
-      "title": "Квартира у моря. С чего начать покупку",
-      "summary": "Елена Бочарова разбирает варианты для тех, кто выбирает между готовой квартирой и строящимся домом.",
-      "topic": "mortgage",
-      "historical": true,
-      "vkIds": [
-        49
-      ],
-      "links": [
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/103"
-        },
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_49"
-        },
-        {
-          "label": "Смотреть Shorts",
-          "url": "https://www.youtube.com/shorts/-0U64vfydD4"
-        },
-        {
-          "label": "Клип ВКонтакте",
-          "url": "https://vk.ru/clip-231315767_456239046"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 8,
-        "source": "Опубликованная карусель ВК wall-231315767_49 и Telegram 103; файлы совпали с Crimea-2026-12-22-Album.zip в исходном порядке.",
-        "slides": [
-          {
-            "src": "/editorial/crimea-2026-12-22/01.webp",
-            "alt": "Квартира у моря. С чего начать покупку. Слайд 1 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-22/02.webp",
-            "alt": "Квартира у моря. С чего начать покупку. Слайд 2 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-22/03.webp",
-            "alt": "Квартира у моря. С чего начать покупку. Слайд 3 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-22/04.webp",
-            "alt": "Квартира у моря. С чего начать покупку. Слайд 4 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-22/05.webp",
-            "alt": "Квартира у моря. С чего начать покупку. Слайд 5 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-22/06.webp",
-            "alt": "Квартира у моря. С чего начать покупку. Слайд 6 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-22/07.webp",
-            "alt": "Квартира у моря. С чего начать покупку. Слайд 7 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-22/08.webp",
-            "alt": "Квартира у моря. С чего начать покупку. Слайд 8 из 8",
-            "width": 1080,
-            "height": 1350
-          }
-        ]
-      }
-    },
-    {
-      "id": "crimea-2026-12-21",
-      "date": "2026-12-21",
-      "dateLabel": "21 декабря 2026",
-      "title": "Новый год в своей квартире у моря",
-      "summary": "Как сравнить готовое жильё и покупку в строящемся доме в Крыму.",
-      "topic": "mortgage",
-      "historical": true,
-      "vkIds": [
-        47
-      ],
-      "links": [
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/95"
-        },
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_47"
-        },
-        {
-          "label": "Смотреть Shorts",
-          "url": "https://www.youtube.com/shorts/4qATGXBdVjM"
-        },
-        {
-          "label": "Клип ВКонтакте",
-          "url": "https://vk.ru/clip-231315767_456239043"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 8,
-        "source": "Опубликованная карусель ВК wall-231315767_47 и Telegram 95; файлы совпали с комплектом REV9 в исходном порядке.",
-        "slides": [
-          {
-            "src": "/editorial/crimea-2026-12-21/01.webp",
-            "alt": "Новый год в своей квартире у моря. Слайд 1 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-21/02.webp",
-            "alt": "Новый год в своей квартире у моря. Слайд 2 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-21/03.webp",
-            "alt": "Новый год в своей квартире у моря. Слайд 3 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-21/04.webp",
-            "alt": "Новый год в своей квартире у моря. Слайд 4 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-21/05.webp",
-            "alt": "Новый год в своей квартире у моря. Слайд 5 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-21/06.webp",
-            "alt": "Новый год в своей квартире у моря. Слайд 6 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-21/07.webp",
-            "alt": "Новый год в своей квартире у моря. Слайд 7 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-2026-12-21/08.webp",
-            "alt": "Новый год в своей квартире у моря. Слайд 8 из 8",
-            "width": 1080,
-            "height": 1350
-          }
-        ]
-      }
-    },
-    {
-      "id": "mortgage-matcapital-2026-12-19",
-      "date": "2026-12-19",
-      "dateLabel": "19 декабря 2026",
-      "title": "Первоначальный взнос с маткапиталом и без него",
-      "summary": "На примере строящейся квартиры показано, как остаток маткапитала меняет сумму своих денег на старте. Цифры выпуска относятся к дате публикации.",
-      "topic": "mortgage",
-      "historical": true,
-      "vkIds": [
-        42
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_42"
-        },
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/80"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 6,
-        "source": "Опубликованные фото поста ВК wall-231315767_42. Telegram 80 содержит 6 фото того же выпуска.",
-        "slides": [
-          {
-            "src": "/editorial/mortgage-matcapital-2026-12-19/01.webp",
-            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 1 из 6",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-matcapital-2026-12-19/02.webp",
-            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 2 из 6",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-matcapital-2026-12-19/03.webp",
-            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 3 из 6",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-matcapital-2026-12-19/04.webp",
-            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 4 из 6",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-matcapital-2026-12-19/05.webp",
-            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 5 из 6",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-matcapital-2026-12-19/06.webp",
-            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 6 из 6",
-            "width": 1080,
-            "height": 1350
-          }
-        ]
-      }
-    },
-    {
-      "id": "mortgage-crimea-own-money-2026-12-19",
-      "date": "2026-12-19",
-      "dateLabel": "19 декабря 2026",
-      "title": "Квартира в Крыму. Сколько нужно своих денег?",
-      "summary": "Брифинг о покупке квартиры в Крыму из другого города: какие вопросы задать до брони и какие суммы считать отдельно.",
-      "topic": "mortgage",
-      "historical": true,
-      "vkIds": [
-        41
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_41"
-        },
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/74"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 6,
-        "source": "Опубликованные фото поста ВК wall-231315767_41. Telegram 74 содержит 6 фото того же выпуска.",
-        "slides": [
-          {
-            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/01.webp",
-            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 1 из 6",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/02.webp",
-            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 2 из 6",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/03.webp",
-            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 3 из 6",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/04.webp",
-            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 4 из 6",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/05.webp",
-            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 5 из 6",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/06.webp",
-            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 6 из 6",
-            "width": 1080,
-            "height": 1350
-          }
-        ]
-      }
-    },
-    {
-      "id": "mortgage-crimea-8-12-2026-12-19",
-      "date": "2026-12-19",
-      "dateLabel": "19 декабря 2026",
-      "title": "Квартира в Крыму за 8 или 12 млн ₽. Какой нужен взнос?",
-      "summary": "Видеоразбор двух учебных цен: какой взнос получается с маткапиталом и без него. Это исторический расчёт на дату выпуска.",
-      "topic": "mortgage",
-      "historical": true,
-      "vkIds": [],
-      "links": [
-        {
-          "label": "Видео в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/86"
-        },
-        {
-          "label": "Смотреть Shorts",
-          "url": "https://www.youtube.com/shorts/1JMlis7k0Yo"
-        }
-      ],
-      "media": {
-        "status": "cover",
-        "photoCount": 1,
-        "source": "Опубликованная вертикальная обложка Shorts 1JMlis7k0Yo.",
-        "slides": [
-          {
-            "src": "/editorial/mortgage-crimea-8-12-2026-12-19/01.webp",
-            "alt": "Квартира в Крыму за 8 или 12 млн ₽. Какой нужен взнос?. Слайд 1 из 1",
-            "width": 1080,
-            "height": 1920
-          }
-        ]
-      }
-    },
-    {
-      "id": "mortgage-crimea-scenarios-2026-12-16",
-      "date": "2026-12-16",
-      "dateLabel": "16 декабря 2026",
-      "title": "Квартира у моря. Сценарии взноса на дату выпуска",
-      "summary": "Исторический выпуск о покупке квартиры в Крыму: как цель использования жилья влияет на выбор дома и какие условия взноса проверять письменно.",
-      "topic": "mortgage",
-      "historical": true,
-      "vkIds": [
-        39
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_39"
-        },
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/60"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 8,
-        "source": "Опубликованные фото поста ВК wall-231315767_39. Telegram 60 содержит 8 фото того же выпуска.",
-        "slides": [
-          {
-            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/01.webp",
-            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 1 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/02.webp",
-            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 2 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/03.webp",
-            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 3 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/04.webp",
-            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 4 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/05.webp",
-            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 5 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/06.webp",
-            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 6 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/07.webp",
-            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 7 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/08.webp",
-            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 8 из 8",
-            "width": 1080,
-            "height": 1350
-          }
-        ]
-      }
-    },
-    {
-      "id": "mortgage-crimea-8pct-city-2026-12-15",
-      "date": "2026-12-15",
-      "dateLabel": "15 декабря 2026",
-      "title": "Как купить квартиру в Крыму под 8% из своего города",
-      "summary": "Короткий ролик о первом вопросе покупателя из другого региона. Условия программы нужно сверять на дату обращения.",
-      "topic": "mortgage",
-      "historical": true,
-      "vkIds": [],
-      "links": [
-        {
-          "label": "Смотреть Shorts",
-          "url": "https://www.youtube.com/shorts/MCRN42eU-uw"
-        }
-      ],
-      "media": {
-        "status": "cover",
-        "photoCount": 1,
-        "source": "Опубликованная вертикальная обложка Shorts MCRN42eU-uw.",
-        "slides": [
-          {
-            "src": "/editorial/mortgage-crimea-8pct-city-2026-12-15/01.webp",
-            "alt": "Как купить квартиру в Крыму под 8% из своего города. Слайд 1 из 1",
-            "width": 1080,
-            "height": 1920
-          }
-        ]
-      }
-    },
-    {
-      "id": "mortgage-crimea-program-2026-12-13",
-      "date": "2026-12-13",
-      "dateLabel": "13 декабря 2026",
-      "title": "Покупка квартиры у моря. Условия программы на дату выпуска",
-      "summary": "Исторический выпуск о льготной программе для подходящих строящихся квартир в Крыму и Севастополе. Сначала срок ключей и обычный день в новом городе.",
-      "topic": "mortgage",
-      "historical": true,
-      "vkIds": [
-        37
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_37"
-        },
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/52"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 5,
-        "source": "Опубликованные фото поста ВК wall-231315767_37. Telegram 52 содержит 5 фото того же выпуска.",
-        "slides": [
-          {
-            "src": "/editorial/mortgage-crimea-program-2026-12-13/01.webp",
-            "alt": "Покупка квартиры у моря. Условия программы на дату выпуска. Слайд 1 из 5",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-program-2026-12-13/02.webp",
-            "alt": "Покупка квартиры у моря. Условия программы на дату выпуска. Слайд 2 из 5",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-program-2026-12-13/03.webp",
-            "alt": "Покупка квартиры у моря. Условия программы на дату выпуска. Слайд 3 из 5",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-program-2026-12-13/04.webp",
-            "alt": "Покупка квартиры у моря. Условия программы на дату выпуска. Слайд 4 из 5",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/mortgage-crimea-program-2026-12-13/05.webp",
-            "alt": "Покупка квартиры у моря. Условия программы на дату выпуска. Слайд 5 из 5",
-            "width": 1080,
-            "height": 1350
-          }
-        ]
-      }
-    },
-    {
-      "id": "crimea-august-2026-12-25",
-      "date": "2026-12-25",
-      "dateLabel": "25 декабря 2026",
-      "title": "Квартира у моря. Август оставим себе",
-      "summary": "Сначала свои недели в календаре, затем годовой бюджет владения. Учебное сравнение Крыма и Черноморского побережья Краснодарского края.",
-      "topic": "crimea",
-      "historical": true,
-      "vkIds": [
-        57
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_57"
-        },
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/141"
-        },
-        {
-          "label": "Смотреть Shorts",
-          "url": "https://www.youtube.com/shorts/pZAK0e-Tqno"
-        },
-        {
-          "label": "Клип ВКонтакте",
-          "url": "https://vk.ru/clip-231315767_456239050"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 8,
-        "source": "Опубликованные фото поста ВК wall-231315767_57. Telegram 141 содержит 8 фото того же выпуска.",
-        "slides": [
-          {
-            "src": "/editorial/crimea-august-2026-12-25/01.webp",
-            "alt": "Квартира у моря. Август оставим себе. Слайд 1 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-august-2026-12-25/02.webp",
-            "alt": "Квартира у моря. Август оставим себе. Слайд 2 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-august-2026-12-25/03.webp",
-            "alt": "Квартира у моря. Август оставим себе. Слайд 3 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-august-2026-12-25/04.webp",
-            "alt": "Квартира у моря. Август оставим себе. Слайд 4 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-august-2026-12-25/05.webp",
-            "alt": "Квартира у моря. Август оставим себе. Слайд 5 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-august-2026-12-25/06.webp",
-            "alt": "Квартира у моря. Август оставим себе. Слайд 6 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-august-2026-12-25/07.webp",
-            "alt": "Квартира у моря. Август оставим себе. Слайд 7 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/crimea-august-2026-12-25/08.webp",
-            "alt": "Квартира у моря. Август оставим себе. Слайд 8 из 8",
-            "width": 1080,
-            "height": 1350
-          }
-        ]
-      }
+      },
+      "firstPublishedAt": "2026-12-24T21:35:36+03:00"
     },
     {
       "id": "crimea-buy-or-wait-2026-12-24",
@@ -972,7 +608,8 @@
             "height": 1350
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-12-24T16:45:36+03:00"
     },
     {
       "id": "crimea-infrastructure-2026-12-23",
@@ -1069,7 +706,180 @@
             "height": 1350
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-12-23T16:46:17+03:00"
+    },
+    {
+      "id": "crimea-2026-12-22",
+      "date": "2026-12-22",
+      "dateLabel": "22 декабря 2026",
+      "title": "Квартира у моря. С чего начать покупку",
+      "summary": "Елена Бочарова разбирает варианты для тех, кто выбирает между готовой квартирой и строящимся домом.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [
+        49
+      ],
+      "links": [
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/103"
+        },
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_49"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/-0U64vfydD4"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239046"
+        }
+      ],
+      "media": {
+        "status": "carousel",
+        "photoCount": 8,
+        "source": "Опубликованная карусель ВК wall-231315767_49 и Telegram 103; файлы совпали с Crimea-2026-12-22-Album.zip в исходном порядке.",
+        "slides": [
+          {
+            "src": "/editorial/crimea-2026-12-22/01.webp",
+            "alt": "Квартира у моря. С чего начать покупку. Слайд 1 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-22/02.webp",
+            "alt": "Квартира у моря. С чего начать покупку. Слайд 2 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-22/03.webp",
+            "alt": "Квартира у моря. С чего начать покупку. Слайд 3 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-22/04.webp",
+            "alt": "Квартира у моря. С чего начать покупку. Слайд 4 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-22/05.webp",
+            "alt": "Квартира у моря. С чего начать покупку. Слайд 5 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-22/06.webp",
+            "alt": "Квартира у моря. С чего начать покупку. Слайд 6 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-22/07.webp",
+            "alt": "Квартира у моря. С чего начать покупку. Слайд 7 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-22/08.webp",
+            "alt": "Квартира у моря. С чего начать покупку. Слайд 8 из 8",
+            "width": 1080,
+            "height": 1350
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-12-22T16:45:46+03:00"
+    },
+    {
+      "id": "crimea-2026-12-21",
+      "date": "2026-12-21",
+      "dateLabel": "21 декабря 2026",
+      "title": "Новый год в своей квартире у моря",
+      "summary": "Как сравнить готовое жильё и покупку в строящемся доме в Крыму.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [
+        47
+      ],
+      "links": [
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/95"
+        },
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_47"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/4qATGXBdVjM"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239043"
+        }
+      ],
+      "media": {
+        "status": "carousel",
+        "photoCount": 8,
+        "source": "Опубликованная карусель ВК wall-231315767_47 и Telegram 95; файлы совпали с комплектом REV9 в исходном порядке.",
+        "slides": [
+          {
+            "src": "/editorial/crimea-2026-12-21/01.webp",
+            "alt": "Новый год в своей квартире у моря. Слайд 1 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-21/02.webp",
+            "alt": "Новый год в своей квартире у моря. Слайд 2 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-21/03.webp",
+            "alt": "Новый год в своей квартире у моря. Слайд 3 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-21/04.webp",
+            "alt": "Новый год в своей квартире у моря. Слайд 4 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-21/05.webp",
+            "alt": "Новый год в своей квартире у моря. Слайд 5 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-21/06.webp",
+            "alt": "Новый год в своей квартире у моря. Слайд 6 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-21/07.webp",
+            "alt": "Новый год в своей квартире у моря. Слайд 7 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/crimea-2026-12-21/08.webp",
+            "alt": "Новый год в своей квартире у моря. Слайд 8 из 8",
+            "width": 1080,
+            "height": 1350
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-12-21T16:45:49+03:00"
     },
     {
       "id": "crimea-three-flats-2026-12-20",
@@ -1144,649 +954,174 @@
             "height": 1350
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-12-20T11:11:19+03:00"
     },
     {
-      "id": "tula-finishing-2026-12-12",
-      "date": "2026-12-12",
-      "dateLabel": "12 декабря 2026",
-      "title": "Квартира с отделкой. Когда можно въехать?",
-      "summary": "Цена договора не показывает срок переезда. Сравниваются комплектация, работы после ключей и время до жизни в квартире.",
-      "topic": "tula",
-      "historical": false,
-      "vkIds": [
-        36
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_36"
-        },
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/49"
-        },
-        {
-          "label": "Смотреть Shorts",
-          "url": "https://www.youtube.com/shorts/vYR51T23hZQ"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 3,
-        "source": "Опубликованные фото поста ВК wall-231315767_36. Telegram 49 содержит 3 фото того же выпуска.",
-        "slides": [
-          {
-            "src": "/editorial/tula-finishing-2026-12-12/01.webp",
-            "alt": "Квартира с отделкой. Когда можно въехать?. Слайд 1 из 3",
-            "width": 1122,
-            "height": 1402
-          },
-          {
-            "src": "/editorial/tula-finishing-2026-12-12/02.webp",
-            "alt": "Квартира с отделкой. Когда можно въехать?. Слайд 2 из 3",
-            "width": 1122,
-            "height": 1402
-          },
-          {
-            "src": "/editorial/tula-finishing-2026-12-12/03.webp",
-            "alt": "Квартира с отделкой. Когда можно въехать?. Слайд 3 из 3",
-            "width": 1122,
-            "height": 1402
-          }
-        ]
-      }
-    },
-    {
-      "id": "tula-ost-prime-2026-12-09",
-      "date": "2026-12-09",
-      "dateLabel": "9 декабря 2026",
-      "title": "«ОСТ Прайм Энгельса». Парк, корпус и срок ввода",
-      "summary": "Разбор проекта у Центрального парка: рейтинг описывает комплекс, а решение принимают по квартире, договору и сроку передачи.",
-      "topic": "tula",
+      "id": "mortgage-crimea-8-12-2026-12-19",
+      "date": "2026-12-19",
+      "dateLabel": "19 декабря 2026",
+      "title": "Квартира в Крыму за 8 или 12 млн ₽. Какой нужен взнос?",
+      "summary": "Видеоразбор двух учебных цен: какой взнос получается с маткапиталом и без него. Это исторический расчёт на дату выпуска.",
+      "topic": "mortgage",
       "historical": true,
-      "vkIds": [
-        34
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_34"
-        },
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/35"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 4,
-        "source": "Опубликованные фото поста ВК wall-231315767_34. Telegram 35 содержит 4 фото того же выпуска.",
-        "slides": [
-          {
-            "src": "/editorial/tula-ost-prime-2026-12-09/01.webp",
-            "alt": "«ОСТ Прайм Энгельса». Парк, корпус и срок ввода. Слайд 1 из 4",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/tula-ost-prime-2026-12-09/02.webp",
-            "alt": "«ОСТ Прайм Энгельса». Парк, корпус и срок ввода. Слайд 2 из 4",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/tula-ost-prime-2026-12-09/03.webp",
-            "alt": "«ОСТ Прайм Энгельса». Парк, корпус и срок ввода. Слайд 3 из 4",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/tula-ost-prime-2026-12-09/04.webp",
-            "alt": "«ОСТ Прайм Энгельса». Парк, корпус и срок ввода. Слайд 4 из 4",
-            "width": 1080,
-            "height": 1350
-          }
-        ]
-      }
-    },
-    {
-      "id": "tula-erz-five-2026-12-07",
-      "date": "2026-12-07",
-      "dateLabel": "7 декабря 2026",
-      "title": "Пять новостроек Тульской области по оценке ЕРЗ",
-      "summary": "Исторический список проектов по потребительским качествам на 1 декабря 2026 года. Место в рейтинге не заменяет проверку корпуса и квартиры.",
-      "topic": "tula",
-      "historical": true,
-      "vkIds": [
-        33
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_33"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 2,
-        "source": "Опубликованные фото поста ВК wall-231315767_33.",
-        "slides": [
-          {
-            "src": "/editorial/tula-erz-five-2026-12-07/01.webp",
-            "alt": "Пять новостроек Тульской области по оценке ЕРЗ. Слайд 1 из 2",
-            "width": 864,
-            "height": 1184
-          },
-          {
-            "src": "/editorial/tula-erz-five-2026-12-07/02.webp",
-            "alt": "Пять новостроек Тульской области по оценке ЕРЗ. Слайд 2 из 2",
-            "width": 864,
-            "height": 1184
-          }
-        ]
-      }
-    },
-    {
-      "id": "tula-three-checks-2026-11-24",
-      "date": "2026-11-24",
-      "dateLabel": "24 ноября 2026",
-      "title": "Три проверки до брони",
-      "summary": "До оплаты брони нужно понять, что именно фиксируется, когда возвращается сумма и где письменно записаны обещанные условия.",
-      "topic": "tula",
-      "historical": false,
-      "vkIds": [
-        31
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_31"
-        }
-      ],
-      "media": {
-        "status": "none",
-        "photoCount": 0,
-        "source": "В опубликованном посте ВК wall-231315767_31 нет фотографий и обложки.",
-        "slides": [],
-        "note": "В опубликованном посте ВК wall-231315767_31 нет фотографий и обложки.",
-        "absenceReason": "В опубликованном посте ВК wall-231315767_31 нет фотографий и обложки."
-      }
-    },
-    {
-      "id": "tula-commissioning-2026-11-22",
-      "date": "2026-11-22",
-      "dateLabel": "22 ноября 2026",
-      "title": "Ввод дома и передача квартиры",
-      "summary": "Ввод дома и передача квартиры — разные даты. До брони сверяют декларацию, плановый ввод и срок ключей в проекте ДДУ.",
-      "topic": "tula",
-      "historical": false,
-      "vkIds": [
-        30
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_30"
-        }
-      ],
-      "media": {
-        "status": "none",
-        "photoCount": 0,
-        "source": "В опубликованном посте ВК wall-231315767_30 нет фотографий и обложки.",
-        "slides": [],
-        "note": "В опубликованном посте ВК wall-231315767_30 нет фотографий и обложки.",
-        "absenceReason": "В опубликованном посте ВК wall-231315767_30 нет фотографий и обложки."
-      }
-    },
-    {
-      "id": "tula-guide-shorts-2026-11-12",
-      "date": "2026-11-12",
-      "dateLabel": "12 ноября 2026",
-      "title": "Гид по новостройкам Тулы",
-      "summary": "Отдельный ролик канала о выборе новостройки. Совпадение с постом сообщества от той же даты не подтверждено.",
-      "topic": "tula",
-      "historical": false,
       "vkIds": [],
       "links": [
         {
+          "label": "Видео в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/86"
+        },
+        {
           "label": "Смотреть Shorts",
-          "url": "https://www.youtube.com/shorts/o2OlmF1LHdc"
+          "url": "https://www.youtube.com/shorts/1JMlis7k0Yo"
         }
       ],
       "media": {
         "status": "cover",
         "photoCount": 1,
-        "source": "Опубликованная вертикальная обложка Shorts o2OlmF1LHdc.",
+        "source": "Опубликованная вертикальная обложка Shorts 1JMlis7k0Yo.",
         "slides": [
           {
-            "src": "/editorial/tula-guide-shorts-2026-11-12/01.webp",
-            "alt": "Гид по новостройкам Тулы. Слайд 1 из 1",
+            "src": "/editorial/mortgage-crimea-8-12-2026-12-19/01.webp",
+            "alt": "Квартира в Крыму за 8 или 12 млн ₽. Какой нужен взнос?. Слайд 1 из 1",
             "width": 1080,
             "height": 1920
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-12-19T16:29:13+03:00"
     },
     {
-      "id": "tula-compare-flats-2026-08-03",
-      "date": "2026-08-03",
-      "dateLabel": "3 августа 2026",
-      "title": "Как сравнить несколько похожих квартир",
-      "summary": "Похожие новостройки сравнивают по конкретной квартире, а не по общему впечатлению от жилого комплекса. Пост и клип одного выпуска собраны вместе.",
-      "topic": "tula",
-      "historical": false,
-      "vkIds": [
-        24,
-        26
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_24"
-        },
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_26"
-        },
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/27"
-        },
-        {
-          "label": "Смотреть Shorts",
-          "url": "https://www.youtube.com/shorts/tSbCypzetNI"
-        },
-        {
-          "label": "Клип ВКонтакте",
-          "url": "https://vk.ru/clip-231315767_456239034"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 3,
-        "source": "Опубликованные фото поста ВК wall-231315767_24. Telegram 27 содержит 1 фото того же выпуска.",
-        "slides": [
-          {
-            "src": "/editorial/tula-compare-flats-2026-08-03/01.webp",
-            "alt": "Как сравнить несколько похожих квартир. Слайд 1 из 3",
-            "width": 940,
-            "height": 1411
-          },
-          {
-            "src": "/editorial/tula-compare-flats-2026-08-03/02.webp",
-            "alt": "Как сравнить несколько похожих квартир. Слайд 2 из 3",
-            "width": 1024,
-            "height": 1536
-          },
-          {
-            "src": "/editorial/tula-compare-flats-2026-08-03/03.webp",
-            "alt": "Как сравнить несколько похожих квартир. Слайд 3 из 3",
-            "width": 1024,
-            "height": 1536
-          }
-        ],
-        "note": "Карусель взята из поста ВК wall-231315767_24 (3 слайда). Telegram 27 опубликовал другую одиночную обложку того же выпуска."
-      }
-    },
-    {
-      "id": "tula-where-to-start-2026-07-31",
-      "date": "2026-07-31",
-      "dateLabel": "31 июля 2026",
-      "title": "Хочу квартиру в новостройке. С чего начать?",
-      "summary": "Маршрут начинается с задачи, бюджета и срока переезда. Гайд доступен в исходном посте ВКонтакте и в сообщении Telegram.",
-      "topic": "tula",
-      "historical": false,
-      "vkIds": [
-        21,
-        22
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_21"
-        },
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_22"
-        },
-        {
-          "label": "Гайд в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/25"
-        },
-        {
-          "label": "Смотреть Shorts",
-          "url": "https://www.youtube.com/shorts/ljodoGjLVKY"
-        },
-        {
-          "label": "Клип ВКонтакте",
-          "url": "https://vk.ru/clip-231315767_456239032"
-        }
-      ],
-      "media": {
-        "status": "photo",
-        "photoCount": 1,
-        "source": "Опубликованные фото поста ВК wall-231315767_21.",
-        "slides": [
-          {
-            "src": "/editorial/tula-where-to-start-2026-07-31/01.webp",
-            "alt": "Хочу квартиру в новостройке. С чего начать?. Слайд 1 из 1",
-            "width": 1121,
-            "height": 1402
-          }
-        ],
-        "note": "Обложка взята из поста ВК wall-231315767_21. Telegram 25 содержит файл гайда без фотографии."
-      }
-    },
-    {
-      "id": "tula-how-to-buy-2026-07-30",
-      "date": "2026-07-30",
-      "dateLabel": "30 июля 2026",
-      "title": "Как купить новостройку в Туле",
-      "summary": "Видеовыпуск о порядке покупки новостройки в Туле. Исходный ролик открывается по постоянной ссылке сообщества.",
-      "topic": "tula",
-      "historical": false,
-      "vkIds": [
-        20
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_20"
-        },
-        {
-          "label": "Видео ВКонтакте",
-          "url": "https://vk.ru/video-231315767_456239031"
-        }
-      ],
-      "media": {
-        "status": "cover",
-        "photoCount": 1,
-        "source": "Опубликованная обложка видео в посте ВК wall-231315767_20.",
-        "slides": [
-          {
-            "src": "/editorial/tula-how-to-buy-2026-07-30/01.webp",
-            "alt": "Как купить новостройку в Туле. Слайд 1 из 1",
-            "width": 1024,
-            "height": 1536
-          }
-        ]
-      }
-    },
-    {
-      "id": "tula-batashi-2026-07-29",
-      "date": "2026-07-29",
-      "dateLabel": "29 июля 2026",
-      "title": "Что покупатель получает в «Баташи Парке» после ключей",
-      "summary": "Часть среды уже можно проверить на месте. Готовые и строящиеся дома требуют разной проверки двора, парковки, маршрута и документов.",
-      "topic": "tula",
+      "id": "mortgage-matcapital-2026-12-19",
+      "date": "2026-12-19",
+      "dateLabel": "19 декабря 2026",
+      "title": "Первоначальный взнос с маткапиталом и без него",
+      "summary": "На примере строящейся квартиры показано, как остаток маткапитала меняет сумму своих денег на старте. Цифры выпуска относятся к дате публикации.",
+      "topic": "mortgage",
       "historical": true,
       "vkIds": [
-        19
+        42
       ],
       "links": [
         {
           "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_19"
+          "url": "https://vk.ru/wall-231315767_42"
         },
         {
           "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/23"
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/80"
         }
       ],
       "media": {
         "status": "carousel",
-        "photoCount": 8,
-        "source": "Опубликованные фото поста ВК wall-231315767_19. Telegram 23 содержит 1 фото того же выпуска.",
+        "photoCount": 6,
+        "source": "Опубликованные фото поста ВК wall-231315767_42. Telegram 80 содержит 6 фото того же выпуска.",
         "slides": [
           {
-            "src": "/editorial/tula-batashi-2026-07-29/01.webp",
-            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 1 из 8",
+            "src": "/editorial/mortgage-matcapital-2026-12-19/01.webp",
+            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 1 из 6",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/tula-batashi-2026-07-29/02.webp",
-            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 2 из 8",
+            "src": "/editorial/mortgage-matcapital-2026-12-19/02.webp",
+            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 2 из 6",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/tula-batashi-2026-07-29/03.webp",
-            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 3 из 8",
+            "src": "/editorial/mortgage-matcapital-2026-12-19/03.webp",
+            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 3 из 6",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/tula-batashi-2026-07-29/04.webp",
-            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 4 из 8",
+            "src": "/editorial/mortgage-matcapital-2026-12-19/04.webp",
+            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 4 из 6",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/tula-batashi-2026-07-29/05.webp",
-            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 5 из 8",
+            "src": "/editorial/mortgage-matcapital-2026-12-19/05.webp",
+            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 5 из 6",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/tula-batashi-2026-07-29/06.webp",
-            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 6 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/tula-batashi-2026-07-29/07.webp",
-            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 7 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/tula-batashi-2026-07-29/08.webp",
-            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 8 из 8",
+            "src": "/editorial/mortgage-matcapital-2026-12-19/06.webp",
+            "alt": "Первоначальный взнос с маткапиталом и без него. Слайд 6 из 6",
             "width": 1080,
             "height": 1350
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-12-19T15:24:58+03:00"
     },
     {
-      "id": "tula-corpus-2026-07-28",
-      "date": "2026-07-28",
-      "dateLabel": "28 июля 2026",
-      "title": "Почему перед покупкой важно уточнить корпус",
-      "summary": "Название жилого комплекса не заменяет проверку конкретного корпуса, очереди и редакции документов.",
-      "topic": "tula",
-      "historical": false,
-      "vkIds": [
-        17
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_17"
-        },
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/22"
-        }
-      ],
-      "media": {
-        "status": "photo",
-        "photoCount": 1,
-        "source": "Опубликованные фото поста ВК wall-231315767_17. Telegram 22 содержит 1 фото того же выпуска.",
-        "slides": [
-          {
-            "src": "/editorial/tula-corpus-2026-07-28/01.webp",
-            "alt": "Почему перед покупкой важно уточнить корпус. Слайд 1 из 1",
-            "width": 1536,
-            "height": 1024
-          }
-        ]
-      }
-    },
-    {
-      "id": "tula-yugo-vostochny-2026-07-27",
-      "date": "2026-07-27",
-      "dateLabel": "27 июля 2026",
-      "title": "Разбор ЖК «Первый Юго-Восточный»",
-      "summary": "В одном проекте соседствуют сданный дом и строящиеся корпуса с разными документами и сроками ключей.",
-      "topic": "tula",
+      "id": "mortgage-crimea-own-money-2026-12-19",
+      "date": "2026-12-19",
+      "dateLabel": "19 декабря 2026",
+      "title": "Квартира в Крыму. Сколько нужно своих денег?",
+      "summary": "Брифинг о покупке квартиры в Крыму из другого города: какие вопросы задать до брони и какие суммы считать отдельно.",
+      "topic": "mortgage",
       "historical": true,
       "vkIds": [
-        15
+        41
       ],
       "links": [
         {
           "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_15"
+          "url": "https://vk.ru/wall-231315767_41"
         },
         {
           "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/20"
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/74"
         }
       ],
       "media": {
         "status": "carousel",
-        "photoCount": 8,
-        "source": "Опубликованные фото поста ВК wall-231315767_15. Telegram 20 содержит 1 фото того же выпуска.",
+        "photoCount": 6,
+        "source": "Опубликованные фото поста ВК wall-231315767_41. Telegram 74 содержит 6 фото того же выпуска.",
         "slides": [
           {
-            "src": "/editorial/tula-yugo-vostochny-2026-07-27/01.webp",
-            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 1 из 8",
+            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/01.webp",
+            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 1 из 6",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/tula-yugo-vostochny-2026-07-27/02.webp",
-            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 2 из 8",
+            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/02.webp",
+            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 2 из 6",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/tula-yugo-vostochny-2026-07-27/03.webp",
-            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 3 из 8",
+            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/03.webp",
+            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 3 из 6",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/tula-yugo-vostochny-2026-07-27/04.webp",
-            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 4 из 8",
+            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/04.webp",
+            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 4 из 6",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/tula-yugo-vostochny-2026-07-27/05.webp",
-            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 5 из 8",
+            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/05.webp",
+            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 5 из 6",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/tula-yugo-vostochny-2026-07-27/06.webp",
-            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 6 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/tula-yugo-vostochny-2026-07-27/07.webp",
-            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 7 из 8",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/tula-yugo-vostochny-2026-07-27/08.webp",
-            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 8 из 8",
+            "src": "/editorial/mortgage-crimea-own-money-2026-12-19/06.webp",
+            "alt": "Квартира в Крыму. Сколько нужно своих денег?. Слайд 6 из 6",
             "width": 1080,
             "height": 1350
           }
         ]
-      }
-    },
-    {
-      "id": "tula-novaya-tula-2026-07-26",
-      "date": "2026-07-26",
-      "dateLabel": "26 июля 2026",
-      "title": "ЖК «Новая Тула». Один проект, разные этапы",
-      "summary": "Готовые и строящиеся корпуса одного квартала проверяют отдельно: документы, срок передачи и ежедневный маршрут.",
-      "topic": "tula",
-      "historical": true,
-      "vkIds": [
-        13
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_13"
-        },
-        {
-          "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/18"
-        }
-      ],
-      "media": {
-        "status": "carousel",
-        "photoCount": 5,
-        "source": "Опубликованные фото поста ВК wall-231315767_13. Telegram 18 содержит 1 фото того же выпуска.",
-        "slides": [
-          {
-            "src": "/editorial/tula-novaya-tula-2026-07-26/01.webp",
-            "alt": "ЖК «Новая Тула». Один проект, разные этапы. Слайд 1 из 5",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/tula-novaya-tula-2026-07-26/02.webp",
-            "alt": "ЖК «Новая Тула». Один проект, разные этапы. Слайд 2 из 5",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/tula-novaya-tula-2026-07-26/03.webp",
-            "alt": "ЖК «Новая Тула». Один проект, разные этапы. Слайд 3 из 5",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/tula-novaya-tula-2026-07-26/04.webp",
-            "alt": "ЖК «Новая Тула». Один проект, разные этапы. Слайд 4 из 5",
-            "width": 1080,
-            "height": 1350
-          },
-          {
-            "src": "/editorial/tula-novaya-tula-2026-07-26/05.webp",
-            "alt": "ЖК «Новая Тула». Один проект, разные этапы. Слайд 5 из 5",
-            "width": 1080,
-            "height": 1350
-          }
-        ],
-        "note": "В опубликованном посте ВК wall-231315767_13 сейчас 5 слайдов в порядке 01, 02, 03, 07, 08 из 08. Слайды 04–06 в текущей публикации не найдены. Telegram 18 содержит только обложку."
-      }
-    },
-    {
-      "id": "tula-before-booking-2026-07-23",
-      "date": "2026-07-23",
-      "dateLabel": "23 июля 2026",
-      "title": "Что проверить до брони квартиры",
-      "summary": "До брони смотрят район, застройщика, документы, планировку, ипотеку, договор бронирования и ежедневную среду.",
-      "topic": "tula",
-      "historical": false,
-      "vkIds": [
-        11
-      ],
-      "links": [
-        {
-          "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_11"
-        }
-      ],
-      "media": {
-        "status": "none",
-        "photoCount": 0,
-        "source": "В опубликованном посте ВК wall-231315767_11 нет фотографий и обложки.",
-        "slides": [],
-        "note": "В опубликованном посте ВК wall-231315767_11 нет фотографий и обложки.",
-        "absenceReason": "В опубликованном посте ВК wall-231315767_11 нет фотографий и обложки."
-      }
+      },
+      "firstPublishedAt": "2026-12-19T15:01:13+03:00"
     },
     {
       "id": "secondary-deposit-2026-12-17",
@@ -1851,92 +1186,116 @@
             "height": 1350
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-12-17T11:16:22+03:00"
     },
     {
-      "id": "houses-commercial-2026-12-28",
-      "date": "2026-12-28",
-      "dateLabel": "28 декабря 2026",
-      "title": "Коммерческая недвижимость. Как простой влияет на окупаемость",
-      "summary": "Учебный пример помещения в Туле: простой между арендаторами и расходы собственника меняют срок окупаемости. Это не оценка конкретного лота.",
-      "topic": "houses",
+      "id": "mortgage-crimea-scenarios-2026-12-16",
+      "date": "2026-12-16",
+      "dateLabel": "16 декабря 2026",
+      "title": "Квартира у моря. Сценарии взноса на дату выпуска",
+      "summary": "Исторический выпуск о покупке квартиры в Крыму: как цель использования жилья влияет на выбор дома и какие условия взноса проверять письменно.",
+      "topic": "mortgage",
       "historical": true,
       "vkIds": [
-        63
+        39
       ],
       "links": [
         {
           "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_63"
+          "url": "https://vk.ru/wall-231315767_39"
         },
         {
           "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/165"
-        },
-        {
-          "label": "Смотреть Shorts",
-          "url": "https://www.youtube.com/shorts/VsN2QQQYIC8"
-        },
-        {
-          "label": "Клип ВКонтакте",
-          "url": "https://vk.ru/clip-231315767_456239055"
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/60"
         }
       ],
       "media": {
         "status": "carousel",
         "photoCount": 8,
-        "source": "Опубликованные фото поста ВК wall-231315767_63. Telegram 165 содержит 8 фото того же выпуска.",
+        "source": "Опубликованные фото поста ВК wall-231315767_39. Telegram 60 содержит 8 фото того же выпуска.",
         "slides": [
           {
-            "src": "/editorial/houses-commercial-2026-12-28/01.webp",
-            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 1 из 8",
+            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/01.webp",
+            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 1 из 8",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/houses-commercial-2026-12-28/02.webp",
-            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 2 из 8",
+            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/02.webp",
+            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 2 из 8",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/houses-commercial-2026-12-28/03.webp",
-            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 3 из 8",
+            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/03.webp",
+            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 3 из 8",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/houses-commercial-2026-12-28/04.webp",
-            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 4 из 8",
+            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/04.webp",
+            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 4 из 8",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/houses-commercial-2026-12-28/05.webp",
-            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 5 из 8",
+            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/05.webp",
+            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 5 из 8",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/houses-commercial-2026-12-28/06.webp",
-            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 6 из 8",
+            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/06.webp",
+            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 6 из 8",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/houses-commercial-2026-12-28/07.webp",
-            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 7 из 8",
+            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/07.webp",
+            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 7 из 8",
             "width": 1080,
             "height": 1350
           },
           {
-            "src": "/editorial/houses-commercial-2026-12-28/08.webp",
-            "alt": "Коммерческая недвижимость. Как простой влияет на окупаемость. Слайд 8 из 8",
+            "src": "/editorial/mortgage-crimea-scenarios-2026-12-16/08.webp",
+            "alt": "Квартира у моря. Сценарии взноса на дату выпуска. Слайд 8 из 8",
             "width": 1080,
             "height": 1350
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-12-16T10:20:51+03:00"
+    },
+    {
+      "id": "mortgage-crimea-8pct-city-2026-12-15",
+      "date": "2026-12-15",
+      "dateLabel": "15 декабря 2026",
+      "title": "Как купить квартиру в Крыму под 8% из своего города",
+      "summary": "Короткий ролик о первом вопросе покупателя из другого региона. Условия программы нужно сверять на дату обращения.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [],
+      "links": [
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/MCRN42eU-uw"
+        }
+      ],
+      "media": {
+        "status": "cover",
+        "photoCount": 1,
+        "source": "Опубликованная вертикальная обложка Shorts MCRN42eU-uw.",
+        "slides": [
+          {
+            "src": "/editorial/mortgage-crimea-8pct-city-2026-12-15/01.webp",
+            "alt": "Как купить квартиру в Крыму под 8% из своего города. Слайд 1 из 1",
+            "width": 1080,
+            "height": 1920
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-12-15T23:47:00+03:00"
     },
     {
       "id": "houses-winter-2026-12-14",
@@ -1983,7 +1342,120 @@
             "height": 1402
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-12-14T11:14:16+03:00"
+    },
+    {
+      "id": "mortgage-crimea-program-2026-12-13",
+      "date": "2026-12-13",
+      "dateLabel": "13 декабря 2026",
+      "title": "Покупка квартиры у моря. Условия программы на дату выпуска",
+      "summary": "Исторический выпуск о льготной программе для подходящих строящихся квартир в Крыму и Севастополе. Сначала срок ключей и обычный день в новом городе.",
+      "topic": "mortgage",
+      "historical": true,
+      "vkIds": [
+        37
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_37"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/52"
+        }
+      ],
+      "media": {
+        "status": "carousel",
+        "photoCount": 5,
+        "source": "Опубликованные фото поста ВК wall-231315767_37. Telegram 52 содержит 5 фото того же выпуска.",
+        "slides": [
+          {
+            "src": "/editorial/mortgage-crimea-program-2026-12-13/01.webp",
+            "alt": "Покупка квартиры у моря. Условия программы на дату выпуска. Слайд 1 из 5",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/mortgage-crimea-program-2026-12-13/02.webp",
+            "alt": "Покупка квартиры у моря. Условия программы на дату выпуска. Слайд 2 из 5",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/mortgage-crimea-program-2026-12-13/03.webp",
+            "alt": "Покупка квартиры у моря. Условия программы на дату выпуска. Слайд 3 из 5",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/mortgage-crimea-program-2026-12-13/04.webp",
+            "alt": "Покупка квартиры у моря. Условия программы на дату выпуска. Слайд 4 из 5",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/mortgage-crimea-program-2026-12-13/05.webp",
+            "alt": "Покупка квартиры у моря. Условия программы на дату выпуска. Слайд 5 из 5",
+            "width": 1080,
+            "height": 1350
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-12-13T19:27:24+03:00"
+    },
+    {
+      "id": "tula-finishing-2026-12-12",
+      "date": "2026-12-12",
+      "dateLabel": "12 декабря 2026",
+      "title": "Квартира с отделкой. Когда можно въехать?",
+      "summary": "Цена договора не показывает срок переезда. Сравниваются комплектация, работы после ключей и время до жизни в квартире.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [
+        36
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_36"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/49"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/vYR51T23hZQ"
+        }
+      ],
+      "media": {
+        "status": "carousel",
+        "photoCount": 3,
+        "source": "Опубликованные фото поста ВК wall-231315767_36. Telegram 49 содержит 3 фото того же выпуска.",
+        "slides": [
+          {
+            "src": "/editorial/tula-finishing-2026-12-12/01.webp",
+            "alt": "Квартира с отделкой. Когда можно въехать?. Слайд 1 из 3",
+            "width": 1122,
+            "height": 1402
+          },
+          {
+            "src": "/editorial/tula-finishing-2026-12-12/02.webp",
+            "alt": "Квартира с отделкой. Когда можно въехать?. Слайд 2 из 3",
+            "width": 1122,
+            "height": 1402
+          },
+          {
+            "src": "/editorial/tula-finishing-2026-12-12/03.webp",
+            "alt": "Квартира с отделкой. Когда можно въехать?. Слайд 3 из 3",
+            "width": 1122,
+            "height": 1402
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-12-12T11:14:45+03:00"
     },
     {
       "id": "sheregesh-2026-12-19",
@@ -2092,50 +1564,154 @@
           }
         ],
         "note": "Опубликованные посты ВК wall-231315767_35 и Telegram 39 содержат 10 слайдов. Комплект Sheregesh-seven-cards.zip из закрытого архива с этой публикацией не совпал и на сайт не ставился."
-      }
+      },
+      "firstPublishedAt": "2026-12-12T10:39:45+03:00"
     },
     {
-      "id": "about-new-year-2026-12-30",
-      "date": "2026-12-30",
-      "dateLabel": "30 декабря 2026",
-      "title": "Где встретим Новый год? Поздравление «Основания»",
-      "summary": "Новогоднее поздравление Елены Бочаровой и команды «Основания».",
-      "topic": "about",
-      "historical": false,
+      "id": "tula-ost-prime-2026-12-09",
+      "date": "2026-12-09",
+      "dateLabel": "9 декабря 2026",
+      "title": "«ОСТ Прайм Энгельса». Парк, корпус и срок ввода",
+      "summary": "Разбор проекта у Центрального парка: рейтинг описывает комплекс, а решение принимают по квартире, договору и сроку передачи.",
+      "topic": "tula",
+      "historical": true,
       "vkIds": [
-        65
+        34
       ],
       "links": [
         {
           "label": "Пост ВКонтакте",
-          "url": "https://vk.ru/wall-231315767_65"
+          "url": "https://vk.ru/wall-231315767_34"
         },
         {
           "label": "Пост в Telegram",
-          "url": "https://t.me/centr_nedvegemosti_osnovanie/173"
-        },
-        {
-          "label": "Смотреть Shorts",
-          "url": "https://www.youtube.com/shorts/AhQyEHoBgng"
-        },
-        {
-          "label": "Видео ВКонтакте",
-          "url": "https://vk.ru/video-231315767_456239056"
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/35"
         }
       ],
       "media": {
-        "status": "cover",
-        "photoCount": 1,
-        "source": "Опубликованная обложка видео в посте ВК wall-231315767_65.",
+        "status": "carousel",
+        "photoCount": 4,
+        "source": "Опубликованные фото поста ВК wall-231315767_34. Telegram 35 содержит 4 фото того же выпуска.",
         "slides": [
           {
-            "src": "/editorial/about-new-year-2026-12-30/01.webp",
-            "alt": "Где встретим Новый год? Поздравление «Основания». Слайд 1 из 1",
+            "src": "/editorial/tula-ost-prime-2026-12-09/01.webp",
+            "alt": "«ОСТ Прайм Энгельса». Парк, корпус и срок ввода. Слайд 1 из 4",
             "width": 1080,
-            "height": 1920
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-ost-prime-2026-12-09/02.webp",
+            "alt": "«ОСТ Прайм Энгельса». Парк, корпус и срок ввода. Слайд 2 из 4",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-ost-prime-2026-12-09/03.webp",
+            "alt": "«ОСТ Прайм Энгельса». Парк, корпус и срок ввода. Слайд 3 из 4",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-ost-prime-2026-12-09/04.webp",
+            "alt": "«ОСТ Прайм Энгельса». Парк, корпус и срок ввода. Слайд 4 из 4",
+            "width": 1080,
+            "height": 1350
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-12-09T18:56:38+03:00"
+    },
+    {
+      "id": "tula-erz-five-2026-12-07",
+      "date": "2026-12-07",
+      "dateLabel": "7 декабря 2026",
+      "title": "Пять новостроек Тульской области по оценке ЕРЗ",
+      "summary": "Исторический список проектов по потребительским качествам на 1 декабря 2026 года. Место в рейтинге не заменяет проверку корпуса и квартиры.",
+      "topic": "tula",
+      "historical": true,
+      "vkIds": [
+        33
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_33"
+        }
+      ],
+      "media": {
+        "status": "carousel",
+        "photoCount": 2,
+        "source": "Опубликованные фото поста ВК wall-231315767_33.",
+        "slides": [
+          {
+            "src": "/editorial/tula-erz-five-2026-12-07/01.webp",
+            "alt": "Пять новостроек Тульской области по оценке ЕРЗ. Слайд 1 из 2",
+            "width": 864,
+            "height": 1184
+          },
+          {
+            "src": "/editorial/tula-erz-five-2026-12-07/02.webp",
+            "alt": "Пять новостроек Тульской области по оценке ЕРЗ. Слайд 2 из 2",
+            "width": 864,
+            "height": 1184
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-12-07T21:19:30+03:00"
+    },
+    {
+      "id": "tula-three-checks-2026-11-24",
+      "date": "2026-11-24",
+      "dateLabel": "24 ноября 2026",
+      "title": "Три проверки до брони",
+      "summary": "До оплаты брони нужно понять, что именно фиксируется, когда возвращается сумма и где письменно записаны обещанные условия.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [
+        31
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_31"
+        }
+      ],
+      "media": {
+        "status": "none",
+        "photoCount": 0,
+        "source": "В опубликованном посте ВК wall-231315767_31 нет фотографий и обложки.",
+        "slides": [],
+        "note": "В опубликованном посте ВК wall-231315767_31 нет фотографий и обложки.",
+        "absenceReason": "В опубликованном посте ВК wall-231315767_31 нет фотографий и обложки."
+      },
+      "firstPublishedAt": "2026-11-24T13:01:22+03:00"
+    },
+    {
+      "id": "tula-commissioning-2026-11-22",
+      "date": "2026-11-22",
+      "dateLabel": "22 ноября 2026",
+      "title": "Ввод дома и передача квартиры",
+      "summary": "Ввод дома и передача квартиры — разные даты. До брони сверяют декларацию, плановый ввод и срок ключей в проекте ДДУ.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [
+        30
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_30"
+        }
+      ],
+      "media": {
+        "status": "none",
+        "photoCount": 0,
+        "source": "В опубликованном посте ВК wall-231315767_30 нет фотографий и обложки.",
+        "slides": [],
+        "note": "В опубликованном посте ВК wall-231315767_30 нет фотографий и обложки.",
+        "absenceReason": "В опубликованном посте ВК wall-231315767_30 нет фотографий и обложки."
+      },
+      "firstPublishedAt": "2026-11-22T13:59:52+03:00"
     },
     {
       "id": "about-questions-2026-11-19",
@@ -2161,7 +1737,38 @@
         "slides": [],
         "note": "В опубликованном посте ВК wall-231315767_29 нет фотографий и обложки.",
         "absenceReason": "В опубликованном посте ВК wall-231315767_29 нет фотографий и обложки."
-      }
+      },
+      "firstPublishedAt": "2026-11-19T19:33:24+03:00"
+    },
+    {
+      "id": "tula-guide-shorts-2026-11-12",
+      "date": "2026-11-12",
+      "dateLabel": "12 ноября 2026",
+      "title": "Гид по новостройкам Тулы",
+      "summary": "Отдельный ролик канала о выборе новостройки. Совпадение с постом сообщества от той же даты не подтверждено.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [],
+      "links": [
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/o2OlmF1LHdc"
+        }
+      ],
+      "media": {
+        "status": "cover",
+        "photoCount": 1,
+        "source": "Опубликованная вертикальная обложка Shorts o2OlmF1LHdc.",
+        "slides": [
+          {
+            "src": "/editorial/tula-guide-shorts-2026-11-12/01.webp",
+            "alt": "Гид по новостройкам Тулы. Слайд 1 из 1",
+            "width": 1080,
+            "height": 1920
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-11-12T04:26:14+03:00"
     },
     {
       "id": "about-what-to-check-2026-11-12",
@@ -2197,7 +1804,450 @@
           }
         ],
         "note": "Обложка взята из поста ВК wall-231315767_27. Встраивание Telegram 32 не отдаёт медиафайл."
-      }
+      },
+      "firstPublishedAt": "2026-11-12T02:40:47+03:00"
+    },
+    {
+      "id": "tula-compare-flats-2026-08-03",
+      "date": "2026-08-03",
+      "dateLabel": "3 августа 2026",
+      "title": "Как сравнить несколько похожих квартир",
+      "summary": "Похожие новостройки сравнивают по конкретной квартире, а не по общему впечатлению от жилого комплекса. Пост и клип одного выпуска собраны вместе.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [
+        24,
+        26
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_24"
+        },
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_26"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/27"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/tSbCypzetNI"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239034"
+        }
+      ],
+      "media": {
+        "status": "carousel",
+        "photoCount": 3,
+        "source": "Опубликованные фото поста ВК wall-231315767_24. Telegram 27 содержит 1 фото того же выпуска.",
+        "slides": [
+          {
+            "src": "/editorial/tula-compare-flats-2026-08-03/01.webp",
+            "alt": "Как сравнить несколько похожих квартир. Слайд 1 из 3",
+            "width": 940,
+            "height": 1411
+          },
+          {
+            "src": "/editorial/tula-compare-flats-2026-08-03/02.webp",
+            "alt": "Как сравнить несколько похожих квартир. Слайд 2 из 3",
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/editorial/tula-compare-flats-2026-08-03/03.webp",
+            "alt": "Как сравнить несколько похожих квартир. Слайд 3 из 3",
+            "width": 1024,
+            "height": 1536
+          }
+        ],
+        "note": "Карусель взята из поста ВК wall-231315767_24 (3 слайда). Telegram 27 опубликовал другую одиночную обложку того же выпуска."
+      },
+      "firstPublishedAt": "2026-08-03T00:18:26+03:00"
+    },
+    {
+      "id": "tula-where-to-start-2026-07-31",
+      "date": "2026-07-31",
+      "dateLabel": "31 июля 2026",
+      "title": "Хочу квартиру в новостройке. С чего начать?",
+      "summary": "Маршрут начинается с задачи, бюджета и срока переезда. Гайд доступен в исходном посте ВКонтакте и в сообщении Telegram.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [
+        21,
+        22
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_21"
+        },
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_22"
+        },
+        {
+          "label": "Гайд в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/25"
+        },
+        {
+          "label": "Смотреть Shorts",
+          "url": "https://www.youtube.com/shorts/ljodoGjLVKY"
+        },
+        {
+          "label": "Клип ВКонтакте",
+          "url": "https://vk.ru/clip-231315767_456239032"
+        }
+      ],
+      "media": {
+        "status": "photo",
+        "photoCount": 1,
+        "source": "Опубликованные фото поста ВК wall-231315767_21.",
+        "slides": [
+          {
+            "src": "/editorial/tula-where-to-start-2026-07-31/01.webp",
+            "alt": "Хочу квартиру в новостройке. С чего начать?. Слайд 1 из 1",
+            "width": 1121,
+            "height": 1402
+          }
+        ],
+        "note": "Обложка взята из поста ВК wall-231315767_21. Telegram 25 содержит файл гайда без фотографии."
+      },
+      "firstPublishedAt": "2026-07-31T22:55:15+03:00",
+      "extraDates": [
+        {
+          "date": "2026-08-01",
+          "dateLabel": "1 августа 2026",
+          "note": "Ролик на YouTube"
+        }
+      ]
+    },
+    {
+      "id": "tula-how-to-buy-2026-07-30",
+      "date": "2026-07-30",
+      "dateLabel": "30 июля 2026",
+      "title": "Как купить новостройку в Туле",
+      "summary": "Видеовыпуск о порядке покупки новостройки в Туле. Исходный ролик открывается по постоянной ссылке сообщества.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [
+        20
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_20"
+        },
+        {
+          "label": "Видео ВКонтакте",
+          "url": "https://vk.ru/video-231315767_456239031"
+        }
+      ],
+      "media": {
+        "status": "cover",
+        "photoCount": 1,
+        "source": "Опубликованная обложка видео в посте ВК wall-231315767_20.",
+        "slides": [
+          {
+            "src": "/editorial/tula-how-to-buy-2026-07-30/01.webp",
+            "alt": "Как купить новостройку в Туле. Слайд 1 из 1",
+            "width": 1024,
+            "height": 1536
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-07-30T12:39:55+03:00"
+    },
+    {
+      "id": "tula-batashi-2026-07-29",
+      "date": "2026-07-29",
+      "dateLabel": "29 июля 2026",
+      "title": "Что покупатель получает в «Баташи Парке» после ключей",
+      "summary": "Часть среды уже можно проверить на месте. Готовые и строящиеся дома требуют разной проверки двора, парковки, маршрута и документов.",
+      "topic": "tula",
+      "historical": true,
+      "vkIds": [
+        19
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_19"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/23"
+        }
+      ],
+      "media": {
+        "status": "carousel",
+        "photoCount": 8,
+        "source": "Опубликованные фото поста ВК wall-231315767_19. Telegram 23 содержит 1 фото того же выпуска.",
+        "slides": [
+          {
+            "src": "/editorial/tula-batashi-2026-07-29/01.webp",
+            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 1 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-batashi-2026-07-29/02.webp",
+            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 2 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-batashi-2026-07-29/03.webp",
+            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 3 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-batashi-2026-07-29/04.webp",
+            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 4 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-batashi-2026-07-29/05.webp",
+            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 5 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-batashi-2026-07-29/06.webp",
+            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 6 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-batashi-2026-07-29/07.webp",
+            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 7 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-batashi-2026-07-29/08.webp",
+            "alt": "Что покупатель получает в «Баташи Парке» после ключей. Слайд 8 из 8",
+            "width": 1080,
+            "height": 1350
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-07-29T19:49:13+03:00"
+    },
+    {
+      "id": "tula-corpus-2026-07-28",
+      "date": "2026-07-28",
+      "dateLabel": "28 июля 2026",
+      "title": "Почему перед покупкой важно уточнить корпус",
+      "summary": "Название жилого комплекса не заменяет проверку конкретного корпуса, очереди и редакции документов.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [
+        17
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_17"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/22"
+        }
+      ],
+      "media": {
+        "status": "photo",
+        "photoCount": 1,
+        "source": "Опубликованные фото поста ВК wall-231315767_17. Telegram 22 содержит 1 фото того же выпуска.",
+        "slides": [
+          {
+            "src": "/editorial/tula-corpus-2026-07-28/01.webp",
+            "alt": "Почему перед покупкой важно уточнить корпус. Слайд 1 из 1",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-07-28T00:46:24+03:00"
+    },
+    {
+      "id": "tula-yugo-vostochny-2026-07-27",
+      "date": "2026-07-26",
+      "dateLabel": "26 июля 2026",
+      "title": "Разбор ЖК «Первый Юго-Восточный»",
+      "summary": "В одном проекте соседствуют сданный дом и строящиеся корпуса с разными документами и сроками ключей.",
+      "topic": "tula",
+      "historical": true,
+      "vkIds": [
+        15
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_15"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/20"
+        }
+      ],
+      "media": {
+        "status": "carousel",
+        "photoCount": 8,
+        "source": "Опубликованные фото поста ВК wall-231315767_15. Telegram 20 содержит 1 фото того же выпуска.",
+        "slides": [
+          {
+            "src": "/editorial/tula-yugo-vostochny-2026-07-27/01.webp",
+            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 1 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-yugo-vostochny-2026-07-27/02.webp",
+            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 2 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-yugo-vostochny-2026-07-27/03.webp",
+            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 3 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-yugo-vostochny-2026-07-27/04.webp",
+            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 4 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-yugo-vostochny-2026-07-27/05.webp",
+            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 5 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-yugo-vostochny-2026-07-27/06.webp",
+            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 6 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-yugo-vostochny-2026-07-27/07.webp",
+            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 7 из 8",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-yugo-vostochny-2026-07-27/08.webp",
+            "alt": "Разбор ЖК «Первый Юго-Восточный». Слайд 8 из 8",
+            "width": 1080,
+            "height": 1350
+          }
+        ]
+      },
+      "firstPublishedAt": "2026-07-26T22:39:35+03:00",
+      "extraDates": [
+        {
+          "date": "2026-07-27",
+          "dateLabel": "27 июля 2026",
+          "note": "Пост ВКонтакте"
+        }
+      ]
+    },
+    {
+      "id": "tula-novaya-tula-2026-07-26",
+      "date": "2026-07-26",
+      "dateLabel": "26 июля 2026",
+      "title": "ЖК «Новая Тула». Один проект, разные этапы",
+      "summary": "Готовые и строящиеся корпуса одного квартала проверяют отдельно: документы, срок передачи и ежедневный маршрут.",
+      "topic": "tula",
+      "historical": true,
+      "vkIds": [
+        13
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_13"
+        },
+        {
+          "label": "Пост в Telegram",
+          "url": "https://t.me/centr_nedvegemosti_osnovanie/18"
+        }
+      ],
+      "media": {
+        "status": "carousel",
+        "photoCount": 5,
+        "source": "Опубликованные фото поста ВК wall-231315767_13. Telegram 18 содержит 1 фото того же выпуска.",
+        "slides": [
+          {
+            "src": "/editorial/tula-novaya-tula-2026-07-26/01.webp",
+            "alt": "ЖК «Новая Тула». Один проект, разные этапы. Слайд 1 из 5",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-novaya-tula-2026-07-26/02.webp",
+            "alt": "ЖК «Новая Тула». Один проект, разные этапы. Слайд 2 из 5",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-novaya-tula-2026-07-26/03.webp",
+            "alt": "ЖК «Новая Тула». Один проект, разные этапы. Слайд 3 из 5",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-novaya-tula-2026-07-26/04.webp",
+            "alt": "ЖК «Новая Тула». Один проект, разные этапы. Слайд 4 из 5",
+            "width": 1080,
+            "height": 1350
+          },
+          {
+            "src": "/editorial/tula-novaya-tula-2026-07-26/05.webp",
+            "alt": "ЖК «Новая Тула». Один проект, разные этапы. Слайд 5 из 5",
+            "width": 1080,
+            "height": 1350
+          }
+        ],
+        "note": "В опубликованном посте ВК wall-231315767_13 сейчас 5 слайдов в порядке 01, 02, 03, 07, 08 из 08. Слайды 04–06 в текущей публикации не найдены. Telegram 18 содержит только обложку."
+      },
+      "firstPublishedAt": "2026-07-26T02:11:25+03:00"
+    },
+    {
+      "id": "tula-before-booking-2026-07-23",
+      "date": "2026-07-23",
+      "dateLabel": "23 июля 2026",
+      "title": "Что проверить до брони квартиры",
+      "summary": "До брони смотрят район, застройщика, документы, планировку, ипотеку, договор бронирования и ежедневную среду.",
+      "topic": "tula",
+      "historical": false,
+      "vkIds": [
+        11
+      ],
+      "links": [
+        {
+          "label": "Пост ВКонтакте",
+          "url": "https://vk.ru/wall-231315767_11"
+        }
+      ],
+      "media": {
+        "status": "none",
+        "photoCount": 0,
+        "source": "В опубликованном посте ВК wall-231315767_11 нет фотографий и обложки.",
+        "slides": [],
+        "note": "В опубликованном посте ВК wall-231315767_11 нет фотографий и обложки.",
+        "absenceReason": "В опубликованном посте ВК wall-231315767_11 нет фотографий и обложки."
+      },
+      "firstPublishedAt": "2026-07-23T22:22:45+03:00"
     },
     {
       "id": "about-mini-review-2026-07-23",
@@ -2228,7 +2278,8 @@
             "height": 1536
           }
         ]
-      }
+      },
+      "firstPublishedAt": "2026-07-23T22:20:24+03:00"
     }
   ],
   "pendingVerification": [
