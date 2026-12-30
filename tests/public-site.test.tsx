@@ -11,6 +11,7 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({
@@ -78,6 +79,12 @@ import {
 } from "../src/public-site";
 import { caseStudies } from "../src/site-content/case-studies";
 import { commercialNavigation } from "../src/site-content/commercial-navigation";
+import {
+  editorialAssetSrc,
+  editorialPublications,
+  editorialTopics,
+} from "../src/site-content/editorial-publications";
+import editorialArchive from "../src/site-content/editorial-publications.json";
 import { cbiContacts } from "../src/site-content/contacts";
 import { siteRegions } from "../src/site-content/regions";
 
@@ -1520,16 +1527,236 @@ describe("public content pages", () => {
     render(<MaterialsPage />);
 
     expect(screen.getByRole("heading", { name: "Разборы" })).toBeDefined();
-    expect(screen.getAllByRole("article")).toHaveLength(caseStudies.length);
+    const caseStudyList = within(
+      screen.getByRole("region", { name: "Список разборов" }),
+    );
+    expect(caseStudyList.getAllByRole("article")).toHaveLength(
+      caseStudies.length,
+    );
     expect(
-      screen.getByRole("heading", { name: caseStudies[0].title }),
+      caseStudyList.getByRole("heading", { name: caseStudies[0].title }),
     ).toBeDefined();
 
-    const studyLinks = screen.getAllByRole("link", { name: "Подробнее" });
+    const studyLinks = caseStudyList.getAllByRole("link", {
+      name: "Подробнее",
+    });
     expect(studyLinks).toHaveLength(caseStudies.length);
     expect(studyLinks[0].getAttribute("href")).toBe(
       `/materials/${caseStudies[0].slug}`,
     );
+  });
+
+  it("links to the published Sheregesh video from the materials archive", () => {
+    render(<MaterialsPage />);
+
+    const archive = within(
+      screen.getByRole("region", { name: "Публикации и видео" }),
+    );
+    const sheregesh = archive
+      .getByRole("heading", { name: "Два дома в Шерегеше" })
+      .closest("article");
+    expect(sheregesh).not.toBeNull();
+    expect(
+      within(sheregesh!)
+        .getByRole("link", { name: "Смотреть Shorts" })
+        .getAttribute("href"),
+    ).toBe("https://www.youtube.com/shorts/UOIT9R7k0us");
+    expect(within(sheregesh!).getByText("12 декабря 2026")).toBeDefined();
+    expect(within(sheregesh!).getByText(/19 декабря 2026/)).toBeDefined();
+    expect(
+      within(sheregesh!)
+        .getByRole("link", { name: "Пост ВКонтакте" })
+        .getAttribute("href"),
+    ).toBe("https://vk.ru/wall-231315767_35");
+  });
+
+  it("puts a publications jump link above the case-study cards", () => {
+    render(<MaterialsPage />);
+
+    const jump = screen.getByRole("link", { name: "Публикации и видео" });
+    expect(jump.getAttribute("href")).toBe("#publications-heading");
+    expect(
+      screen.getByRole("heading", { name: "Публикации и видео" }).id,
+    ).toBe("publications-heading");
+    expect(document.getElementById("sheregesh-2026-12-19")).not.toBeNull();
+    expect(document.getElementById("crimea-2026-12-21")).not.toBeNull();
+  });
+
+  it("groups the publications archive by topic and keeps original cards", () => {
+    render(<MaterialsPage />);
+
+    const archive = within(
+      screen.getByRole("region", { name: "Публикации и видео" }),
+    );
+    for (const topic of editorialTopics) {
+      expect(archive.getByRole("heading", { name: topic.title })).toBeDefined();
+    }
+    expect(
+      archive.getByRole("heading", {
+        name: "Квартира у моря. С чего начать покупку",
+      }),
+    ).toBeDefined();
+    expect(
+      archive.getByRole("heading", {
+        name: "Новый год в своей квартире у моря",
+      }),
+    ).toBeDefined();
+    expect(archive.getAllByRole("article")).toHaveLength(
+      editorialPublications.length,
+    );
+  });
+
+  it("shows published covers and keeps text-only cards usable", () => {
+    render(<MaterialsPage />);
+
+    const archive = within(
+      screen.getByRole("region", { name: "Публикации и видео" }),
+    );
+    const crimea = archive
+      .getByRole("heading", { name: "Новый год в своей квартире у моря" })
+      .closest("article");
+    expect(crimea).not.toBeNull();
+    expect(
+      within(crimea!).getByRole("button", {
+        name: /Открыть карусель: Новый год в своей квартире у моря, 8 слайдов/,
+      }),
+    ).toBeDefined();
+    expect(
+      within(crimea!)
+        .getByRole("img", {
+          name: "Новый год в своей квартире у моря. Слайд 1 из 8",
+        })
+        .getAttribute("loading"),
+    ).toBe("lazy");
+
+    const textOnly = archive
+      .getByRole("heading", { name: "Три проверки до брони" })
+      .closest("article");
+    expect(textOnly).not.toBeNull();
+    expect(within(textOnly!).queryByRole("img")).toBeNull();
+    expect(
+      within(textOnly!).getByRole("link", { name: "Пост ВКонтакте" }),
+    ).toBeDefined();
+
+    for (const publication of editorialPublications) {
+      expect(publication.media.photoCount).toBe(publication.media.slides.length);
+      for (const slide of publication.media.slides) {
+        expect(slide.src.startsWith("/editorial/")).toBe(true);
+        expect(
+          existsSync(join(process.cwd(), "public", slide.src.replace(/^\//, ""))),
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("opens the published carousel and moves slides from the keyboard", async () => {
+    const user = userEvent.setup();
+    render(<MaterialsPage />);
+
+    const archive = within(
+      screen.getByRole("region", { name: "Публикации и видео" }),
+    );
+    const crimea = archive
+      .getByRole("heading", { name: "Квартира у моря. С чего начать покупку" })
+      .closest("article");
+    expect(crimea).not.toBeNull();
+
+    await user.click(
+      within(crimea!).getByRole("button", {
+        name: /Открыть карусель: Квартира у моря. С чего начать покупку, 8 слайдов/,
+      }),
+    );
+
+    const dialog = screen.getByRole("dialog", {
+      name: "Квартира у моря. С чего начать покупку",
+    });
+    expect(within(dialog).getByText("Слайд 1 из 8")).toBeDefined();
+    await user.keyboard("{ArrowRight}");
+    expect(within(dialog).getByText("Слайд 2 из 8")).toBeDefined();
+    expect(
+      within(dialog).getByRole("img", {
+        name: "Квартира у моря. С чего начать покупку. Слайд 2 из 8",
+      }),
+    ).toBeDefined();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("covers every verified VK, Telegram and YouTube release without duplicate links", () => {
+    const urls = editorialPublications.flatMap((publication) =>
+      publication.links.map((link) => link.url),
+    );
+    expect(new Set(urls).size).toBe(urls.length);
+
+    for (const entry of editorialArchive.coverage.vkWall) {
+      expect(entry.cardIds.length).toBeGreaterThan(0);
+      expect(urls).toContain(entry.url);
+    }
+    expect(editorialArchive.coverage.vkWall).toHaveLength(36);
+
+    for (const entry of editorialArchive.coverage.telegram) {
+      expect(entry.cardIds.length).toBeGreaterThan(0);
+      expect(urls).toContain(entry.url);
+    }
+    expect(editorialArchive.coverage.telegram).toHaveLength(29);
+
+    for (const entry of editorialArchive.coverage.youtube) {
+      expect(entry.cardIds.length).toBeGreaterThan(0);
+      expect(urls).toContain(entry.url);
+    }
+    expect(editorialArchive.coverage.youtube).toHaveLength(18);
+
+    const finishing = editorialPublications.find(
+      (publication) => publication.id === "tula-finishing-2026-12-12",
+    );
+    expect(finishing?.links.map((link) => link.url)).toContain(
+      "https://t.me/centr_nedvegemosti_osnovanie/49",
+    );
+
+    const crimeaDeposit = editorialPublications.find(
+      (publication) => publication.id === "mortgage-crimea-8-12-2026-12-19",
+    );
+    expect(crimeaDeposit?.links.map((link) => link.url)).toEqual(
+      expect.arrayContaining([
+        "https://t.me/centr_nedvegemosti_osnovanie/86",
+        "https://www.youtube.com/shorts/1JMlis7k0Yo",
+      ]),
+    );
+
+    const tulaGuide = editorialPublications.find(
+      (publication) => publication.id === "tula-guide-shorts-2026-11-12",
+    );
+    const aboutCheck = editorialPublications.find(
+      (publication) => publication.id === "about-what-to-check-2026-11-12",
+    );
+    expect(tulaGuide?.links.map((link) => link.url)).toEqual([
+      "https://www.youtube.com/shorts/o2OlmF1LHdc",
+    ]);
+    expect(aboutCheck?.vkIds).toEqual([27]);
+    expect(aboutCheck?.links.map((link) => link.url)).not.toContain(
+      "https://www.youtube.com/shorts/o2OlmF1LHdc",
+    );
+
+    const verifiedClips = [
+      "https://vk.ru/clip-231315767_456239053",
+      "https://vk.ru/clip-231315767_456239052",
+      "https://vk.ru/clip-231315767_456239049",
+      "https://vk.ru/clip-231315767_456239046",
+      "https://vk.ru/clip-231315767_456239043",
+      "https://vk.ru/clip-231315767_456239050",
+      "https://vk.ru/clip-231315767_456239048",
+      "https://vk.ru/clip-231315767_456239047",
+      "https://vk.ru/clip-231315767_456239055",
+      "https://vk.ru/clip-231315767_456239039",
+    ];
+    for (const clipUrl of verifiedClips) {
+      expect(urls).toContain(clipUrl);
+    }
+    expect(
+      editorialArchive.pendingVerification.some((item) =>
+        item.url.includes("/clip-"),
+      ),
+    ).toBe(false);
   });
 
   it("builds a case-study page for every registry entry", () => {
@@ -1569,6 +1796,52 @@ describe("public content pages", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: region.headline }),
     ).toBeDefined();
+    expect(
+      screen
+        .getByRole("link", { name: "Обсудить задачу" })
+        .getAttribute("href"),
+    ).toBe("/about#contacts");
+    expect(
+      screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
+    ).toBeNull();
+    expect(
+      screen.getByRole("region", { name: "Публикации по теме" }),
+    ).toBeDefined();
+  });
+
+  it("keeps archive links on the commercial pages from PR 38", () => {
+    render(<AboutPage />);
+    expect(
+      screen.getByRole("region", { name: "Публикации по теме" }),
+    ).toBeDefined();
+    cleanup();
+
+    render(<PropertyCheckPage />);
+    expect(
+      screen.getByRole("region", { name: "Публикации по теме" }),
+    ).toBeDefined();
+    expect(
+      screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
+    ).toBeNull();
+    cleanup();
+
+    render(<ExpertReviewPage />);
+    expect(
+      screen.getByRole("region", { name: "Публикации по теме" }),
+    ).toBeDefined();
+    expect(
+      screen.queryByRole("link", { name: "Начать бесплатный подбор" }),
+    ).toBeNull();
+  });
+
+  it("prefixes editorial images with the GitHub Pages base path", () => {
+    expect(editorialAssetSrc("/editorial/crimea-2026-12-21/01.webp")).toBe(
+      "/editorial/crimea-2026-12-21/01.webp",
+    );
+    vi.stubEnv("GITHUB_PAGES_STATIC_PREVIEW", "1");
+    expect(editorialAssetSrc("/editorial/crimea-2026-12-21/01.webp")).toBe(
+      "/real-estate-decision-service/editorial/crimea-2026-12-21/01.webp",
+    );
   });
 
   it("renders the privacy policy structured after ЦБИ's own document, with real contacts", () => {

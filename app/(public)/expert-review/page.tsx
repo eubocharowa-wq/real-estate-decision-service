@@ -6,10 +6,12 @@ import {
   brandAssets,
   illustrationCaption,
 } from "../../../src/site-content/brand-assets";
+import { publicationsForTopic } from "../../../src/site-content/editorial-publications";
 import { publicProfile } from "../../../src/site-content/public-profile";
 import { BrandImage } from "../brand-media";
 import { CommunitySubscribe } from "../community-subscribe";
 import { commercialRobots, DirectionContacts } from "../direction-page";
+import { RelatedPublications } from "../related-publications";
 
 export const metadata: Metadata = {
   title: "Сложные сделки — Основание",
@@ -545,6 +547,8 @@ export default function ExpertReviewPage() {
           <DirectionContacts />
         </div>
       </section>
+
+      <RelatedPublications publications={publicationsForTopic("secondary")} />
 
       <CommunitySubscribe
         title="Разбираемся в недвижимости вместе"
