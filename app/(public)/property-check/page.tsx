@@ -6,10 +6,12 @@ import {
   brandAssets,
   illustrationCaption,
 } from "../../../src/site-content/brand-assets";
+import { publicationsForTopics } from "../../../src/site-content/editorial-publications";
 import { publicProfile } from "../../../src/site-content/public-profile";
 import { BrandImage } from "../brand-media";
 import { CommunitySubscribe } from "../community-subscribe";
 import { commercialRobots, DirectionContacts } from "../direction-page";
+import { RelatedPublications } from "../related-publications";
 
 export const metadata: Metadata = {
   title: "Проверка недвижимости перед покупкой — Основание",
@@ -501,6 +503,19 @@ export default function PropertyCheckPage() {
           </ul>
         </div>
       </section>
+
+      <RelatedPublications
+        publications={publicationsForTopics(["tula", "secondary"]).filter(
+          (publication) =>
+            [
+              "tula-before-booking-2026-07-23",
+              "tula-three-checks-2026-11-24",
+              "tula-commissioning-2026-11-22",
+              "tula-corpus-2026-07-28",
+              "secondary-deposit-2026-12-17",
+            ].includes(publication.id),
+        )}
+      />
 
       <section
         className="houses-band houses-band-deep"

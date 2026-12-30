@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 
 import { PublicPageHero } from "../public-page-components";
 import { publicProfile } from "../../../src/site-content/public-profile";
+import { RelatedPublications } from "../related-publications";
+import { publicationsForTopic } from "../../../src/site-content/editorial-publications";
 import { findSiteRegion, siteRegions } from "../../../src/site-content/regions";
 
 // Regional routes are generated from the registry, not written by hand, so
@@ -52,6 +54,9 @@ export default async function RegionPage({ params }: RegionPageProps) {
           Обсудить задачу
         </Link>
       </PublicPageHero>
+      {slug === "tula" ? (
+        <RelatedPublications publications={publicationsForTopic("tula")} />
+      ) : null}
     </>
   );
 }

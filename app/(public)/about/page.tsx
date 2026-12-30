@@ -4,7 +4,9 @@ import Link from "next/link";
 import { brandAssets } from "../../../src/site-content/brand-assets";
 import { publicProfile } from "../../../src/site-content/public-profile";
 import { BrandCover } from "../brand-media";
+import { publicationsForTopic } from "../../../src/site-content/editorial-publications";
 import { PublicPageHero } from "../public-page-components";
+import { RelatedPublications } from "../related-publications";
 
 export const metadata: Metadata = {
   title: "Елена Бочарова — об эксперте и контакты | Основание",
@@ -94,6 +96,8 @@ export default function AboutPage() {
           определяется согласованной задачей.
         </p>
       </section>
+
+      <RelatedPublications publications={publicationsForTopic("about")} />
 
       <section
         id="contacts"
