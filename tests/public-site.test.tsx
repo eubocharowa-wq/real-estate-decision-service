@@ -1011,6 +1011,25 @@ describe("public content pages", () => {
     expect(container.textContent).toMatch(/Если стоимость квартиры превышает лимит/);
     expect(container.textContent).toMatch(/1 608 000/);
     expect(container.textContent).toMatch(/450 000/);
+    expect(container.textContent).toMatch(/1 октября 2026/);
+    expect(container.textContent).toMatch(/4 процентных пункт/);
+    expect(container.textContent).toMatch(/плюс 3 процентных пункта/);
+    expect(container.textContent).toMatch(/плюс 3,5 процентного пункта/);
+    expect(container.textContent).toMatch(/31 декабря 2026/);
+    expect(container.textContent).toMatch(/1 января 2027/);
+    expect(container.textContent).not.toMatch(/2030/);
+    expect(container.textContent).toMatch(/350 000/);
+    expect(container.textContent).toMatch(/31 октября 2026/);
+    expect(
+      container.querySelector(
+        '#it a[href="https://www.consultant.ru/document/cons_doc_LAW_483101/1753c99d78296057da6deb06e501b28d4946a718/"]',
+      ),
+    ).not.toBeNull();
+    expect(
+      container.querySelector(
+        '#crimea a[href="https://rulaws.ru/acts/Reshenie-Minfina-Rossii-ot-28.10.2026-N-24-68903-01277-R/"]',
+      ),
+    ).not.toBeNull();
     expect(
       container.querySelector("#down-payment")?.textContent,
     ).toMatch(/не источник\s+первоначального взноса/);
@@ -1049,6 +1068,17 @@ describe("public content pages", () => {
     sessionStorage.clear();
     Element.prototype.scrollIntoView = vi.fn();
     window.scrollTo = vi.fn();
+    window.location.hash = "";
+    const fresh = render(<MortgagePage />);
+    expect(
+      [
+        ...(fresh.container.querySelectorAll(
+          "#programs details",
+        ) as NodeListOf<HTMLDetailsElement>),
+      ].every((details) => !details.open),
+    ).toBe(true);
+    fresh.unmount();
+
     window.location.hash = "#crimea";
     const first = render(<MortgagePage />);
     await waitFor(() => {
@@ -1068,20 +1098,93 @@ describe("public content pages", () => {
     expect(
       (document.getElementById("family") as HTMLDetailsElement).open,
     ).toBe(false);
-    sessionStorage.setItem(
-      "osnovanie-mortgage-view",
-      JSON.stringify({ openIds: ["crimea"], scrollY: 400, hash: "" }),
+    sessionStorage.clear();
+    window.location.hash = "";
+  });
+
+  it("restores contacts return with a leftover hash and a filled calculator", async () => {
+    sessionStorage.clear();
+    Element.prototype.scrollIntoView = vi.fn();
+    window.scrollTo = vi.fn();
+    window.location.hash = "#it";
+    const first = render(<MortgagePage />);
+    await waitFor(() => {
+      expect((document.getElementById("it") as HTMLDetailsElement).open).toBe(
+        true,
+      );
+    });
+    const crimea = document.getElementById("crimea") as HTMLDetailsElement;
+    crimea.open = true;
+    fireEvent.change(screen.getByLabelText("Стоимость недвижимости"), {
+      target: { value: "8000000" },
+    });
+    fireEvent.change(screen.getByLabelText("Первоначальный взнос в рублях"), {
+      target: { value: "1800000" },
+    });
+    fireEvent.change(
+      screen.getByLabelText("Дополнительные разовые расходы"),
+      { target: { value: "45000" } },
     );
+    fireEvent.change(
+      screen.getByLabelText("Ежегодные расходы на страхование"),
+      { target: { value: "20000" } },
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Сравнить условия" }));
+    const rates = screen.getAllByLabelText("Годовая процентная ставка");
+    fireEvent.change(rates[1], { target: { value: "15" } });
+    fireEvent.click(
+      screen.getByRole("link", { name: "Обсудить условия с Еленой" }),
+    );
+    expect(sessionStorage.getItem("osnovanie-mortgage-view")).toContain(
+      "8000000",
+    );
+    first.unmount();
     window.location.hash = "#it";
     render(<MortgagePage />);
     await waitFor(() => {
       expect((document.getElementById("it") as HTMLDetailsElement).open).toBe(
         true,
       );
+      expect(
+        (document.getElementById("crimea") as HTMLDetailsElement).open,
+      ).toBe(true);
     });
     expect(
-      (document.getElementById("crimea") as HTMLDetailsElement).open,
-    ).toBe(false);
+      (screen.getAllByLabelText("Стоимость недвижимости")[0] as HTMLInputElement)
+        .value,
+    ).toBe("8000000");
+    expect(
+      (
+        screen.getAllByLabelText(
+          "Первоначальный взнос в рублях",
+        )[0] as HTMLInputElement
+      ).value,
+    ).toBe("1800000");
+    expect(
+      (
+        screen.getAllByLabelText(
+          "Дополнительные разовые расходы",
+        )[0] as HTMLInputElement
+      ).value,
+    ).toBe("45000");
+    expect(
+      (
+        screen.getAllByLabelText(
+          "Ежегодные расходы на страхование",
+        )[0] as HTMLInputElement
+      ).value,
+    ).toBe("20000");
+    expect(
+      screen.getByRole("heading", { name: "Второй сценарий" }),
+    ).toBeDefined();
+    expect(
+      (
+        screen.getAllByLabelText(
+          "Годовая процентная ставка",
+        )[1] as HTMLInputElement
+      ).value,
+    ).toBe("15");
+    expect(window.scrollTo).toHaveBeenCalled();
     sessionStorage.clear();
     window.location.hash = "";
   });

@@ -16,16 +16,21 @@ const illustrationCaption = "Изображение носит иллюстра�
 const sources = [
   {
     mark: "1",
+    label: "Решение Минфина России от 28.10.2026 № 24-68903-01277-Р",
+    href: "https://rulaws.ru/acts/Reshenie-Minfina-Rossii-ot-28.10.2026-N-24-68903-01277-R/",
+  },
+  {
+    mark: "2",
     label: "Минфин, информация от 06.11.2026",
     href: "https://www.garant.ru/products/ipo/prime/doc/415141973/",
   },
   {
-    mark: "2",
+    mark: "3",
     label: "Сбер, сообщение от 06.11.2026",
     href: "https://www.sberbank.com/ru/news-and-media/press-releases/article?blockID=7&lang=ru&newsID=7aadcab6-2909-4a39-8343-da8217e7b796&regionID=77&type=NEWS",
   },
   {
-    mark: "3",
+    mark: "4",
     label: "Домклик, региональная ипотека, Крым и Севастополь",
     href: "https://doneck.domclick.ru/ipoteka/products/na-novyh-territoriyah",
   },
@@ -80,6 +85,13 @@ export function CrimeaProgramCard({ today }: { today?: Date }) {
         получал кредит по другим федеральным льготным программам.
       </p>
       <p>
+        По решению Минфина России от 28.10.2026 № 24-68903-01277-Р стоимость
+        квадратного метра общей площади на дату кредитного договора — до
+        350 000 ₽ включительно. Первую проектную декларацию по объекту должны
+        были разместить в ЕИСЖС не позднее 31 октября 2026 года. Соответствие
+        конкретного объекта этим требованиям проверяется на консультации.
+      </p>
+      <p>
         В продукте Сбера, сверенном 30.12.2026, первоначальный взнос для Крыма и
         Севастополя указан от 20,1%, сумма кредита — от 300 000 до 8 000 000 ₽,
         срок кредита — до 30 лет. Купить можно квартиру от застройщика или
@@ -124,8 +136,13 @@ export function CrimeaProgramCard({ today }: { today?: Date }) {
         <a
           className="button button-primary"
           href="#calculator"
-          onClick={() => {
+          onClick={(event) => {
+            event.preventDefault();
+            window.history.replaceState(window.history.state, "", "#calculator");
             window.dispatchEvent(new Event("osnovanie-crimea-program"));
+            document
+              .getElementById("calculator")
+              ?.scrollIntoView?.({ block: "start" });
           }}
         >
           Рассчитать по программе

@@ -18,16 +18,14 @@ import {
   type MortgageScenarioInput,
 } from "../../../src/mortgage-calculator/calculate";
 import { publicProfile } from "../../../src/site-content/public-profile";
+import {
+  MORTGAGE_RESTORE_EVENT,
+  registerMortgageCalculator,
+  takePendingMortgageCalculator,
+  type MortgageCalculatorDraft,
+} from "./section-link";
 
-type Draft = {
-  propertyPrice: string;
-  downPaymentAmount: string;
-  downPaymentPercent: string;
-  annualRatePercent: string;
-  termYears: string;
-  oneTimeExpenses: string;
-  annualInsurance: string;
-};
+type Draft = MortgageCalculatorDraft;
 
 const exampleDraft = (): Draft => ({
   propertyPrice: String(EXAMPLE_MORTGAGE_INPUT.propertyPrice),
@@ -391,13 +389,31 @@ export function MortgageCalculator({ aside }: { aside?: ReactNode }) {
   const [alternative, setAlternative] = useState<Draft | null>(null);
   const currentRef = useRef(current);
   const programModeRef = useRef(programMode);
+  const ordinaryDraftRef = useRef(ordinaryDraft);
+  const alternativeRef = useRef(alternative);
 
   useEffect(() => {
     currentRef.current = current;
     programModeRef.current = programMode;
-  }, [current, programMode]);
+    ordinaryDraftRef.current = ordinaryDraft;
+    alternativeRef.current = alternative;
+  }, [alternative, current, ordinaryDraft, programMode]);
 
   useEffect(() => {
+    const applySnapshot = (
+      snapshot: NonNullable<ReturnType<typeof takePendingMortgageCalculator>>,
+    ) => {
+      setProgramMode(snapshot.programMode);
+      setCurrent(snapshot.current);
+      setOrdinaryDraft(snapshot.ordinaryDraft);
+      setAlternative(snapshot.alternative);
+    };
+    const pending = takePendingMortgageCalculator();
+    if (pending) applySnapshot(pending);
+    const onRestore = () => {
+      const next = takePendingMortgageCalculator();
+      if (next) applySnapshot(next);
+    };
     const openProgram = () => {
       const draft = currentRef.current;
       if (!programModeRef.current) setOrdinaryDraft(draft);
@@ -405,9 +421,19 @@ export function MortgageCalculator({ aside }: { aside?: ReactNode }) {
       setProgramMode(true);
       setAlternative(null);
     };
+    window.addEventListener(MORTGAGE_RESTORE_EVENT, onRestore);
     window.addEventListener("osnovanie-crimea-program", openProgram);
-    return () =>
+    const unregister = registerMortgageCalculator(() => ({
+      programMode: programModeRef.current,
+      current: currentRef.current,
+      ordinaryDraft: ordinaryDraftRef.current,
+      alternative: alternativeRef.current,
+    }));
+    return () => {
+      window.removeEventListener(MORTGAGE_RESTORE_EVENT, onRestore);
       window.removeEventListener("osnovanie-crimea-program", openProgram);
+      unregister();
+    };
   }, []);
 
   const currentCalculation = (

@@ -4,12 +4,50 @@ import Link from "next/link";
 import { useEffect } from "react";
 
 const VIEW_KEY = "osnovanie-mortgage-view";
+export const MORTGAGE_RESTORE_EVENT = "osnovanie-mortgage-restore";
+
+export type MortgageCalculatorDraft = {
+  propertyPrice: string;
+  downPaymentAmount: string;
+  downPaymentPercent: string;
+  annualRatePercent: string;
+  termYears: string;
+  oneTimeExpenses: string;
+  annualInsurance: string;
+};
+
+export type MortgageCalculatorSnapshot = {
+  programMode: boolean;
+  current: MortgageCalculatorDraft;
+  ordinaryDraft: MortgageCalculatorDraft;
+  alternative: MortgageCalculatorDraft | null;
+};
 
 type MortgageView = {
   openIds: string[];
   scrollY: number;
   hash: string;
+  calculator?: MortgageCalculatorSnapshot;
 };
+
+let calculatorSnapshot: (() => MortgageCalculatorSnapshot) | null = null;
+let pendingCalculator: MortgageCalculatorSnapshot | null = null;
+let restoredLocationHash: string | null = null;
+
+export function registerMortgageCalculator(
+  snapshot: () => MortgageCalculatorSnapshot,
+) {
+  calculatorSnapshot = snapshot;
+  return () => {
+    if (calculatorSnapshot === snapshot) calculatorSnapshot = null;
+  };
+}
+
+export function takePendingMortgageCalculator() {
+  const value = pendingCalculator;
+  pendingCalculator = null;
+  return value;
+}
 
 function openDetails(id: string) {
   const node = document.getElementById(id);
@@ -27,6 +65,14 @@ function programDetails(): HTMLDetailsElement[] {
   ];
 }
 
+function restoreScroll(scrollY: number) {
+  window.scrollTo(0, scrollY);
+  requestAnimationFrame(() => {
+    window.scrollTo(0, scrollY);
+    requestAnimationFrame(() => window.scrollTo(0, scrollY));
+  });
+}
+
 export function captureMortgageView() {
   const view: MortgageView = {
     openIds: programDetails()
@@ -35,6 +81,7 @@ export function captureMortgageView() {
       .filter(Boolean),
     scrollY: window.scrollY,
     hash: window.location.hash,
+    calculator: calculatorSnapshot?.(),
   };
   sessionStorage.setItem(VIEW_KEY, JSON.stringify(view));
 }
@@ -44,17 +91,19 @@ function restoreMortgageView() {
   if (!raw) return false;
   try {
     const view = JSON.parse(raw) as MortgageView;
+    restoredLocationHash = window.location.hash;
     for (const details of programDetails()) {
       details.open = view.openIds.includes(details.id);
     }
-    if (view.hash) {
-      const id = view.hash.slice(1);
-      if (id) openDetails(id);
-    }
-    window.scrollTo(0, view.scrollY);
+    pendingCalculator = view.calculator ?? null;
+    window.dispatchEvent(new Event(MORTGAGE_RESTORE_EVENT));
+    restoreScroll(view.scrollY);
+    sessionStorage.removeItem(VIEW_KEY);
     return true;
   } catch {
     sessionStorage.removeItem(VIEW_KEY);
+    pendingCalculator = null;
+    restoredLocationHash = null;
     return false;
   }
 }
@@ -91,31 +140,35 @@ export function MortgageSectionLink({
 export function RestoreMortgageSection() {
   useEffect(() => {
     const openFromHash = () => {
+      if (restoredLocationHash !== null) return;
       const id = window.location.hash.slice(1);
       if (!id) return;
       const target = document.getElementById(id);
       if (target instanceof HTMLDetailsElement) {
-        for (const details of programDetails()) {
-          details.open = details.id === id;
-        }
+        target.open = true;
       } else {
         openDetails(id);
       }
       target?.scrollIntoView({ block: "start" });
     };
 
-    const hashId = window.location.hash.slice(1);
-    if (hashId) sessionStorage.removeItem(VIEW_KEY);
-    const restored = hashId ? false : restoreMortgageView();
+    const restored = restoreMortgageView();
     const frame = restored ? 0 : requestAnimationFrame(openFromHash);
 
-    const onHashChange = () => openFromHash();
-    const onPageShow = () => {
-      if (window.location.hash.slice(1)) {
-        openFromHash();
+    const onHashChange = () => {
+      if (
+        restoredLocationHash !== null &&
+        window.location.hash === restoredLocationHash
+      ) {
         return;
       }
-      restoreMortgageView();
+      restoredLocationHash = null;
+      openFromHash();
+    };
+    const onPageShow = () => {
+      if (sessionStorage.getItem(VIEW_KEY)) {
+        restoreMortgageView();
+      }
     };
     const onClick = (event: MouseEvent) => {
       const target = event.target;
@@ -129,6 +182,7 @@ export function RestoreMortgageSection() {
     window.addEventListener("pageshow", onPageShow);
     document.addEventListener("click", onClick, true);
     return () => {
+      restoredLocationHash = null;
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("pageshow", onPageShow);
