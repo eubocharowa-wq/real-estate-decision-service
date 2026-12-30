@@ -4249,7 +4249,8 @@ fieldset {
   max-height: calc(100vh - 2rem);
   overflow: auto;
   border-radius: 0.45rem;
-  background: var(--surface);
+  background: #fffdf8;
+  color: #102337;
   padding: 1rem;
 }
 
@@ -4262,18 +4263,22 @@ fieldset {
   justify-content: space-between;
 }
 
-.publication-lightbox-toolbar h3 {
+.publication-lightbox-toolbar h3,
+.publication-lightbox-controls p,
+.commercial-shell .publication-lightbox-dialog h3,
+.commercial-shell .publication-lightbox-dialog p {
   margin: 0;
+  color: #102337;
 }
 
 .publication-lightbox-close,
 .publication-lightbox-controls button {
   min-height: 2.75rem;
-  border: 1px solid var(--forest);
+  border: 1px solid #102337;
   border-radius: 999px;
-  background: var(--forest-tint);
+  background: #e9edf2;
   padding: 0.55rem 1rem;
-  color: var(--forest);
+  color: #102337;
   font-weight: 700;
   cursor: pointer;
 }
